@@ -1,0 +1,11 @@
+{$SBL_DOMAIN} {
+    root * /srv/sbl/www
+    encode zstd gzip
+    header {
+        Cache-Control "no-cache"
+        X-Content-Type-Options "nosniff"
+        Permissions-Policy "bluetooth=(self), serial=(self)"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+    file_server
+}

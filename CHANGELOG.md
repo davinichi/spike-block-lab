@@ -8,6 +8,12 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## 別サーバー向け運用資料（2026年11月30日）
+
+- v1.1.0の公開用ファイル、ライセンス、マニュアルを含む配布ZIPとSHA-256を追加。アプリ機能・版番号は変更していません。
+- HTTPS静的配信、Caddy／Docker・nginx設定例、移行・更新・旧版復帰、授業前確認表を整備。ソースからの再作成とGitHub Actionsの配布作成にも対応。
+- アプリ186件、配布一式の検証1件成功。実サーバー・証明書発行・実機接続は未確認。
+
 ## v1.1.0（2026年11月28日）
 
 - 利用者の依頼により、EBLとの共通ブロックの相互読み込みを追加。機種固有部分は元の内容を保持する要確認ブロックにし、残っている間は生成・転送を停止。

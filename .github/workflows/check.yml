@@ -1,4 +1,4 @@
-name: Check SBL 1.0.0
+name: Check SBL
 on:
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: spike-block-lab-1.0.0-and-samples
+          name: spike-block-lab-and-samples
           path: |
             dist/
             generated/standard/

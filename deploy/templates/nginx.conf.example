@@ -1,0 +1,24 @@
+# Example for an existing nginx installation with a trusted certificate.
+# Adjust host name, document root, and certificate paths before enabling.
+server {
+    listen 80;
+    server_name sbl.example.org;
+    return 301 https://sbl.example.org$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name sbl.example.org;
+    ssl_certificate /etc/letsencrypt/live/sbl.example.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/sbl.example.org/privkey.pem;
+    root /srv/sbl/www;
+    index index.html;
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    charset utf-8;
+    add_header Cache-Control "no-cache" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Permissions-Policy "bluetooth=(self), serial=(self)" always;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

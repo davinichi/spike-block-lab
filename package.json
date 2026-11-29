@@ -11,7 +11,9 @@
     "build": "node scripts/run.mjs build",
     "test": "node scripts/run.mjs test",
     "export:sample": "node scripts/run.mjs export",
-    "manual": "node scripts/run.mjs manual"
+    "manual": "node scripts/run.mjs manual",
+    "package:self-host": "node scripts/package-self-host.mjs",
+    "test:self-host": "node --test tests/self-host.test.mjs"
   },
   "dependencies": {
     "blockly": "13.4.0"
