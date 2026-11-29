@@ -8,6 +8,11 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## マイブロックの共同制作資料（2026年11月30日）
+
+- 複数人のマイブロック集を順に読み込む手順を第16章とGitHub資料へ追加。重複時の読込中止、通常変数の共有、引数・戻り値、依存する定義、初期化と共通設定、配線確認を説明。
+- HTML／PDFと英語の利用案内、別サーバー向け配布ZIPを更新。アプリの処理・版番号は変更していません。マニュアル構成試験と配布一式の検証を実施し、PDFの追加ページを目視確認。実機の追加試験は未実施。
+
 ## 別サーバー向け運用資料（2026年11月30日）
 
 - v1.1.0の公開用ファイル、ライセンス、マニュアルを含む配布ZIPとSHA-256を追加。アプリ機能・版番号は変更していません。

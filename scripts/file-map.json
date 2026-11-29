@@ -196,5 +196,6 @@
   "project-interop.test.mjs": "tests/project-interop.test.mjs",
   "LICENSE.txt": "LICENSE.txt",
   "license.html": "src/license.html",
-  "LICENSE-CHANGELOG.md": "docs/LICENSE-CHANGELOG.md"
+  "LICENSE-CHANGELOG.md": "docs/LICENSE-CHANGELOG.md",
+  "MYBLOCK-COLLABORATION.md": "docs/MYBLOCK-COLLABORATION.md"
 }

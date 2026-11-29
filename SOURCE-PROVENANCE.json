@@ -1,7 +1,7 @@
 {
   "version": "1.1.0",
-  "synced_on": "2026-11-29",
-  "source_commit": "2df7f37a0bc65e9170c0f404827b560da3856c72",
+  "synced_on": "2026-11-30",
+  "source_commit": "1399710d2f4842db1753ca0e9135769b6a5f6236",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -261,7 +261,7 @@
     },
     {
       "path": "build.mjs",
-      "sha256": "b2e30d2c9b400ef03cd6f3fa1ae406821813fa8ca13572eb8b75e5f929958efa",
+      "sha256": "6f2ea4457dba7c9da56d60280749a897f3a399aa04934b61a7923b86566e04d8",
       "repository_path": "scripts/source/build.mjs"
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "path": "guide-en.html",
-      "sha256": "f653aaf4ddd411639621cf67a7e3791fc053819ca2cdefabe8c5ee751a38f2e3",
+      "sha256": "583193f4b5b5d8d4f51c24a1c43cdeb2e8c2c9d53abcd6c46adbbf246d6f9672",
       "repository_path": "docs/guide-en.html"
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "576216c211c6b3fd69a4d4fd2f258a54a7b6cddf2ab0028b520256603026b670",
+      "sha256": "129b882b674558f9277c0c9bacbf1bd4d585a968322a83882e28ed57e0ab9f1b",
       "repository_path": "src/index.html"
     },
     {
@@ -436,7 +436,7 @@
     },
     {
       "path": "manual-data.json",
-      "sha256": "cd1fb9beaf0ac31b7415687b8a38e687eb4b8fc68666ad2b6f1340af1525ac22",
+      "sha256": "f1e28c8f6030ce596b8f6d4ee5b9c9e82ae32be8977b3a912ca0ad0ac3f231c2",
       "repository_path": "docs/manuals/manual-data.json"
     },
     {
@@ -891,12 +891,12 @@
     },
     {
       "path": "SPIKE-Block-Lab-manual-v1.1.0.pdf",
-      "sha256": "785cb93632667c04009628b59a1d413170b41e2b2ce6aa375e6208fee04b41d2",
+      "sha256": "3b69c2186c32a192a4098d2c1a409836f8972e33d994dc2a2c7f1a51b43aa8f5",
       "repository_path": "docs/manuals/SPIKE-Block-Lab-manual-v1.1.0.pdf"
     },
     {
       "path": "manual-v1.1.0.html",
-      "sha256": "d85e3e9680b179995b0576d31f6af08b82f2f0458d0889f710eb3c82de5e36b1",
+      "sha256": "35b9c18b6e22c8f85cfca7b0d74d26499d1938d085617736262737ed9b673d6f",
       "repository_path": "docs/manuals/manual-v1.1.0.html"
     },
     {
@@ -938,6 +938,11 @@
       "path": "LICENSE-CHANGELOG.md",
       "repository_path": "docs/LICENSE-CHANGELOG.md",
       "sha256": "4fa84f408a8893df5a285dbbb415a835de6f3631af86c70c846a77c16ff17523"
+    },
+    {
+      "path": "MYBLOCK-COLLABORATION.md",
+      "sha256": "885f4b04c13605c6be577b72837f528aa5021db0dc5dc4b566ae8459b0b21361",
+      "repository_path": "docs/MYBLOCK-COLLABORATION.md"
     }
   ],
   "excluded": [

@@ -18,6 +18,8 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 - [v0.7.0〜v1.1.0の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
+複数人のマイブロックを集める場合は、[集約の手順・名前の重複・共有変数の注意点](docs/MYBLOCK-COLLABORATION.md)を参照してください。HTML／PDFマニュアルの第16章にも同じ説明を追加しました。
+
 次期版の追加候補は [変更候補一覧](docs/ROADMAP.md) に記録しています。
 
 ## v1.0の運用方針
