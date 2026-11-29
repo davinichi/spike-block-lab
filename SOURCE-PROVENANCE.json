@@ -1,7 +1,7 @@
 {
   "version": "1.1.0",
-  "synced_on": "2026-11-28",
-  "source_commit": "4b660e835920818cff8a07fa7e234d5806784557",
+  "synced_on": "2026-11-29",
+  "source_commit": "2df7f37a0bc65e9170c0f404827b560da3856c72",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -221,7 +221,7 @@
     },
     {
       "path": "THIRD_PARTY.md",
-      "sha256": "0351e0287761c84e41fb0bc1960089594b1c77c691a878874e1b9853850f0018",
+      "sha256": "58c8febb7091ac7a18390be5e3fd7f56de5698dc11a8fd774430bf1cb40d021c",
       "repository_path": "THIRD_PARTY.md"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
       "path": "build.mjs",
-      "sha256": "88e2c1f840504b1d8f5256155da2288dee4bae42788ae620a37ee874998ca606",
+      "sha256": "b2e30d2c9b400ef03cd6f3fa1ae406821813fa8ca13572eb8b75e5f929958efa",
       "repository_path": "scripts/source/build.mjs"
     },
     {
@@ -306,7 +306,7 @@
     },
     {
       "path": "credits.html",
-      "sha256": "8ce9f92c3c9ea1931fcd55d302bfafe5fc973880de52867c8c896b2eca235efb",
+      "sha256": "989e6cc616fc905c25d45feaeee6b2fa9ca0c66652b6562cfd4267a8c1fab0bc",
       "repository_path": "src/credits.html"
     },
     {
@@ -923,6 +923,21 @@
       "path": "project-interop.test.mjs",
       "sha256": "ecafb8576dc1f4fe63a3606c73b6d8d45b58b23dcd5122160c4f91a9ed734ae7",
       "repository_path": "tests/project-interop.test.mjs"
+    },
+    {
+      "path": "LICENSE.txt",
+      "repository_path": "LICENSE.txt",
+      "sha256": "a7c67390094f09f23e7ef1dcd9050430bab4ffc19fc952a90996434ca77b1522"
+    },
+    {
+      "path": "license.html",
+      "repository_path": "src/license.html",
+      "sha256": "755431b6d47814e016c8eabb4c9fac38c957e385734b97bbc0b61cafa4c03ada"
+    },
+    {
+      "path": "LICENSE-CHANGELOG.md",
+      "repository_path": "docs/LICENSE-CHANGELOG.md",
+      "sha256": "4fa84f408a8893df5a285dbbb415a835de6f3631af86c70c846a77c16ff17523"
     }
   ],
   "excluded": [

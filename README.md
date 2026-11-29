@@ -94,7 +94,7 @@ npm start
 
 ## 出典・ライセンス
 
-LEGO公式アプリではありません。独自コードの公開ライセンスは未設定です。収録ソースの出典は[THIRD_PARTY.md](THIRD_PARTY.md)、公開版の出典は[出典・ライセンス](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/credits.html)を参照してください。
+LEGO公式アプリではありません。独自コードは[教育目的の利用ライセンス](LICENSE.txt)に従います。収録ソースの出典は[THIRD_PARTY.md](THIRD_PARTY.md)、公開版の出典は[出典・ライセンス](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/credits.html)を参照してください。
 
 ## v0.7.0までの旧説明（履歴資料）
 
@@ -175,7 +175,7 @@ v0.3.0ではオーナーの指示により旧作品との互換性維持を優�
 
 `app.js`：画面・保存・転送、`classroom-blocks.js`：SPIKE基本ブロック、`common-blocks.js`：共通の分類・命令・引数、`standard.js`と`common-runtime.js`：本体Python生成、`classroom-samples.js`：16サンプル、`spike-ble.js`：BLE転送、`model.js`：保存検証。`generate.js`と`rt-template.cdl`は将来のSPIKE-RT用初期検討で、現在の画面には出しません。
 
-LEGO公式アプリではありません。独自コードの公開ライセンスは未設定です。出典は[THIRD_PARTY.md](THIRD_PARTY.md)。元のEV3リポジトリは変更していません。
+LEGO公式アプリではありません。独自コードは[教育目的の利用ライセンス](LICENSE.txt)に従います。出典は[THIRD_PARTY.md](THIRD_PARTY.md)。元のEV3リポジトリは変更していません。
 
 ## v0.3.1 配色の統一
 
@@ -291,3 +291,10 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 ## v1.1.0：SBL・EBL作品の相互読み込み
 
 [使い方・対応範囲・元作品の保持](docs/PROJECT-INTEROP.md)。共通ブロックを変換し、機種固有のブロックは赤い要確認として内部の内容ごと保持します。残っている間は転送しません。変換後は別名にし、元作品も含めて保存します。自動試験186件とブラウザー操作で確認済み、実機は未確認です。
+
+
+## 利用ライセンス・免責（2026-11-29）
+
+教育目的（有料授業・研修を含む）の利用条件を定め、機器損傷・データ消失等の免責を追加しました。故意・重大な過失、消費者契約法上の消費者契約に該当する場合、その他法令上免責できない場合は免責対象外です。第三者ライセンス・過去の許諾は変更しません。実行処理の変更はありません。
+
+[全文（日本語・English）](LICENSE.txt)
