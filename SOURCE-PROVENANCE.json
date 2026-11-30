@@ -1,7 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.3.1",
   "synced_on": "2026-11-30",
-  "source_commit": "1399710d2f4842db1753ca0e9135769b6a5f6236",
+  "source_commit": "3d9d9ab9d7636d99084838a01153e117a7e52d75",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -216,7 +216,7 @@
     },
     {
       "path": "TESTING.md",
-      "sha256": "c50fc595a51b8aab20f6d901ef181b3ae7dea74201c7441751aae8af74559ea2",
+      "sha256": "c28826679ad934d6dfb060f5c94946073536bd08bee893b8198ccca3c5c9ccf2",
       "repository_path": "docs/TESTING.md"
     },
     {
@@ -226,7 +226,7 @@
     },
     {
       "path": "app.js",
-      "sha256": "8de12661f17f31aee17a1f6ad562082af1b24e5a83503122f3f95c8b390cca2c",
+      "sha256": "8bba998759b6cbf9c9f696b1ff78aedd42c6d96e75975ba3491a43dec0e731ea",
       "repository_path": "src/app.js"
     },
     {
@@ -256,17 +256,17 @@
     },
     {
       "path": "build-english.mjs",
-      "sha256": "2ec0ff3078c810bd0c21c7323c2d55af64ab9e0ee3cf8eed26537ae801625d9e",
+      "sha256": "3a6dce145bd302ee1f097b30d53df32ecf5ddc58e0ac7688f6c23cbee9751d86",
       "repository_path": "scripts/source/build-english.mjs"
     },
     {
       "path": "build.mjs",
-      "sha256": "6f2ea4457dba7c9da56d60280749a897f3a399aa04934b61a7923b86566e04d8",
+      "sha256": "c297ad7a20136d2c1043ef8a9832c7571e3750f46ceadc03ecc21cf019728aa7",
       "repository_path": "scripts/source/build.mjs"
     },
     {
       "path": "classroom-blocks.js",
-      "sha256": "7e10c462ea3f8337cef133a6db709dbb18f344d0100bfed8da48a7fb3a3ebff9",
+      "sha256": "9939334e1c6884bd86563b87e37548fd68fa55df1121df9a8012572c5f00276a",
       "repository_path": "src/classroom-blocks.js"
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "path": "guide-en.html",
-      "sha256": "583193f4b5b5d8d4f51c24a1c43cdeb2e8c2c9d53abcd6c46adbbf246d6f9672",
+      "sha256": "1c22454035ecd1571cf70cb0fbcea74bef5d8677824df5c6fc0cef3d9a6e182b",
       "repository_path": "docs/guide-en.html"
     },
     {
@@ -406,7 +406,7 @@
     },
     {
       "path": "i18n-ui.json",
-      "sha256": "b05e03d6029c089242ec4624589b3f76131a350fbbeaceb219b953bcac70cf8f",
+      "sha256": "da881c61651850d61674275ce5aee756ce3fb96eca86f034cc8fab4e5e5362cf",
       "repository_path": "src/locales/i18n-ui.json"
     },
     {
@@ -416,12 +416,12 @@
     },
     {
       "path": "i18n.test.mjs",
-      "sha256": "7ce821a024c0246a3938cc109c0b26c8a5f2530f62298878ea7fee5945e4c699",
+      "sha256": "18438fcfda5dce10e0648d7ab6b639e79b8e4875ad15bc134b755a1451648f08",
       "repository_path": "tests/i18n.test.mjs"
     },
     {
       "path": "index.html",
-      "sha256": "129b882b674558f9277c0c9bacbf1bd4d585a968322a83882e28ed57e0ab9f1b",
+      "sha256": "52e665828d79c325cb1aa0a22220eda8313d8147e12f1a8c5fcbddc8ad7744a9",
       "repository_path": "src/index.html"
     },
     {
@@ -436,7 +436,7 @@
     },
     {
       "path": "manual-data.json",
-      "sha256": "f1e28c8f6030ce596b8f6d4ee5b9c9e82ae32be8977b3a912ca0ad0ac3f231c2",
+      "sha256": "05a1a6b96b06f23dfc301596c05ffe28a13e0849356577eef6b4c01aba4d1c83",
       "repository_path": "docs/manuals/manual-data.json"
     },
     {
@@ -631,7 +631,7 @@
     },
     {
       "path": "model.js",
-      "sha256": "7c1103775c3f7065d59d6c5596a6b42770498de4ef48bdc75c41f19b8495e4d0",
+      "sha256": "38d7b7656070e70c9af8f13f32d7cea2ed3fb2e105901e56d9d9487f571c1dfd",
       "repository_path": "src/model.js"
     },
     {
@@ -686,7 +686,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "6645ca76982bab20df3c03b01c24a26ffe58ea65675bf27ffee5be1c2053f7ec",
+      "sha256": "42daa8742caafd8683cbde2b373a78e5e4ee259af6ca6056b78f54a2109f06a9",
       "repository_path": "package-lock.json"
     },
     {
@@ -716,7 +716,7 @@
     },
     {
       "path": "python-comments.js",
-      "sha256": "57a2b6eab91561c201efbb4ba4b5a8664f971b2abb1e91b7cb3d7535a4674e40",
+      "sha256": "cd1844a1fff7084bc1688f6c7e6ff74f96830e7dc0edf30086477ea029c1c626",
       "repository_path": "src/python-comments.js"
     },
     {
@@ -726,7 +726,7 @@
     },
     {
       "path": "python-files.test.mjs",
-      "sha256": "6e3bacb639921603ccb2b30f8a9896a9220c0ba696a80ee93ed1b019dcb0b3d2",
+      "sha256": "8663a086d7fa3eb1da290fc5bba754e8f0e4b875fadbf14f959ee236525648af",
       "repository_path": "tests/python-files.test.mjs"
     },
     {
@@ -826,12 +826,12 @@
     },
     {
       "path": "standard.js",
-      "sha256": "9958e7ce0d373b828bc604e148be6685a63aab524a1fd4998d71d4ae779d3c72",
+      "sha256": "3a107702a742f588d793535f416888ba67fc4988fd849a2d2263e2db53c0c309",
       "repository_path": "src/standard.js"
     },
     {
       "path": "standard.test.mjs",
-      "sha256": "9a6266cfa6685d7370ddac02dad49286f3aff3d8e18826d168fb46e10ce109c8",
+      "sha256": "a3b3f0a4bd9e9622e452b7660e38aeac08ceb9e0bbb60c9bee802f23870259f5",
       "repository_path": "tests/standard.test.mjs"
     },
     {
@@ -943,6 +943,56 @@
       "path": "MYBLOCK-COLLABORATION.md",
       "sha256": "885f4b04c13605c6be577b72837f528aa5021db0dc5dc4b566ae8459b0b21361",
       "repository_path": "docs/MYBLOCK-COLLABORATION.md"
+    },
+    {
+      "path": "PROJECT-MERGE.md",
+      "sha256": "bd7be955f04a482c31c006ef9a43e7379103466b5665beaf3a3fa13aa4b73321",
+      "repository_path": "docs/PROJECT-MERGE.md"
+    },
+    {
+      "path": "PYTHON-NAMES.md",
+      "sha256": "e816bcf60850fbfa1af48d24dddd45bc040217d477f629e8a0f8a71f4e087447",
+      "repository_path": "docs/PYTHON-NAMES.md"
+    },
+    {
+      "path": "SPIKE-Block-Lab-manual-v1.3.0.pdf",
+      "sha256": "ed83b9cefbbb2c3d5ae1be93f1170a5967b5037b9a4ae7361de68eacb2cac352",
+      "repository_path": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.0.pdf"
+    },
+    {
+      "path": "manual-v1.3.0.html",
+      "sha256": "3163c1ae923879b0aea869b2e8baf9f6cc88c14018e0d7f9294428131be8ac45",
+      "repository_path": "docs/manuals/manual-v1.3.0.html"
+    },
+    {
+      "path": "project-merge.js",
+      "sha256": "0223a00700c52fb2f1d2fd5b301fc00ec419f787eae58dca09ab948a24675cbe",
+      "repository_path": "src/project-merge.js"
+    },
+    {
+      "path": "project-merge.test.mjs",
+      "sha256": "90da04c49b32d16c0cb35c70dabb718901caa4575d9d471c8eee36453266d720",
+      "repository_path": "tests/project-merge.test.mjs"
+    },
+    {
+      "path": "python-names.js",
+      "sha256": "073a66775a5c902f3e9b5c9923d8a2a78d5e629cec6746bd73a669252ff13a90",
+      "repository_path": "src/python-names.js"
+    },
+    {
+      "path": "python-names.test.mjs",
+      "sha256": "4020aa93a895f4308d4be7e5265a5b30246d3a0899f36e6db379d21ded84a78c",
+      "repository_path": "tests/python-names.test.mjs"
+    },
+    {
+      "path": "SPIKE-Block-Lab-manual-v1.3.1.pdf",
+      "sha256": "81502297c9acbdd44618934d91c705d37dc4f7ff9ce5a4f19473a928cbb6020f",
+      "repository_path": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.1.pdf"
+    },
+    {
+      "path": "manual-v1.3.1.html",
+      "sha256": "5962af63d133c6d6fa75666ed9f36cc244b0db0634a4be5607b8b356f70b9b28",
+      "repository_path": "docs/manuals/manual-v1.3.1.html"
     }
   ],
   "excluded": [

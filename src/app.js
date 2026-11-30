@@ -1,3 +1,5 @@
+import {installPythonNamesUI} from './python-names.js';
+import {installProjectMerge} from './project-merge.js?v=1.2.0';
 import {convertProject,isForeignProject,installInteropUI} from './project-interop.js';
 import {installNumericTextNormalization} from './numeric-text.js?v=1.0.1';
 import {installNotices} from './notices.js?v=hint-label1';
@@ -13,10 +15,10 @@ import {isMyBlockDefinition,outputNames} from './returns.js?v=1.0.1';
 import {recordingReader,RecordingReceiver} from './recording.js';
 import {configureMyBlockBlocks,installMyBlockFlyout,saveMyBlock} from './myblocks.js?v=1.0.1';
 import {VERSION,validateProject} from './model.js';
-import {setupClassroom,classroomToolbox,ensureComparisonInputs} from './classroom-blocks.js?v=1.1.0-interop1';
+import {setupClassroom,classroomToolbox,ensureComparisonInputs} from './classroom-blocks.js?v=1.3.1';
 import {installCommonWorkspace,syncArgumentColours} from './common-blocks.js?v=1.0.1-fixed-loops1';
 import {setBlockLanguage} from './blocks.js';
-import {generateStandard} from './standard.js?v=1.1.0-interop1';
+import {generateStandard} from './standard.js?v=1.3.1-comments2';
 import {classroomSample,SAMPLE_NAMES} from './classroom-samples.js?v=1.0.2-school20261128';
 import {SpikeConnection,bluetoothEnvironment} from './spike-ble.js?v=transport4';
 const $=id=>document.getElementById(id), STORAGE='spike-block-lab-v1';
@@ -64,13 +66,15 @@ async function startSensorReading(){
 }
 renderSensors();setInterval(renderSensors,1000);
 const projectInterop=installInteropUI({document,target:'sbl',download,getProject:()=>project()});
-function project(){return {...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
+const projectMerge=installProjectMerge({document,getProject:()=>project(),applyProject:data=>{restore(data);dirty=true;},download,notify:feedback});
+installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null;check();saveLocal();feedback('Pythonの英語名を保存しました。');}});
+function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
 function saveLocal(){if(loading)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
 function restore(data){
   validateProject(data);const backup=project();loading=true;
   try{setBlockLanguage(Blockly,data.language);workspace.updateToolbox(classroomToolbox(data.language));Blockly.serialization.workspaces.load(data.workspace,workspace);$('projectName').value=data.name;$('language').value=data.language;workspace.clearUndo();}
   catch(error){setBlockLanguage(Blockly,backup.language);workspace.updateToolbox(classroomToolbox(backup.language));Blockly.serialization.workspaces.load(backup.workspace,workspace);throw error;}finally{loading=false;}
-  workspace.importedFrom=data.importedFrom;projectInterop.update();
+  workspace.importedFrom=data.importedFrom;workspace.mergedFrom=data.mergedFrom;projectInterop.update();projectMerge.update();
   transferred=null;dirty=false;check();saveLocal();
 }
 function check(){
@@ -209,10 +213,11 @@ $('libraryFile').onchange=()=>action(async()=>{
     if(!defs.length||defs.some(b=>!isMyBlockDefinition(b)))throw Error('マイブロックの定義を確認してください。');
     const names=new Set(existing.filter(isMyBlockDefinition).map(b=>b.fields.NAME.toLowerCase()));
     for(const b of defs){const key=b.fields.NAME.toLowerCase();if(names.has(key))throw Error('同じ名前のマイブロックがあります。');names.add(key);}
-    const map=new Map(),variables=backup.workspace.variables??[];
+    const map=new Map(),blockMap=new Map(),variables=backup.workspace.variables??[];
     for(const variable of data.workspace.variables??[]){let target=variables.find(v=>v.name===variable.name);if(!target){target={...variable,id:crypto.randomUUID()};variables.push(target);}map.set(variable.id,target.id);}
-    function remap(value){if(!value||typeof value!=='object')return;if(value.type)delete value.id;if(value.fields?.VAR?.id)value.fields.VAR.id=map.get(value.fields.VAR.id)??value.fields.VAR.id;if(value.extraState?.parameterId)value.extraState.parameterId=map.get(value.extraState.parameterId)??value.extraState.parameterId;if(value.fields)for(const [key,field] of Object.entries(value.fields))if(/^OUT\d+$/.test(key)&&field?.id)field.id=map.get(field.id)??field.id;if(value.extraState?.params)for(const p of value.extraState.params)p.id=map.get(p.id)??p.id;for(const child of Object.values(value))remap(child);}
+    function remap(value){if(!value||typeof value!=='object')return;if(value.type){const old=value.id;value.id=crypto.randomUUID();if(old)blockMap.set(old,value.id);}if(value.fields?.VAR?.id)value.fields.VAR.id=map.get(value.fields.VAR.id)??value.fields.VAR.id;if(value.extraState?.parameterId)value.extraState.parameterId=map.get(value.extraState.parameterId)??value.extraState.parameterId;if(value.fields)for(const [key,field] of Object.entries(value.fields))if(/^OUT\d+$/.test(key)&&field?.id)field.id=map.get(field.id)??field.id;if(value.extraState?.params)for(const p of value.extraState.params)p.id=map.get(p.id)??p.id;for(const child of Object.values(value))remap(child);}
     remap(defs);const bottom=Math.max(0,...existing.map(b=>b.y??0))+350;defs.forEach((b,i)=>{b.x=50+i*300;b.y=bottom;});
+    backup.workspace.pythonNames??={variables:{},procedures:{}};for(const [kind,idMap] of [['variables',map],['procedures',blockMap]])for(const [old,name] of Object.entries(data.workspace.pythonNames?.[kind]??{})){const id=idMap.get(old);if(id&&!Object.hasOwn(backup.workspace.pythonNames[kind],id))backup.workspace.pythonNames[kind][id]=name;}
     backup.workspace.variables=variables;backup.workspace.blocks.blocks.push(...defs);restore(backup);dirty=true;feedback('マイブロックを読み込みました。');
   }finally{$('libraryFile').value='';}
 },'program');

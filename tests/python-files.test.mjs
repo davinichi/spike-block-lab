@@ -56,8 +56,8 @@ function argumentProgram(names){
   return first;
  }finally{ws.dispose();}
 }
-test('valid Japanese My Block arguments remain readable and invalid, reserved and normalized collisions execute safely',()=>{
- const good=argumentProgram(['距離','速さ','回数']);assert.match(good.programSource,/async def [^(]+\(距離, 速さ, 回数\)/);
+test('Japanese My Block arguments use readable English names and invalid, reserved and normalized collisions execute safely',()=>{
+ const good=argumentProgram(['距離','速さ','回数']);assert.match(good.programSource,/async def [^(]+\(distance, speed, count\)/);
  assert.match(good.programSource,/# マイブロック「引数を足す」/);
  const special=argumentProgram(['class','motor','_lab_wheel','スピード(%)','A','Ａ','1st','二番']);
  python(`import ast,asyncio,json,sys,keyword

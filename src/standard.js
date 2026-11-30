@@ -1,6 +1,7 @@
+import {pythonNamesComment} from './python-names.js';
 import {assertConverted} from './project-interop.js';
 import {GYRO_INITIALIZE_RUNTIME} from './gyro-initialize.js?v=0.11.6';
-import {preparePythonNames,installPythonComments,taskComment,myBlockComment} from './python-comments.js?v=0.11.6';
+import {preparePythonNames,installPythonComments,taskComment,myBlockComment} from './python-comments.js?v=1.3.1';
 import {combinePythonFiles} from './python-files.js?v=0.11.6';
 import {GYRO_TURN_RUNTIME} from './gyro-turn.js?v=0.11.6';
 import {MOTOR_SYNC_RUNTIME} from './motor-sync.js?v=0.11.6';
@@ -121,7 +122,7 @@ export function generateStandard(workspace,generator,settings={}) {
   emit('procedures_defnoreturn',(b,gen)=>{
     const result=g._labOriginalProcedure(b,gen);
     const key='%'+gen.getProcedureName(b.getFieldValue('NAME'));
-    if(gen.definitions_[key])gen.definitions_[key]=gen.definitions_[key].replace(/^def /,'async def ');
+    if(gen.definitions_[key])gen.definitions_[key]=gen.definitions_[key].replace(/^def /m,'async def ');
     return result;
   });
   emit('procedures_callnoreturn',(b,gen)=>{
@@ -159,14 +160,14 @@ export function generateStandard(workspace,generator,settings={}) {
     tasks.push(`${taskComment(hat,index)}async def _lab_task_${index}():\n${globalLine}${indent(inner,4)}\n`);
   });
   // Procedure blocks need the same shared configuration globals as start stacks.
-  for(const key of Object.keys(g.definitions_))if(g.definitions_[key].startsWith('async def '))g.definitions_[key]=g.definitions_[key].replace(/^(async def [^\n]+\n)/,'$1'+g.INDENT+'global _lab_wheel, _lab_tread, _lab_timer_start, _lab_log_name\n');
+  for(const key of Object.keys(g.definitions_))if(/^async def /m.test(g.definitions_[key]))g.definitions_[key]=g.definitions_[key].replace(/^(async def [^\n]+\n)/m,'$1'+g.INDENT+'global _lab_wheel, _lab_tread, _lab_timer_start, _lab_log_name\n');
   for(const def of userDefinitions){const key='%'+g.getProcedureName(def.getFieldValue('NAME'));if(g.definitions_[key])g.definitions_[key]=myBlockComment(def.getFieldValue('NAME'))+g.definitions_[key];}
   const managed=[...reachable].some(id=>['lab_motor_change_speed','lab_sync','lab_movement_stop','lab_log_motion','lab_gyro_turn','lab_gyro_drive'].includes(workspace.getBlockById(id).type));
   const syncRuntime=[...reachable].some(id=>workspace.getBlockById(id).type.startsWith('lab_motor_sync_'))?MOTOR_SYNC_RUNTIME:'';
   let definitions=g.finish('');
   for(const variable of allGlobals)definitions=definitions.replace(variable+' = None',variable+' = 0');
   const runtimeSource=`# SPIKE Block Lab 0.11.6 / Standard SPIKE App 3 Hub OS\n# Hardware verification pending. All control runs on the hub.\nimport runloop, motor, motor_pair, distance_sensor, color_sensor, force_sensor, color, time, math\nfrom hub import port, light_matrix, light, sound, button, motion_sensor\n\n${RUNTIME}\n${COMMON_RUNTIME}\n${GYRO_INITIALIZE_RUNTIME}\n${EXTRA_RUNTIME}\n${[...reachable].some(id=>['lab_gyro_turn','lab_gyro_drive'].includes(workspace.getBlockById(id).type))?GYRO_TURN_RUNTIME:''}\n${syncRuntime}\n${SHARED_RUNTIME}\n${RETURN_RUNTIME}\n_lab_motion_config['managed'] = ${managed?'True':'False'}\n_lab_receivers = ${JSON.stringify(Object.fromEntries([...messages].map(m=>[m,hats.flatMap((h,i)=>h.type==='lab_message_hat'&&h.getFieldValue('MESSAGE').trim()===m?[i]:[])])))}\n_lab_message_done = {}\n_lab_tread = 112\n_lab_lists = {}\n_lab_text_values = {}\n_lab_pid_state = {}\n_lab_log_name = ''\n_lab_wheel = ${Number(settings.wheel)||56}\n_lab_timer_start = time.ticks_ms()\n_lab_pair_ready = False\n_lab_messages = ${JSON.stringify(Object.fromEntries([...messages].map(m=>[m,0])))}\n`;
-  const programSource=`# -*- coding: utf-8 -*-\n# ブロックで作ったプログラムです。コメントを手がかりに見比べましょう。\n# 内部処理は sbl_runtime.py。SBLは転送時に2ファイルを結合します。\n\n${definitions}\n${tasks.join('\n')}\n# ここからプログラムを始めます。終了時にはモーターを止めます。\ntry:\n    _lab_task_count = [${tasks.length}]\n    runloop.run(_lab_service(), ${tasks.map((_,i)=>`_lab_track(_lab_task_${i})`).join(', ')})\nexcept _LabStop:\n    pass\nfinally:\n    _lab_stop_all()\n`;
+  const programSource=`# -*- coding: utf-8 -*-\n# ブロックで作ったプログラムです。コメントを手がかりに見比べましょう。\n# 内部処理は sbl_runtime.py。SBLは転送時に2ファイルを結合します。\n\n${pythonNamesComment(workspace)}\n${definitions}\n${tasks.join('\n')}\n# ここからプログラムを始めます。終了時にはモーターを止めます。\ntry:\n    _lab_task_count = [${tasks.length}]\n    runloop.run(_lab_service(), ${tasks.map((_,i)=>`_lab_track(_lab_task_${i})`).join(', ')})\nexcept _LabStop:\n    pass\nfinally:\n    _lab_stop_all()\n`;
   const source=combinePythonFiles(runtimeSource,programSource);
   return {source,programSource,runtimeSource,count:reachable.size,threads:hats.length,devices:Object.fromEntries(used)};
 }

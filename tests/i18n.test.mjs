@@ -48,7 +48,7 @@ test('English supports Japanese custom argument and My Block names',()=>{
  Blockly.serialization.blocks.append({type:'spike_start',next:{block:{type:'procedures_callnoreturn',extraState:{name:'前へ進む',params:['距離']},inputs:{ARG0:{shadow:{type:'math_number',fields:{NUM:10}}}}}}},ws);
  console.log(generateStandard(ws,pythonGenerator).programSource);ws.dispose();
 `]);
- assert.match(output,/# My Block 前へ進む:/);assert.match(output,/\(距離\)/);
+ assert.match(output,/# My Block 前へ進む:/);assert.match(output,/\(distance\)/);
  run('python',['-X','utf8','-c','import ast,sys;ast.parse(sys.stdin.read())'],output);
 });
 

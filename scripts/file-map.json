@@ -197,5 +197,15 @@
   "LICENSE.txt": "LICENSE.txt",
   "license.html": "src/license.html",
   "LICENSE-CHANGELOG.md": "docs/LICENSE-CHANGELOG.md",
-  "MYBLOCK-COLLABORATION.md": "docs/MYBLOCK-COLLABORATION.md"
+  "MYBLOCK-COLLABORATION.md": "docs/MYBLOCK-COLLABORATION.md",
+  "python-names.js": "src/python-names.js",
+  "python-names.test.mjs": "tests/python-names.test.mjs",
+  "PYTHON-NAMES.md": "docs/PYTHON-NAMES.md",
+  "project-merge.js": "src/project-merge.js",
+  "project-merge.test.mjs": "tests/project-merge.test.mjs",
+  "PROJECT-MERGE.md": "docs/PROJECT-MERGE.md",
+  "SPIKE-Block-Lab-manual-v1.3.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.0.pdf",
+  "manual-v1.3.0.html": "docs/manuals/manual-v1.3.0.html",
+  "manual-v1.3.1.html": "docs/manuals/manual-v1.3.1.html",
+  "SPIKE-Block-Lab-manual-v1.3.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.1.pdf"
 }

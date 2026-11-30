@@ -8,6 +8,18 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## v1.3.1（2026年11月30日）
+
+- マイブロックのglobal宣言に日本語の旧変換名が残る不具合を修正。変数ID経由・日本語名経由の両方を保存済みの英語名へ統一しました。複数定義・引数・設定した英語名・保存読込の再発試験を追加し、自動試験202件成功。画面でもglobal行を確認しました。
+- globalの意味を利用資料に追記。HTML／PDF・配布ZIPを更新。実機実行は今回未確認です。
+
+## v1.3.0（2026年11月30日）
+
+- 日本語のブロック名を保持し、Python用の英語名と日本語の対応コメントを追加。教員向け画面で変数・引数・マイブロックの英語名を編集。対応表にない名前は仮名を表示し、重複・予約語・内部名を検証します。
+- 保存・自動保存・マイブロック集・作品集約で名前と参照を維持。既存作品を読み込み可能。コメント付きの戻り値なしマイブロックも非同期関数として正しく生成します。
+- 複数作品を順次／同時実行で集約。変数の分離／共有、重複名の解消、元作品の保管・取り出しを追加。
+- HTML／PDFマニュアル、GitHub資料、別サーバー用ZIPを更新。自動試験201件、画面・PDF確認。実機実行は未確認です。
+
 ## マイブロックの共同制作資料（2026年11月30日）
 
 - 複数人のマイブロック集を順に読み込む手順を第16章とGitHub資料へ追加。重複時の読込中止、通常変数の共有、引数・戻り値、依存する定義、初期化と共通設定、配線確認を説明。

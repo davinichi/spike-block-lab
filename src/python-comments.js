@@ -1,17 +1,23 @@
+import {ensurePythonNames,reservePythonWords} from './python-names.js';
 const clean=text=>String(text).replace(/[\r\n\t\u2028\u2029]/g,' ').trim();
 
 export function preparePythonNames(g,workspace,definitions){
   if(!g.nameDB_)g.init(workspace);
   const Names=g.nameDB_.constructor;
-  const db=new Names(g.RESERVED_WORDS_+',async,await,port,motor,motor_pair,runloop,time,math,color,color_sensor,distance_sensor,force_sensor,light_matrix,light,sound,button,motion_sensor,_LabStop');
-  const argumentsSet=new Set(definitions.flatMap(b=>b.getVarModels().map(m=>m.getName())));
-  const original=db.safeName;
-  db.safeName=function(raw){
-    if(argumentsSet.has(raw)){
-      const normalized=raw.normalize('NFKC');
-      if(/^[_\p{ID_Start}][_\p{ID_Continue}]*$/u.test(normalized))return normalized.startsWith('_lab_')?'arg'+normalized:normalized;
+  reservePythonWords(g.RESERVED_WORDS_);
+  const names=ensurePythonNames(workspace);
+  const db=new Names(g.RESERVED_WORDS_+','+Object.values(names.variables).join(',')+','+Object.values(names.procedures).join(','));
+  const original=db.getName;
+  db.getName=function(raw,type){
+    if(type==='VARIABLE'){
+      if(Object.hasOwn(names.variables,raw))return names.variables[raw];
+      // Blockly's procedure globals request names by label, unlike value blocks
+      // which request IDs. Both paths must resolve to the same saved alias.
+      const model=workspace.getVariableMap().getAllVariables().find(m=>m.getName().toLowerCase()===String(raw).toLowerCase());
+      if(model)return names.variables[model.getId()];
     }
-    return original.call(this,raw);
+    if(type==='PROCEDURE'){const def=workspace.getAllBlocks(false).find(b=>['procedures_defnoreturn','procedures_defreturn'].includes(b.type)&&b.getFieldValue('NAME').toLowerCase()===String(raw).toLowerCase());if(def)return names.procedures[def.id];}
+    return original.call(this,raw,type);
   };
   g.nameDB_=db;
 }

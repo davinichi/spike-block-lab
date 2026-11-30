@@ -1,3 +1,4 @@
+import {registerPythonNames} from './python-names.js';
 import {setupReturnBlocks} from './returns.js?v=0.11.6';
 import {installInteropBlocks} from './project-interop.js';
 import {setupBlocks} from './blocks.js';
@@ -22,6 +23,7 @@ const port=(name='PORT')=>({type:'field_dropdown',name,options:PORTS.map(p=>[p,p
 const choice=(name,options)=>({type:'field_dropdown',name,options});
 const colors=[['赤','RED'],['黄','YELLOW'],['緑','GREEN'],['青','BLUE'],['白','WHITE'],['黒','BLACK'],['紫','MAGENTA'],['色なし','UNKNOWN']];
 export function setupClassroom(Blockly) {
+  registerPythonNames(Blockly);
   setupBlocks(Blockly);installInteropBlocks(Blockly);
   Blockly.Msg.PROCEDURES_DEFNORETURN_PROCEDURE='マイブロック';
   Blockly.Msg.PROCEDURES_DEFNORETURN_TITLE='定義';

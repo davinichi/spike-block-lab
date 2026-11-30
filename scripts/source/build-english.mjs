@@ -13,7 +13,7 @@ export async function buildEnglish(root,out,files){
   for(const name of files.filter(name=>name.endsWith('.js')||name==='index.html')){
     let source=await readFile(path.join(out,name),'utf8');
     // Keep sample project data intact: names and string literals are learning content.
-    if(!['classroom-samples.js','primary-school-sample.js','language-switch.js'].includes(name)){
+    if(!['python-names.js','classroom-samples.js','primary-school-sample.js','language-switch.js'].includes(name)){
       // Legacy projects omit these return names. Their serialization defaults
       // must stay the same in both editions, including XML mutation loading.
       if(['returns.js','return-runtime.js'].includes(name))source=source.replaceAll("['値']","['__SBL_LEGACY_RETURN_NAME__']");

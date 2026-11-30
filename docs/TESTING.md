@@ -420,3 +420,16 @@ User verified USB connection, upload and robot execution on Hub OS 1.8.149. Swit
 ## 共通ブロックの相互読み込み
 
 [操作と検証範囲](PROJECT-INTEROP.md)。相互変換、変数・引数ID、8個の戻り値、未対応ブロックの保持と生成阻止、キャンセル、元作品の取り出しを検証。実機未確認。
+
+
+## SBL v1.3.0: readable Python names and project aggregation
+
+- Legacy projects without mappings; Japanese labels unchanged; offline suggestions and editable unknown-name placeholders.
+- Global, argument, procedure and return-target references remain consistent; duplicate/reserved names rejected atomically.
+- Save/reload and autosave retain identifiers; libraries and whole projects remap source IDs.
+- Program and combined Python parse and compute the same numeric result; transfer uses the same source.
+- Hardware execution and classroom use of these additions remain unverified.
+
+## v1.3.1 regression
+
+Blockly procedure globals may request a variable by its Japanese label instead of its ID. Both resolve to the saved English alias. Multiple definitions, custom argument names, save/reload and all samples are covered. 202 app tests passed; hardware execution remains unverified.
