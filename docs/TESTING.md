@@ -433,3 +433,12 @@ User verified USB connection, upload and robot execution on Hub OS 1.8.149. Swit
 ## v1.3.1 regression
 
 Blockly procedure globals may request a variable by its Japanese label instead of its ID. Both resolve to the saved English alias. Multiple definitions, custom argument names, save/reload and all samples are covered. 202 app tests passed; hardware execution remains unverified.
+
+
+## v1.4.0: hub names
+
+- Official GetHubName 0x18/0x19 and SetHubName 0x16/0x17 with NUL-terminated UTF-8 names up to 29 bytes.
+- Fragmented BLE/USB frames, read/set/read-back sequence, immutable BluetoothDevice.name and confirmed display-name updates.
+- Cancel, invalid names, NAK, timeout, mismatched read-back, disconnect, overlapping requests and changed sessions never report a confirmed rename.
+- Name operations never run, upload or delete programs.
+- Real hub renaming, Unicode display, chooser caching and power-cycle persistence remain unverified.

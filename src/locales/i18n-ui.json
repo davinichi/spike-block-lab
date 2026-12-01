@@ -378,5 +378,22 @@
   "同じモーター・共通設定の競合を確認し、同時実行を選びます": "I have checked motor and shared-setting conflicts and choose concurrent execution",
   "Pythonの英語名を設定": "Python names",
   "Pythonの英語名": "Python names",
-  "英語名を保存": "Save Python names"
+  "英語名を保存": "Save Python names",
+  "SPIKE本体の名前を変更": "Rename SPIKE hub",
+  "SPIKEを接続してから開きます。": "Connect SPIKE before opening.",
+  "新しい本体名": "New hub name",
+  "現在の本体名：": "Current hub name: ",
+  "本体名を読み直す": "Read hub name again",
+  "名前を変更する": "Rename hub",
+  "接続しているSPIKE本体の識別名を変更します。作品のプログラム名は変わりません。": "Change the connected SPIKE hub name. The project name stays the same.",
+  "例：Class-01": "Example: Class-01",
+  "本体名を読み取っています…": "Reading the hub name…",
+  "現在の本体名：読取り中": "Current hub name: reading",
+  "新しい名前を入力し、変更内容を確認してください。": "Enter the new name and review the change.",
+  "「名前を変更する」を押すと変更内容を確認できます。": "Press Rename hub to review the change.",
+  "本体名を変更し、読み直して確認しています…": "Renaming the hub and reading back the result…",
+  "変更完了は確認できません。": "The change could not be verified. ",
+  "本体名を読み取れません。": "Unable to read the hub name. ",
+  "英数字は29文字まで。日本語も入力できますが、UTF-8で29バイト以内です。接続先の一覧に旧名が残る場合は、切断して再検索してください。": "Use up to 29 UTF-8 bytes. If the connection chooser retains the old name, disconnect and search again.",
+  "本体名はUTF-8で29バイト以内です。英数字は29文字まで、日本語は文字数が少なくなります。": "Hub names must fit in 29 UTF-8 bytes. ASCII allows 29 characters; other characters may need more bytes."
 }

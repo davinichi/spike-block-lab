@@ -1,6 +1,6 @@
 // Standard SPIKE App 3 hub protocol over USB CDC (Web Serial).
 // Transport reference: https://developer.chrome.com/blog/lego-education-spike-web-bluetooth-web-serial/
-import {SpikeConnection,FrameReader} from './spike-ble.js?v=transport4';
+import {SpikeConnection,FrameReader} from './spike-ble.js?v=hub-name1';
 export const LEGO_USB_VENDOR_ID=1684;
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join(' ');
 
@@ -98,7 +98,7 @@ export class SpikeUsbConnection extends SpikeConnection{
   disconnect(error=Error('接続を切りました。')){
     const session=this.session;
     if(!session)return this.closePromise??Promise.resolve();
-    session.active=false;this.session=null;this.device=null;this.info=null;
+    session.active=false;this.session=null;this.device=null;this.info=null;this.hubName=null;
     session.port.removeEventListener?.('disconnect',session.onDisconnect);
     if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=null;}
     this.onLog(error.message);

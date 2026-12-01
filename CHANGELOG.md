@@ -8,6 +8,12 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## v1.4.0（2026年12月1日）
+
+- 「教員・指導者用」にSPIKE本体名の変更を追加。Bluetooth／USB共通で、本体名の読取・変更前の確認・変更後の読取照合に対応。ブラウザーのBluetoothDevice.nameは書き換えず、確認済みの本体名を接続表示に使います。
+- UTF-8で29バイト以内、NUL終端の公式命令を使用。未接続・通信中・接続先変更・取消・本体の拒否・タイムアウト・読取不一致を扱い、変更要求は自動再送しません。作品名や保存番号のプログラムは変更しません。
+- HTML／PDFマニュアル、利用資料、配布ZIPを更新。自動試験210件成功、入力検証の最終修正後も関連41件成功。模擬接続の画面確認を実施。実機の変更・日本語表示・電源再投入後の保持は未確認です。
+
 ## v1.3.1（2026年11月30日）
 
 - マイブロックのglobal宣言に日本語の旧変換名が残る不具合を修正。変数ID経由・日本語名経由の両方を保存済みの英語名へ統一しました。複数定義・引数・設定した英語名・保存読込の再発試験を追加し、自動試験202件成功。画面でもglobal行を確認しました。

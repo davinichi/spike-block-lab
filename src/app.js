@@ -1,10 +1,11 @@
+import {installHubNameManager} from './hub-name.js';
 import {installPythonNamesUI} from './python-names.js';
 import {installProjectMerge} from './project-merge.js?v=1.2.0';
 import {convertProject,isForeignProject,installInteropUI} from './project-interop.js';
 import {installNumericTextNormalization} from './numeric-text.js?v=1.0.1';
 import {installNotices} from './notices.js?v=hint-label1';
-import {installSlotManager} from './slot-manager.js?v=1.0.1';
-import {SpikeUsbConnection,usbEnvironment} from './spike-usb.js?v=transport4';
+import {installSlotManager} from './slot-manager.js?v=1.4.0';
+import {SpikeUsbConnection,usbEnvironment} from './spike-usb.js?v=hub-name1';
 import {installLanguageSwitch} from './language-switch.js';
 import {zipPythonFiles} from './python-files.js?v=1.0.1';
 import {installCodePanel} from './code-panel.js?v=1.0.1';
@@ -20,7 +21,7 @@ import {installCommonWorkspace,syncArgumentColours} from './common-blocks.js?v=1
 import {setBlockLanguage} from './blocks.js';
 import {generateStandard} from './standard.js?v=1.3.1-comments2';
 import {classroomSample,SAMPLE_NAMES} from './classroom-samples.js?v=1.0.2-school20261128';
-import {SpikeConnection,bluetoothEnvironment} from './spike-ble.js?v=transport4';
+import {SpikeConnection,bluetoothEnvironment} from './spike-ble.js?v=hub-name1';
 const $=id=>document.getElementById(id), STORAGE='spike-block-lab-v1';
 if(!DEBUG_EDITION)for(const value of ['pidRecording','syncGentle','syncNone','syncTrap','syncS','distanceRamp'])document.querySelector(`#sample option[value="${value}"]`)?.remove();
 setupClassroom(Blockly);configureMyBlockBlocks(Blockly,openMyBlockDialog);setBlockLanguage(Blockly,'standard');
@@ -40,7 +41,7 @@ $('variableForm').onsubmit=e=>{e.preventDefault();const name=$('variableName').v
 installMyBlockFlyout(workspace,openMyBlockDialog);
 let loading=false,dirty=false,latest=null,transferred=null,acting=false,checking=false,connecting=false,autosaveFailed=false;
 const codePreview=installCodePanel({root:$('programLayout'),panel:$('codePanel'),splitter:$('codeSplitter'),trigger:$('showCode'),closeButton:$('closeCodePanel'),code:$('code'),status:$('codeStatus'),jumpButton:$('jumpToProgram'),programTab:$('codeProgramTab'),runtimeTab:$('codeRuntimeTab'),filename:$('codeFilename'),returnFocus:$('fileMenu').querySelector('summary'),beforeOpen:()=>openPanel(false,false),onResize:()=>Blockly.svgResize(workspace)});
-let recordReceiver=null,slotManager=null;
+let recordReceiver=null,slotManager=null,hubNameManager=null;
 const logs=[];
 function log(message){logs.push(`${new Date().toISOString()} ${message}`);if(logs.length>300)logs.shift();$('log').textContent=logs.join('\n');$('lastLog').textContent=message.slice(0,80);}
 const notices=installNotices({workspace,programPanel:$('programNotice'),programText:$('buildStatus'),hint:$('editorHint'),programAction:$('programActionStatus'),saveNotice:$('saveNotice'),targets:{connect:$('connectStatus'),transfer:$('actionStatus'),sensor:$('sensorActionStatus'),recording:$('recordActionStatus')},onResize:()=>requestAnimationFrame(()=>Blockly.svgResize(workspace)),showConnection:()=>openPanel(true,false)});
@@ -90,7 +91,7 @@ function check(){
   finally{checking=false;}update();
 }
 function update(){
-  slotManager?.sync();
+  slotManager?.sync();hubNameManager?.sync();
   const busy=acting||connection.busy||connection.closing, connected=connection.connected,environment=$('connectionMethod').value==='usb'?usbEnvironment():bluetoothEnvironment();
   $('connectionMethod').disabled=!!(busy||connected||connecting);
   $('connect').hidden=connected;$('disconnect').hidden=!connected;$('connect').disabled=busy||!environment.available;$('disconnect').disabled=busy;
@@ -102,9 +103,9 @@ function update(){
   $('transferNotice').textContent=`番号 ${$('slot').value} のプログラムを上書きします。「転送して実行」は転送後すぐ動き始めます。`;
   $('connection').classList.toggle('connected',connected);$('connection').classList.toggle('connecting',connecting);
   $('connectionLabel').textContent=connecting?'SPIKE 接続確認中':connected?'SPIKE 接続中':'SPIKE 未接続';
-  const connectionDescription=connecting?'SPIKEへの接続を確認しています。':connected?`${connection.device.name||'SPIKE PRIME'}に接続中です。`:'SPIKEは未接続です。';
+  const connectionDescription=connecting?'SPIKEへの接続を確認しています。':connected?`${connection.displayName}に接続中です。`:'SPIKEは未接続です。';
   $('connection').title=connectionDescription+' 接続・転送を開く';$('connection').setAttribute('aria-label',connectionDescription+' 接続・転送を開く');
-  $('connectionState').textContent=connected?`${connection.device.name||'SPIKE PRIME'} / 本体 ${connection.info?.firmware??'確認中'}`:environment.message;
+  $('connectionState').textContent=connected?`${connection.displayName} / 本体 ${connection.info?.firmware??'確認中'}`:environment.message;
 }
 async function action(fn,where='transfer'){if(acting)return;acting=true;feedback('',false,where);update();try{await fn();}catch(error){feedback(error.message,true,where);log(error.message);}finally{acting=false;update();}}
 let connectionLayoutFrame=0;
@@ -131,7 +132,7 @@ $('newProject').onclick=()=>{if(dirty&&!confirm('新しくつくります。今�
 $('sample').onchange=()=>{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。残したい作品は先に保存してください。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)});if(name==='primarySchool01'||name==='primarySchool02'){const start=workspace.getTopBlocks(false).find(block=>block.type==='spike_start');if(start)requestAnimationFrame(()=>{workspace.setScale(.85);workspace.centerOnBlock(start.id);});}dirty=true;};
 $('language').onchange=()=>{restore(project());dirty=true;};
 $('undo').onclick=()=>workspace.undo(false);$('redo').onclick=()=>workspace.undo(true);$('fit').onclick=()=>workspace.zoomToFit();$('slot').onchange=update;
-$('connect').onclick=()=>action(async()=>{connecting=true;update();try{const info=await connection.connect();log(`接続: ${connection.device.name}, Hub OS ${info.firmware}`);sensorMonitor.connect();renderSensors();try{await startSensorReading();feedback('接続しました。接続機器と値を約0.5秒ごとに表示します。',false,'connect');}catch(error){feedback('接続しましたが、値の読取りを開始できませんでした。'+error.message,true,'connect');}}finally{connecting=false;update();}},'connect');
+$('connect').onclick=()=>action(async()=>{connecting=true;update();try{const info=await connection.connect();log(`接続: ${connection.displayName}, Hub OS ${info.firmware}`);sensorMonitor.connect();renderSensors();try{await startSensorReading();feedback('接続しました。接続機器と値を約0.5秒ごとに表示します。',false,'connect');}catch(error){feedback('接続しましたが、値の読取りを開始できませんでした。'+error.message,true,'connect');}}finally{connecting=false;update();}},'connect');
 $('connectionMethod').onchange=()=>{if(connection.connected||acting||connection.closing)return;connection=$('connectionMethod').value==='usb'?new SpikeUsbConnection(connectionCallbacks):new SpikeConnection(connectionCallbacks);transferred=null;update();};
 $('disconnect').onclick=()=>action(async()=>{await connection.disconnect();feedback('接続を切りました。本体で保存番号を選んで実行できます。',false,'connect');},'connect');
 async function transfer(run){
@@ -149,6 +150,7 @@ $('python').onclick=()=>{if(latest)download(zipPythonFiles(latest),filename()+'-
 $('pythonCombined').onclick=()=>{if(latest)download(latest.source,filename()+'.py','text/x-python');};
 $('help').onclick=()=>$('helpDialog').showModal();
 slotManager=installSlotManager({dialog:$('slotManagerDialog'),trigger:$('manageSlots'),closeButton:$('closeSlotManager'),select:$('deleteSlotNumber'),deleteButton:$('deleteSlotProgram'),status:$('slotDeleteStatus'),hubLabel:$('slotManagerHub'),getConnection:()=>connection,isBusy:()=>acting||connecting||connection.busy||connection.closing,runAction:action,onDeleted:slot=>{if(transferred?.slot===slot){transferred=null;$('transferStatus').textContent=`番号 ${slot} は削除済みです。実行するには再転送してください。`;}feedback(`本体の番号 ${slot} の削除応答を確認しました。`,false,'transfer');update();}});
+hubNameManager=installHubNameManager({document,getConnection:()=>connection,isBusy:()=>acting||connecting||connection.busy||connection.closing||!!connection.pending,runAction:fn=>action(fn,'connect')});
 
 $('retrieveRecording').onclick=()=>action(async()=>{
   const name=$('recordName').value.trim(),slot=Number($('recordSlot').value);

@@ -1,5 +1,6 @@
 // SPIKE App 3 BLE protocol. Reference: https://lego.github.io/spike-prime-docs/
 import {crc32} from './zip.js';
+import {hubNameBytes,readHubNameResponse,hubSession} from './hub-name.js';
 export const SERVICE='0000fd02-0000-1000-8000-00805f9b34fb';
 export const RX='0000fd02-0001-1000-8000-00805f9b34fb';
 export const TX='0000fd02-0002-1000-8000-00805f9b34fb';
@@ -69,6 +70,7 @@ export class SpikeConnection {
     Object.assign(this,{bluetooth,timeout,handshakeTimeout,onLog,onConsole,onChange,onDevices,onDeviceError});this.pending=null;this.device=null;this.busy=false;this.sensorParseWarned=false;
   }
   get connected(){return !!this.rx && !!this.device?.gatt?.connected;}
+  get displayName(){return this.hubName||this.device?.name||'SPIKE PRIME';}
   async connect() {
     if(this.device)throw Error('一度接続を切ってから、つなぎ直してください。');
     if(!this.bluetooth)throw Error('このブラウザはBluetooth接続に対応していません。ChromebookのChromeで開いてください。');
@@ -77,6 +79,7 @@ export class SpikeConnection {
     try {
       step('本体を選択');
       this.device=await this.bluetooth.requestDevice({filters:[{services:[SERVICE]}]});
+      this.sessionToken={};this.hubName=null;
       this.onLog('選択した本体：'+(this.device.name||'SPIKE PRIME'));
       this.onDisconnected=()=>{this.onLog('本体との接続が切れました。');this.reset(Error('本体との接続が切れました。'));};
       this.device.addEventListener('gattserverdisconnected',this.onDisconnected);
@@ -116,7 +119,7 @@ export class SpikeConnection {
   async writePacket(bytes){await this.rx.writeValueWithoutResponse(bytes);}
   reset(error) {
     const device=this.device;
-    this.device=null;this.rx=null;this.info=null;
+    this.device=null;this.rx=null;this.info=null;this.hubName=null;this.sessionToken=null;
     this.tx?.removeEventListener('characteristicvaluechanged',this.onNotify);
     this.tx=null;device?.removeEventListener('gattserverdisconnected',this.onDisconnected);
     if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=null;}
@@ -194,6 +197,29 @@ export class SpikeConnection {
       }
       return {slot,bytes:bytes.length,crc};
     } finally {this.busy=false;this.onChange();}
+  }
+  async getHubName(){
+    if(!this.connected||!this.info)throw Error('本体をつないでください。');
+    if(this.busy||this.pending)throw Error('前の通信が終わるまで待ってください。');
+    const session=hubSession(this);this.busy=true;this.onChange();
+    try{const name=readHubNameResponse(await this.request(Uint8Array.of(0x18),0x19));if(hubSession(this)!==session)throw Error('接続先が変わりました。');this.hubName=name;return name;}
+    finally{this.busy=false;this.onChange();}
+  }
+  async setHubName(value){
+    const {name,bytes}=hubNameBytes(value);
+    if(!this.connected||!this.info)throw Error('本体をつないでください。');
+    if(this.busy||this.pending)throw Error('前の通信が終わるまで待ってください。');
+    const session=hubSession(this);let accepted=false;this.busy=true;this.onChange();
+    try{
+      const payload=new Uint8Array(bytes.length+2);payload[0]=0x16;payload.set(bytes,1);
+      this.onLog('本体名の変更要求：'+name);await this.status(payload,0x17,'本体名の変更');accepted=true;
+      if(hubSession(this)!==session)throw Error('接続先が変わりました。');
+      const confirmed=readHubNameResponse(await this.request(Uint8Array.of(0x18),0x19));
+      if(hubSession(this)!==session)throw Error('接続先が変わりました。');
+      this.hubName=confirmed;if(confirmed!==name)throw Error('本体から読み取った名前が指定と一致しません。現在の本体名：'+confirmed);
+      this.onLog('変更後の本体名を確認：'+confirmed);return confirmed;
+    }catch(error){if(accepted)throw Error('本体は変更を受け付けましたが、再確認できませんでした。再接続して本体名を読み直してください。'+error.message);throw error;}
+    finally{this.busy=false;this.onChange();}
   }
   async clearSlot(slot){
     if(!Number.isInteger(slot)||slot<0||slot>19)throw Error('本体の保存番号は0〜19です。');

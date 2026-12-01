@@ -2,9 +2,9 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.3.1運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.4.0運用版です。**
 
-更新日：2026年11月30日。
+更新日：2026年12月1日。
 
 ## 別のサーバーで運用する
 
@@ -12,10 +12,10 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.3.1を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.3.1.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.3.1.pdf)
-- [v0.7.0〜v1.3.1の変遷履歴](CHANGELOG.md)
+- [SBL v1.4.0を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.0.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.0.pdf)
+- [v0.7.0〜v1.4.0の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
 複数人のマイブロックを集める場合は、[集約の手順・名前の重複・共有変数の注意点](docs/MYBLOCK-COLLABORATION.md)を参照してください。HTML／PDFマニュアルの第16章にも同じ説明を追加しました。
@@ -30,9 +30,9 @@ EBL、EBL-RT Web版、EBL-RT Windowsアプリはプレビュー版として開�
 
 開発の目的は、基本のプログラミングから計測・データ処理へ学びを広げることです。Windows PCの老朽化を理由に開発したものではありません。
 
-## 公開版v1.3.1の主な機能
+## 公開版v1.4.0の主な機能
 
-以下は公開サイトと、このリポジトリのv1.3.1ソースの機能です。
+以下は公開サイトと、このリポジトリのv1.4.0ソースの機能です。
 
 - 左右モーターの共通設定、距離移動、スピン・ピボット、ジャイロ旋回・直進。
 - モーター単独制御、回転方向を個別設定する専用同期、絶対角度指定（360度は0度）。
@@ -46,13 +46,19 @@ EBL、EBL-RT Web版、EBL-RT Windowsアプリはプレビュー版として開�
 
 PID走行・左右同期の専用記録はデバッグ版向けです。通常の公開一覧には出しませんが、旧作品を読み込む処理は維持します。ジャイロ初期化はドリフトを完全に防止するものではありません。
 
-## 日本語の名前とPythonの英語名（v1.3.1）
+## 日本語の名前とPythonの英語名（v1.4.0）
 
 ブロックの日本語名を残し、Pythonでは意味に合う英語名と日本語コメントを表示します。「教員・指導者用 → Pythonの英語名を設定」で変数・引数・マイブロックの英語名を変更できます。既存作品・保存読込との互換性を維持しています。オフラインの対応表による提案で、未知の名前は編集可能な仮名を使います。詳細は[設定手順と注意点](docs/PYTHON-NAMES.md)をご覧ください。
 
 複数の作品をまとめる機能も追加しました。実行順・変数の共有を選び、元作品を残して集約します。[作品集約の手順](docs/PROJECT-MERGE.md)。
 
 自動試験202件成功。日本語／英語画面、英語名の編集・自動保存・再読込・コード生成を確認しました。実機実行は今回未確認です。
+
+## SPIKE本体名の変更（v1.4.0）
+
+SPIKEをBluetoothまたはUSBで接続し、「教員・指導者用 → SPIKE本体の名前を変更」を開きます。現在名を本体から読み、新しい名前を確認して変更します。変更後も本体から読み直して照合します。英数字29文字／UTF-8で29バイト以内。作品名や保存プログラムは変更しません。[手順と注意点](docs/HUB-NAME.md)。
+
+今回の自動試験210件と関連試験41件に成功。実機の名前変更、日本語表示、再起動後の保持は今回未確認です。
 
 ## 数値欄の全角・半角（v1.0.1）
 
@@ -98,7 +104,7 @@ npm test
 npm start
 ```
 
-ブラウザーで http://127.0.0.1:8766/ を開きます。この手順で起動するのはv1.3.1です。公開用ファイルは `dist/` に生成します。詳細な日本語PDF・HTMLは収録済みです。マニュアルを再生成する場合はReportLabと日本語フォントが必要です。
+ブラウザーで http://127.0.0.1:8766/ を開きます。この手順で起動するのはv1.4.0です。公開用ファイルは `dist/` に生成します。詳細な日本語PDF・HTMLは収録済みです。マニュアルを再生成する場合はReportLabと日本語フォントが必要です。
 
 ## 検証範囲
 
@@ -304,7 +310,7 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 
 サンプル一覧の先頭2件を、利用者から提供された `Primary_School_1.spikelab` と `Primary_School_2.spikelab` に入れ替えました。作品内の名前に合わせ、一覧の表示は `Primary_School_01`、`Primary_School_02` を維持しています。添付作品の全ワークスペースとの一致、読み込み・保存再読込・Python生成を検証済みです。実機動作は今回未確認です。アプリの版番号はv1.0.2のままです。
 
-## v1.3.1：SBL・EBL作品の相互読み込み
+## v1.4.0：SBL・EBL作品の相互読み込み
 
 [使い方・対応範囲・元作品の保持](docs/PROJECT-INTEROP.md)。共通ブロックを変換し、機種固有のブロックは赤い要確認として内部の内容ごと保持します。残っている間は転送しません。変換後は別名にし、元作品も含めて保存します。自動試験186件とブラウザー操作で確認済み、実機は未確認です。
 

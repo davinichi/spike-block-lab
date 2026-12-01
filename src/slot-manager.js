@@ -13,7 +13,7 @@ export function installSlotManager({dialog,trigger,closeButton,select,deleteButt
   }
   trigger.onclick=()=>{
     const c=getConnection();if(isBusy()||!c.connected)return;
-    target={connection:c,session:session(c),name:c.device?.name||'SPIKE PRIME'};
+    target={connection:c,session:session(c),name:c.displayName||c.device?.name||'SPIKE PRIME'};
     select.replaceChildren();
     const OptionClass=select.ownerDocument.defaultView.Option;
     select.add(new OptionClass('保存番号を選んでください',''));

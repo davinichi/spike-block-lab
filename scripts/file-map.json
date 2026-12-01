@@ -207,5 +207,10 @@
   "SPIKE-Block-Lab-manual-v1.3.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.0.pdf",
   "manual-v1.3.0.html": "docs/manuals/manual-v1.3.0.html",
   "manual-v1.3.1.html": "docs/manuals/manual-v1.3.1.html",
-  "SPIKE-Block-Lab-manual-v1.3.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.1.pdf"
+  "SPIKE-Block-Lab-manual-v1.3.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.3.1.pdf",
+  "hub-name.js": "src/hub-name.js",
+  "hub-name.test.mjs": "tests/hub-name.test.mjs",
+  "HUB-NAME.md": "docs/HUB-NAME.md",
+  "manual-v1.4.0.html": "docs/manuals/manual-v1.4.0.html",
+  "SPIKE-Block-Lab-manual-v1.4.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.0.pdf"
 }
