@@ -28,6 +28,6 @@ SBL v1.4.0 ／ 2026年12月1日
 
 この操作では本体の識別名だけを変更します。作品ファイル名、作品内のプログラム名、プログラム保存番号の内容は変更しません。名前の変更のために本体プログラムを転送・削除・実行しません。
 
-SBL v1.4.0。公式通信仕様に基づくBluetooth／USBの模擬通信と画面の動作を自動試験。実機での名前変更、日本語表示、再接続・電源再投入後の保持は今回未確認です。
+SBL v1.4.0で追加。2026年12月1日、利用者から実機で本体名を問題なく変更できたとの報告を受領。接続方法・使用文字種は未記録で、日本語表示と電源再投入後の保持は未確認です。Bluetooth／USBの模擬通信と画面の自動試験も実施しています。
 
 通信の根拠：[LEGO公式のSetHubName／GetHubName仕様](https://lego.github.io/spike-prime-docs/messages.html#sethubnamerequest) と [文字列の長さの定義](https://lego.github.io/spike-prime-docs/glossary.html#term-null-terminated-string)。

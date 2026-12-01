@@ -212,5 +212,7 @@
   "hub-name.test.mjs": "tests/hub-name.test.mjs",
   "HUB-NAME.md": "docs/HUB-NAME.md",
   "manual-v1.4.0.html": "docs/manuals/manual-v1.4.0.html",
-  "SPIKE-Block-Lab-manual-v1.4.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.0.pdf"
+  "SPIKE-Block-Lab-manual-v1.4.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.0.pdf",
+  "manual-v1.4.1.html": "docs/manuals/manual-v1.4.1.html",
+  "SPIKE-Block-Lab-manual-v1.4.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.1.pdf"
 }

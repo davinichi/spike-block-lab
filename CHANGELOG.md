@@ -8,6 +8,12 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## v1.4.1（2026年12月1日）
+
+- 「音だけ」サンプルの初期音量を25から100へ変更。共通ヘルパーは音量を引数で受け取り、他のサンプルと保存済み作品の音量を維持します。
+- 本体名の変更について、同日に利用者から実機で問題なく変更できたとの報告を受領し、確認資料へ記録。接続方法・使用文字種・電源再投入後の保持は未記録です。
+- 画面と生成Pythonを確認し、自動試験210件に成功。HTML／PDFマニュアル・利用資料・配布ZIPを更新しました。実際の音量の聞こえ方は今回未確認です。
+
 ## v1.4.0（2026年12月1日）
 
 - 「教員・指導者用」にSPIKE本体名の変更を追加。Bluetooth／USB共通で、本体名の読取・変更前の確認・変更後の読取照合に対応。ブラウザーのBluetoothDevice.nameは書き換えず、確認済みの本体名を接続表示に使います。

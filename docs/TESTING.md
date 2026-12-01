@@ -442,3 +442,12 @@ Blockly procedure globals may request a variable by its Japanese label instead o
 - Cancel, invalid names, NAK, timeout, mismatched read-back, disconnect, overlapping requests and changed sessions never report a confirmed rename.
 - Name operations never run, upload or delete programs.
 - Real hub renaming, Unicode display, chooser caching and power-cycle persistence remain unverified.
+
+
+### User hardware report, 2026-12-01
+
+The user confirmed hub renaming worked without problems. Transport, character set and power-cycle persistence were not specified. This report does not establish separate BLE/USB/Unicode/persistence coverage.
+
+### Sound-only sample, v1.4.1
+
+The Sound only example now starts at volume 100 instead of 25; other sample tones retain their settings. Browser UI and generated Python show 100. Audible loudness remains unverified by the agent.

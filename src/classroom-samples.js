@@ -6,7 +6,7 @@ function chain(nodes){let next;for(const b of [...nodes].reverse())next={...b,..
 const start=(nodes,x=50,y=40)=>({type:'spike_start',x,y,next:{block:chain(nodes)}});
 const pixel=brightness=>node('lab_pixel',{}, {X:2,Y:2,BRIGHTNESS:brightness});
 const wait=seconds=>node('lab_wait',{}, {SECONDS:seconds});
-const tone=()=>node('lab_sound_tone',{VOLUME:25}, {FREQUENCY:440,MS:300});
+const tone=(volume=25)=>node('lab_sound_tone',{VOLUME:volume}, {FREQUENCY:440,MS:300});
 const pair=()=>node('lab_pair',{LEFT:'B',RIGHT:'C'});
 const drive=(speed,amount=10)=>node(speed<0?'lab_drive_backward':'lab_drive_forward',{},{SPEED:Math.abs(speed),CM:amount});
 export function classroomSample(name) {
@@ -73,7 +73,7 @@ export function classroomSample(name) {
     recording:[start([node('lab_log_start',{NAME:'Record1'}),node('controls_repeat_ext',{}, {TIMES:10,DO:chain([node('lab_log_value',{LABEL:'time_s'},{VALUE:node('lab_timer')}),wait(.1)])}),node('lab_log_end'),node('lab_text',{}, {TEXT:{type:'text',fields:{TEXT:'DONE'}}})])],
     ramp:[start([pair(),node('lab_ramp',{PROFILE:'s'},{UP:1,DOWN:1}),node('lab_geometry',{DIAMETER:56}),drive(20,30),wait(1),drive(-20,30)])],
     battery:[start([node('lab_wait_until',{}, {BOOL:node('lab_button',{BUTTON:'LEFT'})}),node('lab_tone_ms',{}, {FREQUENCY:262,MS:1000,VOLUME:25}),node('lab_display_abacus',{}, {VALUE:node('lab_battery_voltage')})])],
-    sound:[start([tone()])],
+    sound:[start([tone(100)])],
     absolute:[start([node('lab_motor_absolute',{PORT:'A',DIRECTION:'SHORTEST_PATH'},{SPEED:20,POSITION:0}),wait(1),node('lab_motor_absolute',{PORT:'A',DIRECTION:'CLOCKWISE'},{SPEED:20,POSITION:90}),wait(1),node('lab_motor_absolute',{PORT:'A',DIRECTION:'COUNTERCLOCKWISE'},{SPEED:20,POSITION:0})])],
     motor:[start([node('lab_motor_single_angle',{PORT:'A'},{SPEED:20,DEGREES:90}),wait(.5),node('lab_motor_single_angle',{PORT:'A'},{SPEED:-20,DEGREES:90})])],
     drive:[start([pair(),node('lab_geometry',{DIAMETER:56}),drive(20),wait(1),drive(-20)])],
