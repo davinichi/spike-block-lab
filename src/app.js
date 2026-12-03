@@ -6,7 +6,7 @@ import {installNumericTextNormalization} from './numeric-text.js?v=1.0.1';
 import {installNotices} from './notices.js?v=hint-label1';
 import {installSlotManager} from './slot-manager.js?v=1.4.0';
 import {SpikeUsbConnection,usbEnvironment} from './spike-usb.js?v=hub-name1';
-import {installLanguageSwitch} from './language-switch.js';
+import {installLanguageSwitch} from './language-switch.js?v=language-switch-20261201';
 import {zipPythonFiles} from './python-files.js?v=1.0.1';
 import {installCodePanel} from './code-panel.js?v=1.0.1';
 import {DEBUG_EDITION} from './edition.js';
@@ -22,11 +22,13 @@ import {setBlockLanguage} from './blocks.js';
 import {generateStandard} from './standard.js?v=1.3.1-comments2';
 import {classroomSample,SAMPLE_NAMES} from './classroom-samples.js?v=1.4.1-sound100';
 import {SpikeConnection,bluetoothEnvironment} from './spike-ble.js?v=hub-name1';
+if(window.SBLStartup?.failed)throw Error('Startup was cancelled. Reload the page.');
+let startupComplete=false;
 const $=id=>document.getElementById(id), STORAGE='spike-block-lab-v1';
 if(!DEBUG_EDITION)for(const value of ['pidRecording','syncGentle','syncNone','syncTrap','syncS','distanceRamp'])document.querySelector(`#sample option[value="${value}"]`)?.remove();
 setupClassroom(Blockly);configureMyBlockBlocks(Blockly,openMyBlockDialog);setBlockLanguage(Blockly,'standard');
 const theme=Blockly.Theme.defineTheme('spikelab',{base:Blockly.Themes.Classic,fontStyle:{family:'"Yu Gothic UI", Meiryo, sans-serif',size:12},componentStyles:{workspaceBackgroundColour:'#fbfcfd',toolboxBackgroundColour:'#fff8d6',flyoutBackgroundColour:'#eef3f5',flyoutOpacity:1,scrollbarColour:'#b9c9ce',insertionMarkerColour:'#126c67'}});
-const workspace=Blockly.inject('blocklyDiv',{toolbox:classroomToolbox(),theme,renderer:'zelos',media:'vendor/media/',trashcan:true,grid:{spacing:24,length:2,colour:'#e5ebee',snap:false},zoom:{controls:true,wheel:true,startScale:.85,minScale:.35,maxScale:1.5},move:{scrollbars:true,drag:true,wheel:true},sounds:false});
+const workspace=Blockly.inject('blocklyDiv',{toolbox:classroomToolbox(),theme,renderer:'zelos',media:new URL('./vendor/media/',import.meta.url).href,trashcan:true,grid:{spacing:24,length:2,colour:'#e5ebee',snap:false},zoom:{controls:true,wheel:true,startScale:.85,minScale:.35,maxScale:1.5},move:{scrollbars:true,drag:true,wheel:true},sounds:false});
 installCommonWorkspace(workspace,Blockly);
 const numericDefaults=numericInputDefaults(classroomToolbox());
 installNumericTextNormalization(Blockly,{document,notice:$('numberInputNotice')});
@@ -70,7 +72,7 @@ const projectInterop=installInteropUI({document,target:'sbl',download,getProject
 const projectMerge=installProjectMerge({document,getProject:()=>project(),applyProject:data=>{restore(data);dirty=true;},download,notify:feedback});
 installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null;check();saveLocal();feedback('Pythonの英語名を保存しました。');}});
 function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
-function saveLocal(){if(loading)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
+function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
 function restore(data){
   validateProject(data);const backup=project();loading=true;
   try{setBlockLanguage(Blockly,data.language);workspace.updateToolbox(classroomToolbox(data.language));Blockly.serialization.workspaces.load(data.workspace,workspace);$('projectName').value=data.name;$('language').value=data.language;workspace.clearUndo();}
@@ -226,6 +228,11 @@ $('libraryFile').onchange=()=>action(async()=>{
 new ResizeObserver(()=>Blockly.svgResize(workspace)).observe($('blocklyDiv'));
 window.addEventListener('resize',()=>Blockly.svgResize(workspace));window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
 try{const saved=localStorage.getItem(STORAGE);if(saved)restore(JSON.parse(saved));else restore({format:'spike-block-lab',version:1,name:'DisplayTest',language:'standard',workspace:classroomSample('lights')});}
-catch(error){log('復元できませんでした: '+error.message);loading=true;Blockly.serialization.workspaces.load(classroomSample('lights'),workspace);loading=false;check();$('saveState').textContent='前の自動保存を復元できませんでした。';}
+catch(error){log('復元できませんでした: '+error.message);throw Error('保存した作品を復元できませんでした。元の自動保存は変更していません。', {cause:error});}
 
 installLanguageSwitch({save:()=>localStorage.setItem(STORAGE,JSON.stringify(project())),connected:()=>connection.connected,clearDirty:()=>{dirty=false;}});
+
+// Do not autosave a partial workspace while startup or restoration is incomplete.
+await new Promise(resolve=>setTimeout(resolve,0));
+startupComplete=true;
+window.SBLStartup?.ready();

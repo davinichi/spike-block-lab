@@ -451,3 +451,11 @@ The user confirmed hub renaming worked without problems. Transport, character se
 ### Sound-only sample, v1.4.1
 
 The Sound only example now starts at volume 100 instead of 25; other sample tones retain their settings. Browser UI and generated Python show 100. Audible loudness remains unverified by the agent.
+
+## v1.4.2 起動・読み込みの検証
+
+- 同一内容ハッシュのフォルダーから日本語・英語のJS/CSS/Blocklyを読み込み、単一のモジュールURLに統一。
+- 通信・スクリプトエラー、起動例外、30秒のタイムアウトで案内し、起動完了前の操作を停止。
+- 既存作品・英語名設定・マイブロックを維持。復元失敗時に元の自動保存を上書きしないことと取り出しを確認。
+- 再読み込み時に全モジュールを更新取得し、ブラウザーの作品データは削除しない。
+- 学校のChromebookの自動シャットダウン後の再現確認は未実施。原因の特定・全環境での解消を意味しません。

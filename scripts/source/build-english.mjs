@@ -32,7 +32,7 @@ export async function buildEnglish(root,out,files){
         .replaceAll('href="EBL-RT-COMMON-GROUPS.txt"','href="../EBL-RT-COMMON-GROUPS.txt"')
         .replace('<a id="manualDownload"','<a class="menu-action" href="guide.html" target="_blank" rel="noopener">English quick-start guide</a><a id="manualDownload"');
     }
-    if(name==='app.js')source=source.replace("media:'vendor/media/'","media:'../vendor/media/'");
+    if(name==='app.js')source=source.replace("new URL('./vendor/media/',import.meta.url)","new URL('../vendor/media/',import.meta.url)");
     await writeFile(path.join(target,name),source);
   }
   await copyFile(path.join(root,'guide-en.html'),path.join(target,'guide.html'));

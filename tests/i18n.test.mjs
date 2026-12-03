@@ -55,7 +55,7 @@ test('English supports Japanese custom argument and My Block names',()=>{
 test('English modules parse and both pages include the language switch',()=>{
  for(const name of readdirSync('dist/en').filter(name=>name.endsWith('.js')))run(process.execPath,['--check','dist/en/'+name]);
  const html=readFileSync('dist/en/index.html','utf8');
- assert.match(html,/<html lang="en">/);assert.match(html,/\.\.\/vendor\/en.js/);
+ assert.match(html,/<html lang="en">/);assert.match(html,/assets\/[a-f0-9]+\/vendor\/en.js/);
  assert.match(html,/English quick-start guide/);
  for(const path of ['dist/app.js','dist/en/app.js'])assert.match(readFileSync(path,'utf8'),/installLanguageSwitch\(/);
 });

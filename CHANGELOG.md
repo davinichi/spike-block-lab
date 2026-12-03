@@ -8,6 +8,13 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## v1.4.2（2026年12月3日）
+
+- 起動時に最新の更新識別子を確認し、画面・JS・CSS・Blocklyを同じ内容ハッシュ付きのフォルダーから読み込む方式に変更。
+- 起動完了前の操作を止め、読み込み失敗・例外・30秒のタイムアウトに再読み込みを案内。明示的な再読み込みでは各モジュールを更新取得します。
+- 自動保存の復元失敗時は初期作品で上書きせず、元の自動保存を作品ファイルとして取り出せます。既存作品と設定を維持。
+- HTML／PDFマニュアルに再起動後の対処を追加。自動試験218件と日英の画面確認を実施。学校のChromebookでの再現・効果確認は未実施です。
+
 ## v1.4.1（2026年12月1日）
 
 - 「音だけ」サンプルの初期音量を25から100へ変更。共通ヘルパーは音量を引数で受け取り、他のサンプルと保存済み作品の音量を維持します。

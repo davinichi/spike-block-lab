@@ -2,9 +2,9 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.4.1運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.4.2運用版です。**
 
-更新日：2026年12月1日。
+更新日：2026年12月3日。
 
 ## 別のサーバーで運用する
 
@@ -12,10 +12,10 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.4.1を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.1.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.1.pdf)
-- [v0.7.0〜v1.4.1の変遷履歴](CHANGELOG.md)
+- [SBL v1.4.2を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.2.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.2.pdf)
+- [v0.7.0〜v1.4.2の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
 複数人のマイブロックを集める場合は、[集約の手順・名前の重複・共有変数の注意点](docs/MYBLOCK-COLLABORATION.md)を参照してください。HTML／PDFマニュアルの第16章にも同じ説明を追加しました。
@@ -30,9 +30,9 @@ EBL、EBL-RT Web版、EBL-RT Windowsアプリはプレビュー版として開�
 
 開発の目的は、基本のプログラミングから計測・データ処理へ学びを広げることです。Windows PCの老朽化を理由に開発したものではありません。
 
-## 公開版v1.4.1の主な機能
+## 公開版v1.4.2の主な機能
 
-以下は公開サイトと、このリポジトリのv1.4.1ソースの機能です。
+以下は公開サイトと、このリポジトリのv1.4.2ソースの機能です。
 
 - 左右モーターの共通設定、距離移動、スピン・ピボット、ジャイロ旋回・直進。
 - モーター単独制御、回転方向を個別設定する専用同期、絶対角度指定（360度は0度）。
@@ -63,6 +63,17 @@ SPIKEをBluetoothまたはUSBで接続し、「教員・指導者用 → SPIKE�
 ## 音だけサンプルの音量（v1.4.1）
 
 サンプル「音だけ」を開いたときの音量を25から100へ変更しました。ブロックの音量欄で必要に応じて下げられます。他のサンプルや保存済み作品の音量は変更しません。画面と生成Python（440Hz・300ms・音量100）を確認し、自動試験210件に成功しました。実際の聞こえ方は今回未確認です。
+
+## 起動時の読み込みと作品の保護（v1.4.2）
+
+授業でのChromebook再起動後の不調報告を受け、起動を見直しました。原因がキャッシュや通信だったと断定するものではありません。
+
+- サーバーの更新識別子をキャッシュなしで確認し、JS・CSS・Blocklyを同じ内容ハッシュのフォルダーから読み込みます。JSの相対参照を一つのURLに揃え、二重登録を防ぎます。
+- 起動完了まで操作を待ち、通信エラー・起動例外・30秒のタイムアウト時は再読み込みを案内します。
+- 再読み込みは必要なモジュールを更新取得し、作品データを消しません。作品の復元に失敗したら元の自動保存を上書きせず、そのまま取り出せます。
+- 既存作品形式・自動保存キー・英語名設定・マイブロックの互換性を維持。自動試験218件成功。日英画面の起動・作品復元・エラー案内・再取得をブラウザーで確認しました。
+
+[起動トラブルの手順](docs/manuals/manual-v1.4.2.html)も更新しました。最初の更新時はCtrl＋Shift＋Rでv1.4.2を読み込んでください。学校のChromebookでの再発防止効果は追加確認が必要です。
 
 ## 数値欄の全角・半角（v1.0.1）
 

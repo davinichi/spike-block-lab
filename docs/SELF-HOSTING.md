@@ -1,13 +1,13 @@
 # SBLを別のサーバーで運用する
 
-2026年11月30日更新。対象：**SPIKE Block Lab v1.4.1／標準Hub OS**。
+2026年11月30日更新。対象：**SPIKE Block Lab v1.4.2／標準Hub OS**。
 
 SBLはHTML・JavaScript・画像・マニュアルを配信する静的Webアプリです。サーバー側のPython実行環境・データベース・ChatGPT／Sitesのアカウントや認証キーは不要です。SPIKEとの通信は、利用者のパソコンのブラウザーが直接行います。サーバーへSPIKEを接続する構成ではありません。
 
 ## 1. ダウンロードするもの
 
-- [サーバー配置用ZIP](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.4.1-self-host.zip)
-- [ZIPのSHA-256](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.4.1-self-host.zip.sha256)
+- [サーバー配置用ZIP](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.4.2-self-host.zip)
+- [ZIPのSHA-256](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.4.2-self-host.zip.sha256)
 - [導入・授業前の確認表](https://github.com/davinichi/spike-block-lab/blob/main/docs/SELF-HOSTING-CHECKLIST.md)
 
 GitHubの通常の「Code → Download ZIP」は開発用ソースです。すぐに配置する場合は、上の**サーバー配置用ZIP**を使ってください。
@@ -15,10 +15,10 @@ GitHubの通常の「Code → Download ZIP」は開発用ソースです。す�
 ZIPの照合例（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\spike-block-lab-v1.4.1-self-host.zip -Algorithm SHA256
+Get-FileHash .\spike-block-lab-v1.4.2-self-host.zip -Algorithm SHA256
 ```
 
-Linuxでは、ZIPと`.sha256`を同じフォルダーへ保存して`sha256sum -c spike-block-lab-v1.4.1-self-host.zip.sha256`を実行できます。
+Linuxでは、ZIPと`.sha256`を同じフォルダーへ保存して`sha256sum -c spike-block-lab-v1.4.2-self-host.zip.sha256`を実行できます。
 
 展開すると、次のものが入っています。
 
@@ -126,3 +126,7 @@ GitHub Actionsの「Self-host distribution」を手動実行すると、同じ�
 添付の`LICENSE.txt`と`THIRD_PARTY.md`、`www/vendor/LICENSE`などの第三者ライセンスを保持してください。独自コードは教育目的の利用ライセンスです。対象範囲・再配布・改変・免責の詳細は原文を参照してください。
 
 配布ZIPの展開、各ファイルのハッシュ、公開用ファイルの取り込み、同梱マニュアル・ライセンス、Node補助サーバーからの日本語／英語の配信とMIME型を自動検証します。Docker／Caddy／nginxの実サーバー運用、DNS・証明書発行、学校ネットワークと実機接続は環境ごとに確認が必要で、今回の検証済み範囲には含めません。現在の公開サイトやアクセス設定を変更する資料ではありません。
+
+### v1.4.2以降の起動ファイル
+
+`www/`の全ファイルを一式で配置してください。`release.json`と`assets/`内の内容ハッシュ付きフォルダーも必要です。`index.html`だけを差し替えると版の確認に失敗して起動できません。更新時は新しい一式を準備して切り替え、HTMLとrelease.jsonには長期キャッシュを設定しないでください。作品データは端末のブラウザーにあり、再読み込みでは削除しません。

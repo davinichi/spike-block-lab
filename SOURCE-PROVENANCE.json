@@ -1,7 +1,7 @@
 {
-  "version": "1.4.1",
-  "synced_on": "2026-12-01",
-  "source_commit": "f93a00f4cdc7a7df8279ff7f17bc7e1a2adb4929",
+  "version": "1.4.2",
+  "synced_on": "2026-12-03",
+  "source_commit": "3bbec4f02dfd148b4ebbf29555549e5ff286d25c",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -216,7 +216,7 @@
     },
     {
       "path": "TESTING.md",
-      "sha256": "68b2725148a4923aefca4a55a0654919da1a900dd377a2f6d9cc3d50ad40581e",
+      "sha256": "2ff8fedbbb418645c2c348ce1015f3d36538e6fc0b9228b14fcdd0ce8acfe021",
       "repository_path": "docs/TESTING.md"
     },
     {
@@ -226,7 +226,7 @@
     },
     {
       "path": "app.js",
-      "sha256": "b55fcf098b9a522a38c6895a9633a18e5383ce40d50655d1a7b38ebb92df825b",
+      "sha256": "e1d8ce358b05f9000f6a3fdb9c5b4cb668a155e65ae2d9a23c0373bf62f1cc63",
       "repository_path": "src/app.js"
     },
     {
@@ -256,12 +256,12 @@
     },
     {
       "path": "build-english.mjs",
-      "sha256": "3a6dce145bd302ee1f097b30d53df32ecf5ddc58e0ac7688f6c23cbee9751d86",
+      "sha256": "bf6860566357102e51d0c228a8e4c3fc7b94881c4bdd9bdd78dce55993a1fab7",
       "repository_path": "scripts/source/build-english.mjs"
     },
     {
       "path": "build.mjs",
-      "sha256": "e2b7bfe2371b0660e80ebc7dd32abdf253dad17d986fb9c4398573d4393b8b17",
+      "sha256": "e8cb38634a0c80aad5faeb8befd6e705577ca0ebd9dc12cf07583b17db0e64a5",
       "repository_path": "scripts/source/build.mjs"
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "path": "guide-en.html",
-      "sha256": "3fb916002166bfbcc1ed8a60a5209833ee8f1872b0a94d87ba880ab3d597b9fb",
+      "sha256": "3fb737282073d73f55890411d744620c2962267bc945083529d33eaa590c795e",
       "repository_path": "docs/guide-en.html"
     },
     {
@@ -416,17 +416,17 @@
     },
     {
       "path": "i18n.test.mjs",
-      "sha256": "18438fcfda5dce10e0648d7ab6b639e79b8e4875ad15bc134b755a1451648f08",
+      "sha256": "cffd964e95a9881d7370f22d3a6adf998a3c487984d0a3266acab7a58ae19990",
       "repository_path": "tests/i18n.test.mjs"
     },
     {
       "path": "index.html",
-      "sha256": "b7369feff08da10e9baae5d92a3aac54f2e67954ff9e19ccc76b537d1ef11739",
+      "sha256": "3afbec56d36d2c02daa6156c0500a76fad15446d3c06389428a444deddb831cc",
       "repository_path": "src/index.html"
     },
     {
       "path": "language-switch.js",
-      "sha256": "d65ca8fdee54ff544d58c418d706d8db8d727270016d84616c785aac40b4c145",
+      "sha256": "4ed162ecde4ecfaab25aa2d75a8f4079d52055202aa4752d1ce98ef85512efe0",
       "repository_path": "src/language-switch.js"
     },
     {
@@ -436,7 +436,7 @@
     },
     {
       "path": "manual-data.json",
-      "sha256": "5a68b862c8450d1a3f7f2d077a27c0a3a65044a5a6e1a9707b53ad4dc04d2186",
+      "sha256": "01a91714011c0d38c6e6871ead04aa6ceb5345ffa0bbbff837ccabf8d787f87d",
       "repository_path": "docs/manuals/manual-data.json"
     },
     {
@@ -631,7 +631,7 @@
     },
     {
       "path": "model.js",
-      "sha256": "4b06d5b9d487e9cd4b9ac5e4fca6761ca1c5e404e090b06a4e2b608ce251e87b",
+      "sha256": "158e17d27444cc355f945f468b76fb117f3694e7217199557b0a3d0e3e332dbf",
       "repository_path": "src/model.js"
     },
     {
@@ -686,7 +686,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "f159734595652743871d226aa04924852378f1290986dd9b8bb6de7c53ff7e47",
+      "sha256": "307d5e1b3a569754492e5c56c83b00f76a55b6ff5aa9acadd9728745d330ab10",
       "repository_path": "package-lock.json"
     },
     {
@@ -1028,6 +1028,31 @@
       "path": "manual-v1.4.1.html",
       "sha256": "d770527fa19d94620c08975daa97e2dd5771faad3d909f4358b03800a5661c32",
       "repository_path": "docs/manuals/manual-v1.4.1.html"
+    },
+    {
+      "path": "SPIKE-Block-Lab-manual-v1.4.2.pdf",
+      "sha256": "22057c89f65553354119c8bb08cb616081273e0afbf69048bdf7252477235194",
+      "repository_path": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.2.pdf"
+    },
+    {
+      "path": "build-startup.mjs",
+      "sha256": "a16373bab9ee75e5fa6d5afa723cf842d37c1564390f8e6cb145bcac54e06db8",
+      "repository_path": "scripts/source/build-startup.mjs"
+    },
+    {
+      "path": "manual-v1.4.2.html",
+      "sha256": "e3a8be5968e35f0490cf0d1eec25090f7f5ee34446eb5594cb8f266409c0cc7f",
+      "repository_path": "docs/manuals/manual-v1.4.2.html"
+    },
+    {
+      "path": "startup.js",
+      "sha256": "349f8f05701f5b6817de4c39ce1e415736654cbc6737c368a61c4eb0887ccfac",
+      "repository_path": "src/startup.js"
+    },
+    {
+      "path": "startup.test.mjs",
+      "sha256": "e8b3a432d013a0efa36a6db25b721f99ba5c5441941cb3b01c16b18613253cea",
+      "repository_path": "tests/startup.test.mjs"
     }
   ],
   "excluded": [

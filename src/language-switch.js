@@ -3,10 +3,10 @@ export function installLanguageSwitch({save, connected, clearDirty}) {
   const english=document.documentElement.lang==='en';
   const label=document.createElement('label');
   label.className='display-language';
-  label.append(english?'Language ':'言語 ');
+  label.append(english?'言語 ':'Language ');
   const select=document.createElement('select');
   select.id='displayLanguage';
-  select.setAttribute('aria-label','言語 / Language');
+  select.setAttribute('aria-label',english?'言語':'Language');
   select.add(new Option('日本語','ja'));
   select.add(new Option('English','en'));
   select.value=english?'en':'ja';
