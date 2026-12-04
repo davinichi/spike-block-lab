@@ -219,5 +219,7 @@
   "startup.test.mjs": "tests/startup.test.mjs",
   "build-startup.mjs": "scripts/source/build-startup.mjs",
   "manual-v1.4.2.html": "docs/manuals/manual-v1.4.2.html",
-  "SPIKE-Block-Lab-manual-v1.4.2.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.2.pdf"
+  "SPIKE-Block-Lab-manual-v1.4.2.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.2.pdf",
+  "manual-v1.4.3.html": "docs/manuals/manual-v1.4.3.html",
+  "SPIKE-Block-Lab-manual-v1.4.3.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.3.pdf"
 }

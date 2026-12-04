@@ -13,8 +13,8 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 ## 利用先・マニュアル・変更履歴
 
 - [SBL v1.4.2を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.2.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.2.pdf)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.3.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.3.pdf)
 - [v0.7.0〜v1.4.2の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
@@ -64,16 +64,15 @@ SPIKEをBluetoothまたはUSBで接続し、「教員・指導者用 → SPIKE�
 
 サンプル「音だけ」を開いたときの音量を25から100へ変更しました。ブロックの音量欄で必要に応じて下げられます。他のサンプルや保存済み作品の音量は変更しません。画面と生成Python（440Hz・300ms・音量100）を確認し、自動試験210件に成功しました。実際の聞こえ方は今回未確認です。
 
-## 起動時の読み込みと作品の保護（v1.4.2）
+## 起動待ちの改善と作品の保護（v1.4.3）
 
-授業でのChromebook再起動後の不調報告を受け、起動を見直しました。原因がキャッシュや通信だったと断定するものではありません。
+最新版の確認は起動後に行い、確認できなくても起動や編集を止めません。同じ更新識別子のプログラムとBlocklyを読み込む方式は維持します。
 
-- サーバーの更新識別子をキャッシュなしで確認し、JS・CSS・Blocklyを同じ内容ハッシュのフォルダーから読み込みます。JSの相対参照を一つのURLに揃え、二重登録を防ぎます。
-- 起動完了まで操作を待ち、通信エラー・起動例外・30秒のタイムアウト時は再読み込みを案内します。
-- 再読み込みは必要なモジュールを更新取得し、作品データを消しません。作品の復元に失敗したら元の自動保存を上書きせず、そのまま取り出せます。
-- 既存作品形式・自動保存キー・英語名設定・マイブロックの互換性を維持。自動試験218件成功。日英画面の起動・作品復元・エラー案内・再取得をブラウザーで確認しました。
-
-[起動トラブルの手順](docs/manuals/manual-v1.4.2.html)も更新しました。最初の更新時はCtrl＋Shift＋Rでv1.4.2を読み込んでください。学校のChromebookでの再発防止効果は追加確認が必要です。
+- 編集エリア上部に準備状況を表示。読み込み失敗時は、画面・ブロック・プログラム・保存作品の復元のどの段階で止まったかを案内します。
+- 15秒で遅延を通知し、60秒で再読み込みを案内。自動再読み込みや全モジュールの一括再取得は行いません。
+- 復元失敗時は初期作品で上書きせず、元の自動保存を作品ファイルとして取り出せます。保存場所・作品形式は維持します。
+- 通常のReloadはキャッシュを再利用する場合があります。Ctrl＋Shift＋Rはキャッシュを使わず読み直します。どちらも自動保存作品を削除しません。閲覧データは削除しないでください。
+- 自動試験221件、日本語／英語の起動と障害時の表示を確認。学校のChromebookでの改善効果は未確認です。
 
 ## 数値欄の全角・半角（v1.0.1）
 

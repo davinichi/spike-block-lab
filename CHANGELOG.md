@@ -8,6 +8,15 @@
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
 
+## v1.4.3（2026-12-04）
+
+- 最新版の確認を起動後に移し、確認通信の遅延・失敗では起動や編集を止めないよう変更。
+- 準備状況を編集エリア上部に表示。15秒で遅延、60秒で失敗した段階と再読み込みを案内。
+- 全画面を隠す待ち表示と再読み込み時の全モジュール一括再取得を廃止。同一版の資源読み込みと整合性検証は維持。
+- 元の自動保存の保護と復旧用ファイルの取り出しを維持。既存作品の形式・保存場所は変更なし。
+- 日本語HTML／PDFと英語ガイド、別サーバー向け手順・配布ZIPを更新。通常のReloadとCtrl＋Shift＋Rの違いを追記。
+- 自動試験221件成功、日英表示と読み込み障害を確認。学校のChromebookでの再発防止効果は未確認。
+
 ## v1.4.2（2026年12月3日）
 
 - 起動時に最新の更新識別子を確認し、画面・JS・CSS・Blocklyを同じ内容ハッシュ付きのフォルダーから読み込む方式に変更。

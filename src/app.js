@@ -26,6 +26,7 @@ if(window.SBLStartup?.failed)throw Error('Startup was cancelled. Reload the page
 let startupComplete=false;
 const $=id=>document.getElementById(id), STORAGE='spike-block-lab-v1';
 if(!DEBUG_EDITION)for(const value of ['pidRecording','syncGentle','syncNone','syncTrap','syncS','distanceRamp'])document.querySelector(`#sample option[value="${value}"]`)?.remove();
+window.SBLStartup?.phase('ブロック編集の準備','Preparing the block editor');
 setupClassroom(Blockly);configureMyBlockBlocks(Blockly,openMyBlockDialog);setBlockLanguage(Blockly,'standard');
 const theme=Blockly.Theme.defineTheme('spikelab',{base:Blockly.Themes.Classic,fontStyle:{family:'"Yu Gothic UI", Meiryo, sans-serif',size:12},componentStyles:{workspaceBackgroundColour:'#fbfcfd',toolboxBackgroundColour:'#fff8d6',flyoutBackgroundColour:'#eef3f5',flyoutOpacity:1,scrollbarColour:'#b9c9ce',insertionMarkerColour:'#126c67'}});
 const workspace=Blockly.inject('blocklyDiv',{toolbox:classroomToolbox(),theme,renderer:'zelos',media:new URL('./vendor/media/',import.meta.url).href,trashcan:true,grid:{spacing:24,length:2,colour:'#e5ebee',snap:false},zoom:{controls:true,wheel:true,startScale:.85,minScale:.35,maxScale:1.5},move:{scrollbars:true,drag:true,wheel:true},sounds:false});
@@ -227,6 +228,7 @@ $('libraryFile').onchange=()=>action(async()=>{
 },'program');
 new ResizeObserver(()=>Blockly.svgResize(workspace)).observe($('blocklyDiv'));
 window.addEventListener('resize',()=>Blockly.svgResize(workspace));window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+window.SBLStartup?.phase('保存した作品の復元','Restoring the saved project');
 try{const saved=localStorage.getItem(STORAGE);if(saved)restore(JSON.parse(saved));else restore({format:'spike-block-lab',version:1,name:'DisplayTest',language:'standard',workspace:classroomSample('lights')});}
 catch(error){log('復元できませんでした: '+error.message);throw Error('保存した作品を復元できませんでした。元の自動保存は変更していません。', {cause:error});}
 
