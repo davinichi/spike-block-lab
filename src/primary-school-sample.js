@@ -1,5 +1,5 @@
-// User-provided sample workspaces, replaced 2026-11-28. Clone before loading or editing.
-// Source files: Primary_School_1.spikelab and Primary_School_2.spikelab.
+// User-provided sample workspaces. Clone before loading or editing.
+// Primary_School_02 replaced from the supplied project on 2026-12-04.
 export const PRIMARY_SCHOOL_WORKSPACES = {
   "Primary_School_01": {
     "blocks": {
@@ -391,8 +391,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "spike_start",
           "id": "xA$8NcDyTNwDQ?OEvs1K",
-          "x": -2653,
-          "y": -611,
+          "x": -3089,
+          "y": -959,
           "next": {
             "block": {
               "type": "procedures_callnoreturn",
@@ -406,8 +406,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "3m/8=ve[:P0]oqVl3yo;",
-          "x": 578,
-          "y": -504,
+          "x": 546,
+          "y": -1026,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -440,7 +440,29 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                         "type": "lab_tread",
                         "id": "R%.}%FRV6S;,Sn$t^yet",
                         "fields": {
-                          "TREAD": 123
+                          "TREAD": 116
+                        },
+                        "next": {
+                          "block": {
+                            "type": "variables_set",
+                            "id": "W:KEIn6@FVAR@]xTXLI5",
+                            "fields": {
+                              "VAR": {
+                                "id": "446U/l3Vy2O*igCibIOy"
+                              }
+                            },
+                            "inputs": {
+                              "VALUE": {
+                                "shadow": {
+                                  "type": "math_number",
+                                  "id": "_pkkBcWHjH@$b6TmPPOt",
+                                  "fields": {
+                                    "NUM": 0.5
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     }
@@ -453,8 +475,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "NQMr9XH]!Epf-%/)v}N+",
-          "x": 573,
-          "y": -177,
+          "x": 547,
+          "y": -691,
           "extraState": {
             "params": [
               {
@@ -524,6 +546,38 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_movement_stop",
+                    "id": "4xPBAV%J4)u9de0$Pg^l",
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "jZVP9pnJLYWKnFuCN9y)",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "(zH1dq4hDQGwW^l4VrF(",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -532,8 +586,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "YXLz!?^]wq;XjcV#8^gD",
-          "x": 573,
-          "y": 31,
+          "x": 564,
+          "y": -400,
           "extraState": {
             "params": [
               {
@@ -603,6 +657,38 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_movement_stop",
+                    "id": "m~wR@Exq#0/X/f3Kxe[M",
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "zsuA`ctWDWPq2zLw%OSO",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "WBKShV4:*6oN/]d3-_nT",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -611,8 +697,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "6m^~b?@[-:S+.e7Z`h2O",
-          "x": 571,
-          "y": 232,
+          "x": 558,
+          "y": -120,
           "extraState": {
             "params": [
               {
@@ -682,6 +768,32 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_wait",
+                    "id": "h(JyWVakGv~YUe!$6bGV",
+                    "inputs": {
+                      "SECONDS": {
+                        "shadow": {
+                          "type": "math_number",
+                          "id": "qm52G`:`xK^7O9!z}^AW",
+                          "fields": {
+                            "NUM": 1
+                          }
+                        },
+                        "block": {
+                          "type": "variables_get",
+                          "id": "yFBa[jcORo!ug7h(6(Ae",
+                          "fields": {
+                            "VAR": {
+                              "id": "446U/l3Vy2O*igCibIOy"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -691,7 +803,7 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
           "type": "procedures_defnoreturn",
           "id": "sG03Fwsd@aor5M%Qg;m:",
           "x": 592,
-          "y": 1158,
+          "y": 1325,
           "extraState": {
             "params": [
               {
@@ -745,8 +857,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "SI!8a;.rbP|=_7Ti@U93",
-          "x": 586,
-          "y": 796,
+          "x": 582,
+          "y": 664,
           "extraState": {
             "params": [
               {
@@ -819,6 +931,42 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_motor_single_stop",
+                    "id": "sC)R$u]):tgC]T9X?wUF",
+                    "fields": {
+                      "PORT": "E",
+                      "MODE": "BRAKE"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "zkR+Zj%c2X$VtOoPBylI",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "bLCnOKhrPZMq%2d`5](,",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -827,8 +975,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "/RjpsUA8U9odz_t,5e1e",
-          "x": 582,
-          "y": 1694,
+          "x": 589,
+          "y": 1893,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -852,8 +1000,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "n/TCkV+QNlq1`[i@VJzV",
-          "x": 589,
-          "y": 959,
+          "x": 590,
+          "y": 1048,
           "extraState": {
             "params": [
               {
@@ -951,6 +1099,42 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_motor_single_stop",
+                    "id": "}TwRq@D,Y}6GiGN$8%;`",
+                    "fields": {
+                      "PORT": "E",
+                      "MODE": "BRAKE"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "-]pJ9!C~V`RR0?/%3eSH",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "SxImj.n+!nq;B$5twQ;9",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -959,8 +1143,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "Qe@p}nurFz^]$V`|M~@S",
-          "x": 566,
-          "y": 416,
+          "x": 571,
+          "y": 104,
           "extraState": {
             "params": [
               {
@@ -1030,6 +1214,38 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_movement_stop",
+                    "id": ":M+A6Pb8#WUXi:F%2Mn)",
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "D;2bDj*y/]k8YgbuzVws",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "AF.+sX*PYS~qaZxY99PY",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1038,8 +1254,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "~0g|u8Qd|Q;PBNe7{NP,",
-          "x": 569,
-          "y": 590,
+          "x": 577,
+          "y": 390,
           "extraState": {
             "params": [
               {
@@ -1109,6 +1325,38 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_movement_stop",
+                    "id": "7m]TH#h+Ruo1mDo2X7C+",
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "nU2gXhOpN[Eq@zpaYOMg",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "FF^)M2b-o3Lo+.Y%;;jB",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1117,8 +1365,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "4sOwX79O~2DX~.|m)/yh",
-          "x": 591,
-          "y": 1383,
+          "x": 585,
+          "y": 1521,
           "extraState": {
             "params": [
               {
@@ -1220,6 +1468,38 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                       }
                     }
                   }
+                },
+                "next": {
+                  "block": {
+                    "type": "lab_movement_stop",
+                    "id": "+/}bh]3(tB|fA`o-xoU3",
+                    "next": {
+                      "block": {
+                        "type": "lab_wait",
+                        "id": "pbsXdxd0AXFfobKIzqa,",
+                        "inputs": {
+                          "SECONDS": {
+                            "shadow": {
+                              "type": "math_number",
+                              "id": "qm52G`:`xK^7O9!z}^AW",
+                              "fields": {
+                                "NUM": 1
+                              }
+                            },
+                            "block": {
+                              "type": "variables_get",
+                              "id": "`xUyO1EPc-`B[429Z-c#",
+                              "fields": {
+                                "VAR": {
+                                  "id": "446U/l3Vy2O*igCibIOy"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1228,8 +1508,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_callnoreturn",
           "id": "LTW%j,qf/v6W{7?-}}?/",
-          "x": -2629,
-          "y": -269,
+          "x": -3099,
+          "y": -513,
           "extraState": {
             "name": "99_終了"
           }
@@ -1252,7 +1532,33 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
       {
         "name": "角度(  ° )",
         "id": "x3DVjEv(I8;WeEFm)un("
+      },
+      {
+        "name": "wait_time",
+        "id": "446U/l3Vy2O*igCibIOy"
       }
-    ]
+    ],
+    "pythonNames": {
+      "variables": {
+        "qG)]aXP|.2-/.0`Ml?t.": "speed",
+        "F+~)1%TS$1yU5T18YmL+": "distance_cm",
+        "$ws16Ld1hl:IyDm#X-a*": "duration_seconds",
+        "x3DVjEv(I8;WeEFm)un(": "angle",
+        "446U/l3Vy2O*igCibIOy": "wait_time"
+      },
+      "procedures": {
+        "3m/8=ve[:P0]oqVl3yo;": "item_00_initialize",
+        "NQMr9XH]!Epf-%/)v}N+": "custom_action",
+        "YXLz!?^]wq;XjcV#8^gD": "custom_action_2",
+        "6m^~b?@[-:S+.e7Z`h2O": "custom_action_3",
+        "sG03Fwsd@aor5M%Qg;m:": "item_08_wait",
+        "SI!8a;.rbP|=_7Ti@U93": "item_06_arm_duration",
+        "/RjpsUA8U9odz_t,5e1e": "item_99_finish",
+        "n/TCkV+QNlq1`[i@VJzV": "item_07_arm_angle",
+        "Qe@p}nurFz^]$V`|M~@S": "custom_action_4",
+        "~0g|u8Qd|Q;PBNe7{NP,": "custom_action_5",
+        "4sOwX79O~2DX~.|m)/yh": "custom_action_6"
+      }
+    }
   }
 };

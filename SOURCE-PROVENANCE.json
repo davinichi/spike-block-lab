@@ -1,7 +1,7 @@
 {
   "version": "1.4.3",
   "synced_on": "2026-12-04",
-  "source_commit": "049dfebae1260a679ccc8c71308ca5f67c620509",
+  "source_commit": "8ffc3d35b1a431036f125502954893c79a153cdc",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -706,12 +706,12 @@
     },
     {
       "path": "primary-school-sample.js",
-      "sha256": "d49df5fbdefc8f60318d185fec7f0d434d777e93080a4c35dfb3145209b6c13e",
+      "sha256": "aace993eb4765c300d4a5a526856b2e276d5098438a22c3e1a2e7bf5eb7cc845",
       "repository_path": "src/primary-school-sample.js"
     },
     {
       "path": "primary-school.test.mjs",
-      "sha256": "34c4d4709ffcf04c079a30ce18c3ccf3f3a7653a928707f5d9a69f9a68a1769f",
+      "sha256": "44b1d1b957e9b049de4e0dd077a9342981c0679e437b21fead54b52ba9f32175",
       "repository_path": "tests/primary-school.test.mjs"
     },
     {
