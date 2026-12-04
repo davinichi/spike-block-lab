@@ -4,9 +4,16 @@
 
 # SBL（SPIKE Block Lab）の変遷履歴
 
-更新日：2026年11月28日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.1.0** です。
+更新日：2026年12月4日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.4.4** です。
 
-[公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.1.0.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.1.0.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+[公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+
+## v1.4.4（2026-12-04）
+
+- 距離条件の後の「回し続ける」の旧指令を解除し、停止ブロックなしでスピン・ピボット・次の走行へ切り替えるよう修正。
+- 整数0／1要素タプル(0,)の正常完了を扱い、異常応答で中断・最終停止する処理を維持。
+- 保存形式・既存作品を維持。HTML／PDFマニュアル25～26ページ、英語ガイド、実機確認表、別サーバー用ZIPを更新。
+- 自動試験225件成功。実機動作・角度精度は未確認。
 
 ## v1.4.3（2026-12-04）
 

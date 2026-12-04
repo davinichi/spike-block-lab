@@ -116,7 +116,8 @@ async def _lab_turn(left, right, speed, angle, pivot, direction):
     if pivot:
         motor.stop(right if direction > 0 else left, stop=motor.BRAKE)
     status = await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, degrees, lv, rv, stop=motor.BRAKE)
-    if status != motor.READY:
+    completion = status[0] if isinstance(status, tuple) and len(status) == 1 else status
+    if completion != motor.READY:
         raise RuntimeError('Turn did not complete: ' + str(status))
 
 def _lab_steering_run(left, right, turn, speed, amount):

@@ -538,6 +538,12 @@ def _lab_set_motion_pair(left, right):
 def _lab_use_managed():
     return _lab_motion_config.get('managed', False) or _lab_motion_config['profile'] != 'none' or any(p in _lab_stop_modes for p in _lab_pair_ports)
 
+def _lab_release_motion_commands():
+    # The hub owns the next finite movement. Retire continuous commands before
+    # awaiting it, so the background service cannot overwrite the new target.
+    for p in _lab_pair_ports:
+        _lab_active_motors.pop(p, None)
+
 def _lab_steering_velocities(speed, turn, finite=False):
     speed = _lab_speed_percent(speed)
     t = _lab_range(turn, -100, 100)
@@ -548,6 +554,7 @@ def _lab_steering_velocities(speed, turn, finite=False):
 async def _lab_drive(speed, amount, unit, steering):
     _lab_require_pair()
     if not _lab_use_managed():
+        _lab_release_motion_commands()
         return await _lab_native_drive(speed, amount, unit, steering)
     degrees = amount * 10 * 360 / (math.pi * _lab_wheel) if unit == 'cm' else amount
     await _lab_managed_move(_lab_pair_ports, _lab_steering_velocities(speed, steering, True), degrees, 'time' if unit == 'seconds' else 'angle')
@@ -555,6 +562,7 @@ async def _lab_drive(speed, amount, unit, steering):
 async def _lab_turn(left, right, speed, angle, pivot, direction):
     _lab_pair(left, right)
     if not _lab_use_managed():
+        _lab_release_motion_commands()
         return await _lab_native_turn(left, right, speed, angle, pivot, direction)
     velocity = _lab_profile_speed(speed)
     if velocity == 0:

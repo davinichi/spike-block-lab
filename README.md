@@ -2,9 +2,9 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.4.2運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.4.4運用版です。**
 
-更新日：2026年12月3日。
+更新日：2026年12月4日。
 
 ## 別のサーバーで運用する
 
@@ -12,10 +12,10 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.4.2を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.3.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.3.pdf)
-- [v0.7.0〜v1.4.2の変遷履歴](CHANGELOG.md)
+- [SBL v1.4.4を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.4.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.4.pdf)
+- [v0.7.0〜v1.4.4の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
 複数人のマイブロックを集める場合は、[集約の手順・名前の重複・共有変数の注意点](docs/MYBLOCK-COLLABORATION.md)を参照してください。HTML／PDFマニュアルの第16章にも同じ説明を追加しました。
@@ -30,9 +30,9 @@ EBL、EBL-RT Web版、EBL-RT Windowsアプリはプレビュー版として開�
 
 開発の目的は、基本のプログラミングから計測・データ処理へ学びを広げることです。Windows PCの老朽化を理由に開発したものではありません。
 
-## 公開版v1.4.2の主な機能
+## 公開版v1.4.4の主な機能
 
-以下は公開サイトと、このリポジトリのv1.4.2ソースの機能です。
+以下は公開サイトと、このリポジトリのv1.4.4ソースの機能です。
 
 - 左右モーターの共通設定、距離移動、スピン・ピボット、ジャイロ旋回・直進。
 - モーター単独制御、回転方向を個別設定する専用同期、絶対角度指定（360度は0度）。
@@ -336,3 +336,7 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 [全文（日本語・English）](LICENSE.txt)
 
 - 2026-12-04：2番目のサンプル「Primary_School_02」を利用者の更新作品に差し替えました。1番目の作品と一覧の並び順は維持しています。
+
+## v1.4.4：停止を挟まず次の動作へ
+
+距離条件の後に残った連続走行指令が、次のスピンターンなどを妨げる不具合を修正しました。停止なしの切り替え例はHTML／PDFマニュアル25～26ページを参照してください。自動試験225件成功。実機動作は未確認です。更新後はSBLを再読み込みし、作品を本体へ再転送してください。
