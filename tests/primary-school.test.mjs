@@ -30,9 +30,10 @@ test('school samples clone independently and keep their generated program throug
  }
 });
 
-test('school samples match their supplied originals; second sample updated on 2026-12-04',()=>{
- const expected={"Primary_School_01": "7adaf6b300e874f5a54ba612e4dafd189090c8a4712dee15c28815ee90ee79ec", "Primary_School_02": "37d417739ccd2a9f915eebcd811dc6c11a3c4751bc4dbbf9776b3be7be2b9a5f"};
+test('school samples match their supplied originals; second sample updated on 2026-12-05',()=>{
+ const expected={"Primary_School_01": "7adaf6b300e874f5a54ba612e4dafd189090c8a4712dee15c28815ee90ee79ec", "Primary_School_02": "a03ef70b1dd16bcca634b2fe455ec34df2178d2ad4a48dbda5eedf0ed64c1a3b"};
  for(const [name,key] of [['primarySchool01','Primary_School_01'],['primarySchool02','Primary_School_02']]){
   assert.equal(createHash('sha256').update(JSON.stringify(classroomSample(name))).digest('hex'),expected[key],name);
  }
 });
+
