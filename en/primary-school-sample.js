@@ -1,5 +1,5 @@
 // User-provided sample workspaces. Clone before loading or editing.
-// Primary_School_02 replaced from the supplied project on 2026-12-04.
+// Primary_School_02 replaced from the supplied project on 2026-12-05.
 export const PRIMARY_SCHOOL_WORKSPACES = {
   "Primary_School_01": {
     "blocks": {
@@ -440,7 +440,7 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                         "type": "lab_tread",
                         "id": "R%.}%FRV6S;,Sn$t^yet",
                         "fields": {
-                          "TREAD": 116
+                          "TREAD": 112
                         },
                         "next": {
                           "block": {
