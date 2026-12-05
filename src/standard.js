@@ -39,7 +39,7 @@ export function generateStandard(workspace,generator,settings={}) {
       if(!def)fail(b,'呼び出すマイブロックの定義がありません。');if(b.type==='procedures_callnoreturn'&&def.type!=='procedures_defnoreturn')fail(b,'戻り値ありの呼び出しを置き直してください。');walk(def,depth+1);
     }
     for(const input of b.inputList)if(input.connection)walk(input.connection.targetBlock(),depth+1);
-    walk(b.getNextBlock(),depth+1);
+    walk(b.getNextBlock(),depth);
   }
   hats.forEach(h=>walk(h));
   checkMessageCycles(hats,workspace,fail);

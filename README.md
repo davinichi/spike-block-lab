@@ -2,7 +2,7 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.4.4運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.4.5運用版です。**
 
 更新日：2026年12月4日。
 
@@ -12,7 +12,7 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.4.4を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [SBL v1.4.5を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
 - [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.4.html)
 - [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.4.pdf)
 - [v0.7.0〜v1.4.4の変遷履歴](CHANGELOG.md)
@@ -340,3 +340,11 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 ## v1.4.4：停止を挟まず次の動作へ
 
 距離条件の後に残った連続走行指令が、次のスピンターンなどを妨げる不具合を修正しました。停止なしの切り替え例はHTML／PDFマニュアル25～26ページを参照してください。自動試験225件成功。実機動作は未確認です。更新後はSBLを再読み込みし、作品を本体へ再転送してください。
+
+## GitHub Pagesの予備サイト
+
+[予備サイト](https://davinichi.github.io/spike-block-lab/) ／ [利用手順と更新方針](docs/BACKUP-SITE.md)。v1.4.5を固定公開します。通常のソース更新では予備サイトを更新せず、ご依頼があったときだけ専用gh-pagesブランチを更新します。
+
+## v1.4.5（2026-12-05）
+
+長い縦つなぎを深い入れ子と誤判定して保存作品の復元・Python生成が止まる不具合を修正。55～500ブロックの復元と生成を確認しました。作品の形式・自動保存は維持します。

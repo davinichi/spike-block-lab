@@ -1,7 +1,7 @@
 {
-  "version": "1.4.4",
-  "synced_on": "2026-12-04",
-  "source_commit": "711dde120ee4eab7e5bba219a8267b6211c0a670",
+  "version": "1.4.5",
+  "synced_on": "2026-12-05",
+  "source_commit": "2a9a9bf9b0781949547a88848d1097c4c7629950",
   "site_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "files": [
     {
@@ -421,7 +421,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "c3d692a420f30a1abd57222223ae60bce188f614fd27eb560d6d5a88c1da82b4",
+      "sha256": "cd7c0a4a4a64c6bdadb73d65afb5aee171e89d7e5c6734588627a1d9c865ddef",
       "repository_path": "src/index.html"
     },
     {
@@ -631,7 +631,7 @@
     },
     {
       "path": "model.js",
-      "sha256": "e67c6dc7ad9ee66c2fd9fc0d8ca574a29014763d207ba5c923b86280db40f2a1",
+      "sha256": "5857580e9ad35b883af401b5d49e223f46b8311ab7794226f519b78c7713b9d3",
       "repository_path": "src/model.js"
     },
     {
@@ -686,12 +686,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "475e739fb3be39f0dccf53a397dec513e129c2726a9f6eb218e5a6ddcbe4aa7d",
+      "sha256": "fb5ee1d43a58d80bd6bac699d1dc4ccf1c83f5df3b41e2ae3853e0bbfa8df590",
       "repository_path": "package-lock.json"
     },
     {
       "path": "package.json",
-      "sha256": "f2de2cb1a7279334d0d442c4fba21ca47a24f59b07f93a4f4ccda4687b333793",
+      "sha256": "39d969fff930a42b937668b6dc4043b310e63262abb168ce3703e39cbd0c4065",
       "repository_path": "package.json"
     },
     {
@@ -826,7 +826,7 @@
     },
     {
       "path": "standard.js",
-      "sha256": "62a35d797df815a5e707580edfcd57a92ecc48aea2a9db08735ede7762ba4503",
+      "sha256": "a4c4bb1e6d7c63ec03af22d00797b737f7e05f9974af9a22bfb12bd244592c3b",
       "repository_path": "src/standard.js"
     },
     {
@@ -1078,6 +1078,11 @@
       "path": "SPIKE-Block-Lab-manual-v1.4.4.pdf",
       "sha256": "1413102682a997e12b685297eb17943e8bba79df7eae0e6e6901816890d45a0b",
       "repository_path": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.4.pdf"
+    },
+    {
+      "path": "project-depth.test.mjs",
+      "repository_path": "tests/project-depth.test.mjs",
+      "sha256": "8c2fa147524df8d1d7845480e3fd6c493f08431baf16a2ab58d5874841e5be7e"
     }
   ],
   "excluded": [

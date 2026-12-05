@@ -224,5 +224,6 @@
   "SPIKE-Block-Lab-manual-v1.4.3.pdf": "docs/manuals/archive/SPIKE-Block-Lab-manual-v1.4.3.pdf",
   "motion-handoff.test.mjs": "tests/motion-handoff.test.mjs",
   "manual-v1.4.4.html": "docs/manuals/manual-v1.4.4.html",
-  "SPIKE-Block-Lab-manual-v1.4.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.4.pdf"
+  "SPIKE-Block-Lab-manual-v1.4.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.4.pdf",
+  "project-depth.test.mjs": "tests/project-depth.test.mjs"
 }

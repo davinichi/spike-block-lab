@@ -4,9 +4,15 @@
 
 # SBL（SPIKE Block Lab）の変遷履歴
 
-更新日：2026年12月4日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.4.4** です。
+更新日：2026年12月4日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.4.5** です。
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+
+## v1.4.5（2026-12-05）
+
+- 長い縦つなぎを深い入れ子と誤判定して保存作品の復元・Python生成が止まる不具合を修正。
+- 55～500ブロックの復元・生成を確認。自動試験228件成功。既存作品と保存形式を維持。
+- GitHub Pagesへ予備サイトを設置。通常ソース更新とは切り離し、利用者から依頼があったときだけ更新。
 
 ## v1.4.4（2026-12-04）
 

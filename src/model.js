@@ -1,5 +1,5 @@
 // Shared, target-independent program model. No Blockly, DOM or device APIs.
-export const VERSION = '1.4.4';
+export const VERSION = '1.4.5';
 export const PORTS = ['A', 'B', 'C', 'D', 'E', 'F'];
 export const IMAGES = {
   smile: ['00000','01010','00000','10001','01110'],
@@ -52,14 +52,26 @@ export function validateProject(project) {
   if (project?.format !== 'spike-block-lab' || project.version !== 1 || !project.workspace?.blocks ||
       typeof project.name !== 'string' || project.name.length > 80 || !['basic','standard'].includes(project.language)) throw Error('SPIKE Block Labの作品ファイルを選んでください。');
   let count = 0;
-  function visit(x, depth = 0) {
+  const pending = [{value: project.workspace, depth: 0}];
+  while (pending.length) {
+    const {value: x, depth} = pending.pop();
     if (depth > 100) throw Error('作品の入れ子が深すぎます。');
-    if (!x || typeof x !== 'object') return;
+    if (!x || typeof x !== 'object') continue;
     if (x.type && (!BLOCK_TYPES.has(x.type) || ++count > 500)) throw Error('未対応のブロック、または500個を超える作品です。');
-    if(x.type==='blocklab_unconverted'){if(!x.extraState?.original?.type)throw Error('要確認ブロックの内容を確認してください。');if(x.next)visit(x.next,depth+1);return;}
-    for (const child of Object.values(x)) visit(child, depth + 1);
+    if (x.type === 'blocklab_unconverted') {
+      if (!x.extraState?.original?.type) throw Error('要確認ブロックの内容を確認してください。');
+      if (x.next) pending.push({value: x.next.block, depth});
+      continue;
+    }
+    for (const [key, child] of Object.entries(x)) {
+      // Blockly stores a vertical sequence as next.block.next.block.
+      // Following that link does not enter another loop, branch or expression.
+      if (key === 'next' && x.type && child?.block) {
+        pending.push({value: child.block, depth});
+        for (const [extra, value] of Object.entries(child)) if (extra !== 'block') pending.push({value, depth: depth + 1});
+      } else pending.push({value: child, depth: depth + 1});
+    }
   }
-  visit(project.workspace);
   return project;
 }
 export const SAMPLES = {
