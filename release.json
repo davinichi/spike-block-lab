@@ -1,5 +1,5 @@
 {
-  "release": "6311210fdc9f7d1f56bd9a36",
+  "release": "214d4dc9ae6641dfbee80fac",
   "files": [
     "app.js",
     "blocks.js",
@@ -29,6 +29,7 @@
     "en/numeric-inputs.js",
     "en/numeric-text.js",
     "en/primary-school-sample.js",
+    "en/project-history.js",
     "en/project-interop.js",
     "en/project-merge.js",
     "en/python-comments.js",
@@ -56,6 +57,7 @@
     "numeric-inputs.js",
     "numeric-text.js",
     "primary-school-sample.js",
+    "project-history.js",
     "project-interop.js",
     "project-merge.js",
     "python-comments.js",
