@@ -229,5 +229,7 @@
   "project-history.js": "src/project-history.js",
   "project-history.test.mjs": "tests/project-history.test.mjs",
   "manual-v1.5.0.html": "docs/manuals/manual-v1.5.0.html",
-  "SPIKE-Block-Lab-manual-v1.5.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.0.pdf"
+  "SPIKE-Block-Lab-manual-v1.5.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.0.pdf",
+  "manual-v1.5.1.html": "docs/manuals/manual-v1.5.1.html",
+  "SPIKE-Block-Lab-manual-v1.5.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.1.pdf"
 }

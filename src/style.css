@@ -225,3 +225,7 @@ header{position:relative;z-index:1500;min-height:60px;padding:8px 14px;gap:8px 1
 .number-input-notice{font-size:16px;line-height:1.5;font-weight:700;color:#126c67;background:#e7f5f0;padding:4px 10px;border-radius:5px}.number-input-notice[hidden]{display:none}
 
 #historyDialog{width:min(680px,90vw);max-height:85vh;color:#243b47}#historyList{list-style:none;padding:0;max-height:55vh;overflow:auto}#historyList li{padding:12px;border-bottom:1px solid #c5d3da}#historyList p{margin:5px 0;font-size:14px}#historyList button{margin-right:8px}#restorePrevious,#openHistory{white-space:nowrap}
+
+#replacementRecoveryDialog{width:min(620px,90vw);max-height:85vh;overflow:auto;color:#243b47}#replacementRecoveryDialog p,#replacementRecoveryDialog label{font-size:16px;line-height:1.7}#replacementRecoveryDialog label{display:flex;gap:10px;align-items:flex-start}#replacementRecoveryDialog input{margin-top:7px}.replacement-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+
+#historyDeleteDialog{width:min(560px,90vw);max-height:85vh;overflow:auto;color:#243b47}#historyDeleteDialog p{font-size:16px;line-height:1.7}#historyDeleteDialog button{margin-right:10px}
