@@ -225,5 +225,9 @@
   "motion-handoff.test.mjs": "tests/motion-handoff.test.mjs",
   "manual-v1.4.4.html": "docs/manuals/manual-v1.4.4.html",
   "SPIKE-Block-Lab-manual-v1.4.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.4.4.pdf",
-  "project-depth.test.mjs": "tests/project-depth.test.mjs"
+  "project-depth.test.mjs": "tests/project-depth.test.mjs",
+  "project-history.js": "src/project-history.js",
+  "project-history.test.mjs": "tests/project-history.test.mjs",
+  "manual-v1.5.0.html": "docs/manuals/manual-v1.5.0.html",
+  "SPIKE-Block-Lab-manual-v1.5.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.0.pdf"
 }

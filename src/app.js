@@ -1,3 +1,4 @@
+import {installProjectHistory} from './project-history.js';
 import {installHubNameManager} from './hub-name.js';
 import {installPythonNamesUI} from './python-names.js';
 import {installProjectMerge} from './project-merge.js?v=1.2.0';
@@ -72,14 +73,17 @@ renderSensors();setInterval(renderSensors,1000);
 const projectInterop=installInteropUI({document,target:'sbl',download,getProject:()=>project()});
 const projectMerge=installProjectMerge({document,getProject:()=>project(),applyProject:data=>{restore(data);dirty=true;},download,notify:feedback});
 installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null;check();saveLocal();feedback('Pythonの英語名を保存しました。');}});
+const projectHistory=installProjectHistory({document,storage:localStorage,getProject:()=>project(),applyProject:data=>restore(data,{reason:'履歴から復元'}),download,notify:feedback});
 function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
-function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
-function restore(data){
-  validateProject(data);const backup=project();loading=true;
+function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));projectHistory.checkpoint(project());$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
+function restore(data,{reason='作品を開く前',template=false}={}){
+  validateProject(data);const backup=project();if(startupComplete)projectHistory.beforeReplace(backup,reason);loading=true;
   try{setBlockLanguage(Blockly,data.language);workspace.updateToolbox(classroomToolbox(data.language));Blockly.serialization.workspaces.load(data.workspace,workspace);$('projectName').value=data.name;$('language').value=data.language;workspace.clearUndo();}
   catch(error){setBlockLanguage(Blockly,backup.language);workspace.updateToolbox(classroomToolbox(backup.language));Blockly.serialization.workspaces.load(backup.workspace,workspace);throw error;}finally{loading=false;}
   workspace.importedFrom=data.importedFrom;workspace.mergedFrom=data.mergedFrom;projectInterop.update();projectMerge.update();
-  transferred=null;dirty=false;check();saveLocal();
+  transferred=null;dirty=false;check();
+  if(startupComplete)projectHistory.baseline(project(),template);
+  saveLocal();
 }
 function check(){
   if(checking)return;checking=true;
@@ -131,8 +135,8 @@ $('projectName').oninput=()=>{dirty=true;saveLocal();};
 $('saveProject').onclick=()=>{try{download(JSON.stringify(project(),null,2),filename()+'.spikelab');dirty=false;feedback('作品ファイルのダウンロードを開始しました。',false,'save');}catch(error){feedback(error.message,true,'save');log(error.message);}};
 $('openProject').onclick=()=>{if(!dirty||confirm('現在の作品を置き換えます。残す場合は先に保存してください。'))$('projectFile').click();};
 $('projectFile').onchange=()=>action(async()=>{const file=$('projectFile').files[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('2 MiBまでの作品を選んでください。');const data=JSON.parse(await file.text());if(isForeignProject(data,'sbl')){const report=convertProject(data,'sbl',file.name);validateProject(report.project);if(!await projectInterop.review(report))return;restore(report.project);dirty=true;}else restore(data);}finally{$('projectFile').value='';}},'program');
-$('newProject').onclick=()=>{if(dirty&&!confirm('新しくつくります。今の作品を残す場合は先に保存してください。'))return;restore({format:'spike-block-lab',version:1,name:'MyProgram',language:$('language').value,workspace:{blocks:{languageVersion:0,blocks:[{type:'spike_start',x:60,y:40}]}}});dirty=true;};
-$('sample').onchange=()=>{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。残したい作品は先に保存してください。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)});if(name==='primarySchool01'||name==='primarySchool02'){const start=workspace.getTopBlocks(false).find(block=>block.type==='spike_start');if(start)requestAnimationFrame(()=>{workspace.setScale(.85);workspace.centerOnBlock(start.id);});}dirty=true;};
+$('newProject').onclick=()=>{try{if(dirty&&!confirm('新しいプログラムに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:'MyProgram',language:$('language').value,workspace:{blocks:{languageVersion:0,blocks:[{type:'spike_start',x:60,y:40}]}}},{reason:'新しいプログラムを作る前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}};
+$('sample').onchange=()=>{try{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)},{reason:'サンプルを開く前',template:true});if(name==='primarySchool01'||name==='primarySchool02'){const start=workspace.getTopBlocks(false).find(block=>block.type==='spike_start');if(start)requestAnimationFrame(()=>{workspace.setScale(.85);workspace.centerOnBlock(start.id);});}dirty=true;}catch(e){feedback(e.message,true,'save');}};
 $('language').onchange=()=>{restore(project());dirty=true;};
 $('undo').onclick=()=>workspace.undo(false);$('redo').onclick=()=>workspace.undo(true);$('fit').onclick=()=>workspace.zoomToFit();$('slot').onchange=update;
 $('connect').onclick=()=>action(async()=>{connecting=true;update();try{const info=await connection.connect();log(`接続: ${connection.displayName}, Hub OS ${info.firmware}`);sensorMonitor.connect();renderSensors();try{await startSensorReading();feedback('接続しました。接続機器と値を約0.5秒ごとに表示します。',false,'connect');}catch(error){feedback('接続しましたが、値の読取りを開始できませんでした。'+error.message,true,'connect');}}finally{connecting=false;update();}},'connect');
