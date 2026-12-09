@@ -20,6 +20,16 @@ export function createProjectHistory({storage,now=()=>Date.now()}){
  return {
   list(){return clone(read().entries);},
   previous(){return clone(read().previous);},
+  remove(id){
+   const s=read();if(!s.entries.some(e=>e.id===id))throw Error('This recovery copy has changed. Open history again.');
+   s.entries=s.entries.filter(e=>e.id!==id);
+   if(s.previous?.id===id)s.previous=s.entries.find(e=>e.kind==='replacement')??null;
+   write(s);
+  },
+  clear(expected){
+   if(storage.getItem(HISTORY_KEY)!==expected)throw Error('Recovery history has changed. Confirm the deletion again.');
+   storage.removeItem(HISTORY_KEY);
+  },
   beforeReplace(project,reason){
    const s=read();if(signature(project)===s.baseline)return;
    const e=entry(project,reason,'replacement');s.previous=e;add(s,e);write(s);
@@ -37,25 +47,77 @@ export function createProjectHistory({storage,now=()=>Date.now()}){
 export function installProjectHistory({document,storage,getProject,applyProject,download,notify}){
  const history=createProjectHistory({storage}),back=document.getElementById('restorePrevious'),open=document.getElementById('openHistory'),dialog=document.getElementById('historyDialog'),list=document.getElementById('historyList'),message=document.getElementById('historyMessage');
  const fail=e=>notify(e.message||'A recovery copy could not be saved. Save your work to a file before trying again.',true,'save');
+ // A download request alone does not prove that a file was saved. Require the
+ // user to confirm it, and bind the exception to this exact replacement only.
+ const recovery=document.createElement('dialog');recovery.id='replacementRecoveryDialog';recovery.setAttribute('aria-labelledby','replacementRecoveryTitle');
+ recovery.innerHTML='<h2 id="replacementRecoveryTitle">A recovery copy could not be saved</h2><p>Your current work has not been replaced. Save it to a file and check that the file is on your device.</p><button id="replacementSave" type="button">Save current work to a file</button><p id="replacementSaveStatus" role="status"></p><label><input id="replacementSaved" type="checkbox" disabled>I checked that the downloaded project file is saved on my device</label><p>Starting a download does not confirm that it finished. Check the file in its saved location. History or autosave may not be available.</p><div class="replacement-actions"><button id="replacementCancel" type="button">Cancel</button><button id="replacementContinue" type="button" disabled>Replace without a recovery copy</button></div>';
+ document.body.append(recovery);
+ const q=id=>document.getElementById(id),saved=q('replacementSaved'),next=q('replacementContinue'),status=q('replacementSaveStatus');
+ let pending=null,permit=null;
+ function reset(){pending=null;permit=null;saved.checked=false;saved.disabled=true;next.disabled=true;}
+ function unchanged(){return pending&&signature(getProject())===pending.currentSignature;}
+ function stale(){status.textContent='Your current work has changed. Cancel and start the replacement again.';saved.checked=false;saved.disabled=true;next.disabled=true;}
+ q('replacementCancel').onclick=()=>{reset();recovery.close();};recovery.addEventListener('cancel',reset);
+ q('replacementSave').onclick=()=>{
+  if(!unchanged()){stale();return;}
+  saved.checked=false;saved.disabled=true;next.disabled=true;
+  try{download(JSON.stringify(pending.current,null,2),(pending.current.name||'Project').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')+'-before-replace.spikelab');pending.downloaded=true;saved.disabled=false;status.textContent='The download has started. Check the project file in its saved location.';}
+  catch(e){pending.downloaded=false;status.textContent='The file download could not be started. Your work has not been replaced.';}
+ };
+ saved.onchange=()=>{if(!unchanged()){stale();return;}next.disabled=!(pending.downloaded&&saved.checked);};
+ next.onclick=()=>{
+  if(!unchanged()){stale();return;}
+  if(!pending.downloaded||!saved.checked)return;
+  const request=pending,token={currentSignature:request.currentSignature,targetSignature:request.targetSignature};permit=token;pending=null;recovery.close();
+  try{request.retry(token);if(dialog.open)dialog.close();notify('Replaced the project without a recovery copy after your saved-file confirmation.');}
+  catch(e){fail(e);}finally{reset();}
+ };
  function sync(){try{back.disabled=!history.previous();}catch{back.disabled=true;}}
+ const manage=document.createElement('button');manage.type='button';manage.textContent='Manage project history';manage.onclick=()=>{reset();recovery.close();open.click();};recovery.insertBefore(manage,q('replacementSave'));
+ const deleteDialog=document.createElement('dialog');deleteDialog.id='historyDeleteDialog';deleteDialog.setAttribute('aria-labelledby','historyDeleteTitle');
+ deleteDialog.innerHTML='<h2 id="historyDeleteTitle">Delete recovery history?</h2><p id="historyDeleteTarget"></p><p>Deleted recovery copies cannot be restored. Save any copies you need to files first. Your current project and latest autosave will be kept.</p><button id="historyDeleteCancel" type="button">Cancel</button><button id="historyDeleteConfirm" type="button">Delete</button>';
+ document.body.append(deleteDialog);let deletion=null;
+ const clearButton=document.createElement('button');clearButton.type='button';clearButton.id='clearHistory';clearButton.textContent='Delete all recovery history';dialog.append(clearButton);
+ function askDelete(e){
+  deletion=e?{id:e.id}:{raw:storage.getItem(HISTORY_KEY)};
+  q('historyDeleteTarget').textContent=e?(e.project.name||'Untitled work')+' · '+new Date(e.at).toLocaleString():'All recovery copies will be deleted.';deleteDialog.showModal();
+ }
+ clearButton.onclick=()=>{try{askDelete(null);}catch(e){fail(e);}};
+ q('historyDeleteCancel').onclick=()=>{deletion=null;deleteDialog.close();};deleteDialog.addEventListener('cancel',()=>{deletion=null;});
+ q('historyDeleteConfirm').onclick=()=>{
+  if(!deletion)return;const request=deletion;deletion=null;
+  try{if(request.id)history.remove(request.id);else history.clear(request.raw);deleteDialog.close();renderHistory();sync();notify('Recovery history was deleted. Your current work and autosave were kept.');}
+  catch(e){deleteDialog.close();fail(e);}
+ };
  function restore(e){try{applyProject(clone(e.project));dialog.close();notify('The previous work has been restored.');sync();}catch(error){fail(error);}}
  back.onclick=()=>{try{const e=history.previous();if(e)restore(e);}catch(e){fail(e);}};
- open.onclick=()=>{
+ function renderHistory(){
   list.replaceChildren();message.textContent='History is kept in this browser on this device for this site. Use Save to keep important work in a file too.';
   try{
    const entries=history.list();if(!entries.length)message.textContent='There is no project history yet.';
    for(const e of entries){
-    const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p'),buttons=document.createElement('div'),load=document.createElement('button'),save=document.createElement('button');
+    const row=document.createElement('li'),title=document.createElement('strong'),detail=document.createElement('p'),buttons=document.createElement('div'),load=document.createElement('button'),save=document.createElement('button'),remove=document.createElement('button');
     title.textContent=e.project.name||'Untitled work';detail.textContent=new Date(e.at).toLocaleString(document.documentElement.lang==='en'?'en-GB':'ja-JP')+' · '+e.reason;
     load.textContent='Restore this work';load.onclick=()=>restore(e);save.textContent='Save to file';save.onclick=()=>download(JSON.stringify(e.project,null,2),(e.project.name||'Project').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')+'-recovery.spikelab');
-    buttons.append(load,save);row.append(title,detail,buttons);list.append(row);
+    remove.textContent='Delete this recovery copy';remove.onclick=()=>{try{askDelete(e);}catch(error){fail(error);}};
+    buttons.append(load,save,remove);row.append(title,detail,buttons);list.append(row);
    }
   }catch(e){message.textContent=e.message;}
-  dialog.showModal();
- };
+  try{clearButton.disabled=storage.getItem(HISTORY_KEY)===null;}catch{clearButton.disabled=true;}
+ }
+ open.onclick=()=>{renderHistory();dialog.showModal();};
  document.getElementById('closeHistory').onclick=()=>dialog.close();sync();
  return {
-  beforeReplace(p,reason){try{history.beforeReplace(p,reason);sync();}catch(e){throw Error('Replacement was cancelled because a recovery copy could not be saved. Use Save to keep your work in a file.',{cause:e});}},
+  beforeReplace(p,reason,{target,retry,permission}={}){
+   if(permission){
+    if(permission!==permit||permission.currentSignature!==signature(p)||permission.targetSignature!==signature(target))throw Error('The confirmation is no longer valid. Start the replacement again.');
+    permit=null;return;
+   }
+   try{history.beforeReplace(p,reason);sync();}catch(e){
+    if(target&&retry){reset();pending={current:clone(p),currentSignature:signature(p),targetSignature:signature(target),retry,downloaded:false};status.textContent='';recovery.showModal();}
+    throw Error('Replacement was cancelled because a recovery copy could not be saved. Use Save to keep your work in a file.',{cause:e});
+   }
+  },
   baseline(p,template){try{history.baseline(p,template);}catch(e){fail(e);}sync();},
   checkpoint(p){try{history.checkpoint(p);sync();}catch(e){fail(e);}}
  };

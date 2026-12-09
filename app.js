@@ -76,8 +76,10 @@ installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null
 const projectHistory=installProjectHistory({document,storage:localStorage,getProject:()=>project(),applyProject:data=>restore(data,{reason:'履歴から復元'}),download,notify:feedback});
 function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
 function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));projectHistory.checkpoint(project());$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
-function restore(data,{reason='作品を開く前',template=false}={}){
-  validateProject(data);const backup=project();if(startupComplete)projectHistory.beforeReplace(backup,reason);loading=true;
+function restore(data,{reason='作品を開く前',template=false,permission}={}){
+  validateProject(data);const backup=project();
+  if(startupComplete){const target=structuredClone(data);projectHistory.beforeReplace(backup,reason,{target,permission,retry:token=>{restore(target,{reason,template,permission:token});dirty=true;}});}
+  loading=true;
   try{setBlockLanguage(Blockly,data.language);workspace.updateToolbox(classroomToolbox(data.language));Blockly.serialization.workspaces.load(data.workspace,workspace);$('projectName').value=data.name;$('language').value=data.language;workspace.clearUndo();}
   catch(error){setBlockLanguage(Blockly,backup.language);workspace.updateToolbox(classroomToolbox(backup.language));Blockly.serialization.workspaces.load(backup.workspace,workspace);throw error;}finally{loading=false;}
   workspace.importedFrom=data.importedFrom;workspace.mergedFrom=data.mergedFrom;projectInterop.update();projectMerge.update();
