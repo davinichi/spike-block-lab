@@ -1,5 +1,5 @@
 {
-  "release": "4559bede0204aaa39ce783cb",
+  "release": "ccf3731879df3b9f9778b4b0",
   "files": [
     "app.js",
     "blocks.js",
@@ -21,6 +21,7 @@
     "en/gyro-initialize.js",
     "en/gyro-turn.js",
     "en/hub-name.js",
+    "en/initial-view.js",
     "en/language-switch.js",
     "en/model.js",
     "en/motor-sync.js",
@@ -49,6 +50,7 @@
     "gyro-initialize.js",
     "gyro-turn.js",
     "hub-name.js",
+    "initial-view.js",
     "language-switch.js",
     "model.js",
     "motor-sync.js",
