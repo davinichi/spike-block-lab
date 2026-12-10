@@ -1,5 +1,5 @@
 {
-  "release": "6f541bdf864bda26634cdcde",
+  "release": "0b61601c62acbe8f87913dd9",
   "files": [
     "app.js",
     "blocks.js",
@@ -39,6 +39,7 @@
     "en/recording.js",
     "en/return-runtime.js",
     "en/returns.js",
+    "en/sample-manager.js",
     "en/sensor-monitor.js",
     "en/shared-groups.js",
     "en/slot-manager.js",
@@ -68,6 +69,7 @@
     "recording.js",
     "return-runtime.js",
     "returns.js",
+    "sample-manager.js",
     "sensor-monitor.js",
     "shared-groups.js",
     "slot-manager.js",

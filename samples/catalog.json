@@ -1,0 +1,168 @@
+{
+  "format": "sbl-sample-catalog",
+  "version": 1,
+  "entries": [
+    {
+      "id": "s-primarySchool01",
+      "title": "Primary_School_01",
+      "description": "",
+      "builtin": "primarySchool01"
+    },
+    {
+      "id": "s-primarySchool02",
+      "title": "Primary_School_02",
+      "description": "",
+      "builtin": "primarySchool02"
+    },
+    {
+      "id": "s-distanceLights",
+      "title": "距離センサーのランプ",
+      "description": "",
+      "builtin": "distanceLights"
+    },
+    {
+      "id": "s-stallMonitor",
+      "title": "予定外の停止を検知（5秒直進）",
+      "description": "",
+      "builtin": "stallMonitor"
+    },
+    {
+      "id": "s-gyroValues",
+      "title": "本体ジャイロの値と初期化",
+      "description": "",
+      "builtin": "gyroValues"
+    },
+    {
+      "id": "s-lights",
+      "title": "表示・ライト",
+      "description": "",
+      "builtin": "lights"
+    },
+    {
+      "id": "s-sound",
+      "title": "音だけ",
+      "description": "",
+      "builtin": "sound"
+    },
+    {
+      "id": "s-motor",
+      "title": "モーターA",
+      "description": "",
+      "builtin": "motor"
+    },
+    {
+      "id": "s-syncMotors",
+      "title": "2個を同期（正方向・逆方向）",
+      "description": "",
+      "builtin": "syncMotors"
+    },
+    {
+      "id": "s-absolute",
+      "title": "絶対角度で0度・90度",
+      "description": "",
+      "builtin": "absolute"
+    },
+    {
+      "id": "s-drive",
+      "title": "前進・後退",
+      "description": "",
+      "builtin": "drive"
+    },
+    {
+      "id": "s-gyroDrive",
+      "title": "ジャイロ直進・後退",
+      "description": "",
+      "builtin": "gyroDrive"
+    },
+    {
+      "id": "s-gyroTurnRecord",
+      "title": "ジャイロ右90度の精度を記録",
+      "description": "",
+      "builtin": "gyroTurnRecord"
+    },
+    {
+      "id": "s-gyroTurn",
+      "title": "ジャイロでピボット・スピン",
+      "description": "",
+      "builtin": "gyroTurn"
+    },
+    {
+      "id": "s-turn",
+      "title": "スピン・ピボットターン",
+      "description": "",
+      "builtin": "turn"
+    },
+    {
+      "id": "s-distance",
+      "title": "距離で停止",
+      "description": "",
+      "builtin": "distance"
+    },
+    {
+      "id": "s-color",
+      "title": "赤で音",
+      "description": "",
+      "builtin": "color"
+    },
+    {
+      "id": "s-variables",
+      "title": "変数と分岐",
+      "description": "",
+      "builtin": "variables"
+    },
+    {
+      "id": "s-myblock",
+      "title": "引数付きマイブロック",
+      "description": "",
+      "builtin": "myblock"
+    },
+    {
+      "id": "s-parallel",
+      "title": "動きと表示を並行",
+      "description": "",
+      "builtin": "parallel"
+    },
+    {
+      "id": "s-message",
+      "title": "メッセージで合図",
+      "description": "",
+      "builtin": "message"
+    },
+    {
+      "id": "s-commonData",
+      "title": "共通データ・演算・CSV確認",
+      "description": "",
+      "builtin": "commonData"
+    },
+    {
+      "id": "s-recording",
+      "title": "本体にCSV記録",
+      "description": "",
+      "builtin": "recording"
+    },
+    {
+      "id": "s-ramp",
+      "title": "S字加減速で前進・後退",
+      "description": "",
+      "builtin": "ramp"
+    },
+    {
+      "id": "s-battery",
+      "title": "電圧をそろばん表示",
+      "description": "",
+      "builtin": "battery"
+    },
+    {
+      "id": "s-returns",
+      "title": "戻り値で音の高さ",
+      "description": "",
+      "builtin": "returns"
+    },
+    {
+      "id": "s-multiReturns",
+      "title": "2つの戻り値を受け取る",
+      "description": "",
+      "builtin": "multiReturns"
+    }
+  ]
+}
