@@ -22,10 +22,10 @@ async function collect(dir,prefix){
  }
 }
 await collect(build,'www/');
-for(const required of ['index.html','app.js','vendor/blockly_compressed.js','en/index.html','en/app.js','LICENSE.txt','credits.html'])if(!files.some(f=>f.name==='www/'+required))throw Error('Missing deployment asset: '+required);
+for(const required of ['index.html','app.js','vendor/blockly_compressed.js','en/index.html','en/app.js','LICENSE.txt','credits.html','samples/catalog.json','sample-manager.js'])if(!files.some(f=>f.name==='www/'+required))throw Error('Missing deployment asset: '+required);
 if((await readFile(path.join(build,'edition.js'),'utf8')).includes('true'))throw Error('A debug build must not be packaged for deployment.');
 for(const [source,name] of [
- ['docs/SELF-HOSTING.md','README.md'],['docs/SELF-HOSTING-CHECKLIST.md','CHECKLIST.md'],
+ ['docs/SAMPLE-MANAGEMENT.md','SAMPLE-MANAGEMENT.md'],['docs/SELF-HOSTING.md','README.md'],['docs/SELF-HOSTING-CHECKLIST.md','CHECKLIST.md'],
  ['LICENSE.txt','LICENSE.txt'],['THIRD_PARTY.md','THIRD_PARTY.md'],
  ['deploy/templates/Caddyfile','Caddyfile'],['deploy/templates/compose.yaml','compose.yaml'],
  ['deploy/templates/.env.example','.env.example'],['deploy/templates/nginx.conf.example','nginx.conf.example'],

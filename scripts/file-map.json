@@ -240,5 +240,11 @@
   "SPIKE-Block-Lab-manual-v1.5.3.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.3.pdf",
   "zero-wait.test.mjs": "tests/zero-wait.test.mjs",
   "manual-v1.5.4.html": "docs/manuals/manual-v1.5.4.html",
-  "SPIKE-Block-Lab-manual-v1.5.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.4.pdf"
+  "SPIKE-Block-Lab-manual-v1.5.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.5.4.pdf",
+  "sample-manager.js": "src/sample-manager.js",
+  "sample-manager.test.mjs": "tests/sample-manager.test.mjs",
+  "samples/catalog.json": "src/samples/catalog.json",
+  "SAMPLE-MANAGEMENT.md": "docs/SAMPLE-MANAGEMENT.md",
+  "manual-v1.6.0.html": "docs/manuals/manual-v1.6.0.html",
+  "SPIKE-Block-Lab-manual-v1.6.0.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.6.0.pdf"
 }

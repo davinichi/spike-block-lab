@@ -1,3 +1,4 @@
+import {installSampleManager} from './sample-manager.js';
 import {createInitialView} from './initial-view.js';
 import {installProjectHistory} from './project-history.js';
 import {installHubNameManager} from './hub-name.js';
@@ -141,7 +142,8 @@ $('saveProject').onclick=()=>{try{download(JSON.stringify(project(),null,2),file
 $('openProject').onclick=()=>{if(!dirty||confirm('現在の作品を置き換えます。残す場合は先に保存してください。'))$('projectFile').click();};
 $('projectFile').onchange=()=>action(async()=>{const file=$('projectFile').files[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('2 MiBまでの作品を選んでください。');const data=JSON.parse(await file.text());if(isForeignProject(data,'sbl')){const report=convertProject(data,'sbl',file.name);validateProject(report.project);if(!await projectInterop.review(report))return;restore(report.project);dirty=true;}else restore(data);}finally{$('projectFile').value='';}},'program');
 $('newProject').onclick=()=>{try{if(dirty&&!confirm('新しいプログラムに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:'MyProgram',language:$('language').value,workspace:{blocks:{languageVersion:0,blocks:[{type:'spike_start',x:60,y:40}]}}},{reason:'新しいプログラムを作る前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}};
-$('sample').onchange=()=>{try{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)},{reason:'サンプルを開く前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}};
+const sampleBuiltins=Object.fromEntries([...$('sample').options].filter(o=>o.value).map(o=>[o.value,{title:o.text,project:{format:'spike-block-lab',version:1,name:SAMPLE_NAMES[o.value],language:'standard',workspace:classroomSample(o.value)}}]));
+installSampleManager({document,storage:localStorage,select:$('sample'),trigger:$('manageSamples'),builtins:sampleBuiltins,download,baseURL:new URL(document.documentElement.lang==='en'?'../samples/':'./samples/',document.baseURI),onOpen:data=>{try{if(dirty&&!confirm('サンプルに置き換えます。今の作品は履歴に退避します。'))return;restore(data,{reason:'サンプルを開く前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}}});
 $('language').onchange=()=>{restore(project());dirty=true;};
 $('undo').onclick=()=>workspace.undo(false);$('redo').onclick=()=>workspace.undo(true);$('fit').onclick=()=>workspace.zoomToFit();$('slot').onchange=update;
 $('connect').onclick=()=>action(async()=>{connecting=true;update();try{const info=await connection.connect();log(`接続: ${connection.displayName}, Hub OS ${info.firmware}`);sensorMonitor.connect();renderSensors();try{await startSensorReading();feedback('接続しました。接続機器と値を約0.5秒ごとに表示します。',false,'connect');}catch(error){feedback('接続しましたが、値の読取りを開始できませんでした。'+error.message,true,'connect');}}finally{connecting=false;update();}},'connect');

@@ -10,7 +10,7 @@ if(command!=='test'&&!entries[command])throw Error('Unknown command: '+command);
 const map=JSON.parse(await readFile(path.join(root,'scripts/file-map.json'),'utf8'));
 await mkdir(path.join(root,'.cache'),{recursive:true});
 const work=await mkdtemp(path.join(root,'.cache','run-'));
-for(const [name,source] of Object.entries(map))await copyFile(path.join(root,source),path.join(work,name));
+for(const [name,source] of Object.entries(map)){await mkdir(path.dirname(path.join(work,name)),{recursive:true});await copyFile(path.join(root,source),path.join(work,name));}
 await copyFile(path.join(root,'package.json'),path.join(work,'package.json'));
 await copyFile(path.join(root,'THIRD_PARTY.md'),path.join(work,'THIRD_PARTY.md'));
 await symlink(path.join(root,'node_modules'),path.join(work,'node_modules'),process.platform==='win32'?'junction':'dir');
