@@ -1,3 +1,4 @@
+import {createInitialView} from './initial-view.js';
 import {installProjectHistory} from './project-history.js';
 import {installHubNameManager} from './hub-name.js';
 import {installPythonNamesUI} from './python-names.js';
@@ -32,6 +33,7 @@ setupClassroom(Blockly);configureMyBlockBlocks(Blockly,openMyBlockDialog);setBlo
 const theme=Blockly.Theme.defineTheme('spikelab',{base:Blockly.Themes.Classic,fontStyle:{family:'"Yu Gothic UI", Meiryo, sans-serif',size:12},componentStyles:{workspaceBackgroundColour:'#fbfcfd',toolboxBackgroundColour:'#fff8d6',flyoutBackgroundColour:'#eef3f5',flyoutOpacity:1,scrollbarColour:'#b9c9ce',insertionMarkerColour:'#126c67'}});
 const workspace=Blockly.inject('blocklyDiv',{toolbox:classroomToolbox(),theme,renderer:'zelos',media:new URL('./vendor/media/',import.meta.url).href,trashcan:true,grid:{spacing:24,length:2,colour:'#e5ebee',snap:false},zoom:{controls:true,wheel:true,startScale:.85,minScale:.35,maxScale:1.5},move:{scrollbars:true,drag:true,wheel:true},sounds:false});
 installCommonWorkspace(workspace,Blockly);
+const showInitialView=createInitialView({workspace,resize:()=>Blockly.svgResize(workspace)});
 const numericDefaults=numericInputDefaults(classroomToolbox());
 installNumericTextNormalization(Blockly,{document,notice:$('numberInputNotice')});
 workspace.registerButtonCallback('LAB_CREATE_VARIABLE',()=>{$('variableName').value='';$('variableError').textContent='';$('variableDialog').showModal();$('variableName').focus();});
@@ -86,6 +88,7 @@ function restore(data,{reason='作品を開く前',template=false,permission}={}
   transferred=null;dirty=false;check();
   if(startupComplete)projectHistory.baseline(project(),template);
   saveLocal();
+  if(startupComplete)showInitialView();
 }
 function check(){
   if(checking)return;checking=true;
@@ -138,7 +141,7 @@ $('saveProject').onclick=()=>{try{download(JSON.stringify(project(),null,2),file
 $('openProject').onclick=()=>{if(!dirty||confirm('現在の作品を置き換えます。残す場合は先に保存してください。'))$('projectFile').click();};
 $('projectFile').onchange=()=>action(async()=>{const file=$('projectFile').files[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('2 MiBまでの作品を選んでください。');const data=JSON.parse(await file.text());if(isForeignProject(data,'sbl')){const report=convertProject(data,'sbl',file.name);validateProject(report.project);if(!await projectInterop.review(report))return;restore(report.project);dirty=true;}else restore(data);}finally{$('projectFile').value='';}},'program');
 $('newProject').onclick=()=>{try{if(dirty&&!confirm('新しいプログラムに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:'MyProgram',language:$('language').value,workspace:{blocks:{languageVersion:0,blocks:[{type:'spike_start',x:60,y:40}]}}},{reason:'新しいプログラムを作る前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}};
-$('sample').onchange=()=>{try{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)},{reason:'サンプルを開く前',template:true});if(name==='primarySchool01'||name==='primarySchool02'){const start=workspace.getTopBlocks(false).find(block=>block.type==='spike_start');if(start)requestAnimationFrame(()=>{workspace.setScale(.85);workspace.centerOnBlock(start.id);});}dirty=true;}catch(e){feedback(e.message,true,'save');}};
+$('sample').onchange=()=>{try{const name=$('sample').value;$('sample').value='';if(!name)return;if(dirty&&!confirm('サンプルに置き換えます。今の作品は履歴に退避します。'))return;restore({format:'spike-block-lab',version:1,name:SAMPLE_NAMES[name],language:$('language').value,workspace:classroomSample(name)},{reason:'サンプルを開く前',template:true});dirty=true;}catch(e){feedback(e.message,true,'save');}};
 $('language').onchange=()=>{restore(project());dirty=true;};
 $('undo').onclick=()=>workspace.undo(false);$('redo').onclick=()=>workspace.undo(true);$('fit').onclick=()=>workspace.zoomToFit();$('slot').onchange=update;
 $('connect').onclick=()=>action(async()=>{connecting=true;update();try{const info=await connection.connect();log(`接続: ${connection.displayName}, Hub OS ${info.firmware}`);sensorMonitor.connect();renderSensors();try{await startSensorReading();feedback('接続しました。接続機器と値を約0.5秒ごとに表示します。',false,'connect');}catch(error){feedback('接続しましたが、値の読取りを開始できませんでした。'+error.message,true,'connect');}}finally{connecting=false;update();}},'connect');
@@ -244,3 +247,4 @@ installLanguageSwitch({save:()=>localStorage.setItem(STORAGE,JSON.stringify(proj
 await new Promise(resolve=>setTimeout(resolve,0));
 startupComplete=true;
 window.SBLStartup?.ready();
+showInitialView();
