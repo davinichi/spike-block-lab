@@ -434,5 +434,6 @@
   "削除する": "Delete",
   "履歴を削除しました。現在の作品と自動保存は残しています。": "Recovery history was deleted. Your current work and autosave were kept.",
   "この履歴は既に変更されています。履歴を開き直してください。": "This recovery copy has changed. Open history again.",
-  "履歴が変わりました。もう一度確認してください。": "Recovery history has changed. Confirm the deletion again."
+  "履歴が変わりました。もう一度確認してください。": "Recovery history has changed. Confirm the deletion again.",
+  "削除するには定義を展開してください": "Expand the definition before deleting it"
 }

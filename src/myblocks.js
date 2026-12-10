@@ -1,9 +1,21 @@
 import {isMyBlockDefinition,outputNames,validOutputs} from './returns.js?v=0.11.6';
 // Same form, argument rows, definition context menus and connection preservation as EV3 Lab.
 export function configureMyBlockBlocks(Blockly,openDialog) {
+  // Query-time protection keeps legacy deletable flags and serialized projects
+  // unchanged, and takes effect immediately on collapse/expand and undo/redo.
+  const originalDelete=Blockly.Block.prototype.isDeletable;
+  if(!originalDelete.sblCollapsedDefinitionGuard){
+    const guarded=function(){
+      for(let block=this;block;block=block.getParent())if(isMyBlockDefinition(block)&&block.isCollapsed())return false;
+      return originalDelete.call(this);
+    };
+    guarded.sblCollapsedDefinitionGuard=true;Blockly.Block.prototype.isDeletable=guarded;
+  }
   const registry=Blockly.ContextMenuRegistry.registry,id='sblEditMyBlock';
   if(registry.getItem(id))registry.unregister(id);
   registry.register({id,scopeType:Blockly.ContextMenuRegistry.ScopeType.BLOCK,weight:0,displayText:'名前・引数・戻り値を編集',preconditionFn:({block})=>isMyBlockDefinition(block)&&!block.isInFlyout?'enabled':'hidden',callback:({block})=>openDialog(block.id)});
+  const hint='sblCollapsedDefinitionDeleteHint';if(registry.getItem(hint))registry.unregister(hint);
+  registry.register({id:hint,scopeType:Blockly.ContextMenuRegistry.ScopeType.BLOCK,weight:6,displayText:'削除するには定義を展開してください',preconditionFn:({block})=>isMyBlockDefinition(block)&&block.isCollapsed()&&!block.isInFlyout?'disabled':'hidden',callback:()=>{}});
   const call=Blockly.Blocks.procedures_callnoreturn;
   const callInit=call._formInit??call.init;call._formInit=callInit;
   call.init=function(){callInit.call(this);this.setInputsInline(true);};

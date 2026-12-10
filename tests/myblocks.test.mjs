@@ -6,6 +6,23 @@ import {setupClassroom} from './classroom-blocks.js';
 import {configureMyBlockBlocks,saveMyBlock} from './myblocks.js';
 import {generateStandard} from './standard.js';
 setupClassroom(Blockly);configureMyBlockBlocks(Blockly,()=>{});
+test('collapsed definitions and their hidden contents are protected without persisting a deletion lock',()=>{
+ for(const returns of [false,true]){
+  const ws=new Blockly.Workspace(),again=new Blockly.Workspace();try{
+   const def=saveMyBlock(Blockly,ws,'保護',[],null,returns,returns?['値']:[]);
+   assert.equal(def.type,returns?'procedures_defreturn':'procedures_defnoreturn');
+   const body=ws.newBlock('lab_wait');def.getInput('STACK').connection.connect(body.previousConnection);
+   const call=ws.newBlock('procedures_callnoreturn');
+   def.setCollapsed(true);assert.equal(def.isDeletable(),false);assert.equal(body.isDeletable(),false);assert.equal(call.isDeletable(),true);
+   const state=Blockly.serialization.workspaces.save(ws);assert.ok(!JSON.stringify(state).includes('"deletable":false'));
+   Blockly.serialization.workspaces.load(state,again);const restored=again.getBlockById(def.id);assert.equal(restored.isCollapsed(),true);assert.equal(restored.isDeletable(),false);
+   restored.setCollapsed(false);assert.equal(restored.isDeletable(),true);assert.equal(again.getBlockById(body.id).isDeletable(),true);
+   restored.setDeletable(false);restored.setCollapsed(true);restored.setCollapsed(false);assert.equal(restored.isDeletable(),false);
+   // Native workspace replacement must still be able to load another project.
+   Blockly.serialization.workspaces.load({blocks:{languageVersion:0,blocks:[{type:'spike_start'}]}},again);assert.equal(again.getAllBlocks(false).length,1);
+  }finally{ws.dispose();again.dispose();}
+ }
+});
 function fixture(ws){
   const def=saveMyBlock(Blockly,ws,'進む',[{name:'距離'},{name:'速さ'}]);
   const params=def.getVarModels().map(model=>({name:model.getName(),id:model.getId()}));

@@ -2,7 +2,7 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.5.2運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.5.3運用版です。**
 
 更新日：2026年12月4日。
 
@@ -12,9 +12,9 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.5.0を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.4.4.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.4.4.pdf)
+- [SBL v1.5.3を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.5.3.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.5.3.pdf)
 - [v0.7.0〜v1.4.4の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
@@ -360,3 +360,7 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 ## v1.5.2 読み込み時の表示位置を統一
 
 サンプル、作品ファイル、履歴、自動保存からの復元で、画面の準備後にスタートを同じ倍率で中央表示します。スタートがない作品では全体を表示します。ブロックの配置と作品内容は変更しません。
+
+## v1.5.3：マイブロックの削除防止
+
+折りたたんだマイブロック定義と隠れた内部の命令を、削除キー・ごみ箱・削除メニューの対象から外しました。削除する場合は定義を展開します。既存作品の保存形式を変更せず、読み込み後も折りたたみ状態に応じて保護します。自動テスト242件とブラウザーの操作で確認しました。
