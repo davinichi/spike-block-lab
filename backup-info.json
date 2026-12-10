@@ -1,11 +1,11 @@
 {
   "application": "SPIKE Block Lab",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "site_role": "standby",
   "updated_on": "2026-12-10",
   "update_policy": "Update only on explicit user request. Do not synchronize automatically.",
   "primary_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "standby_url": "https://davinichi.github.io/spike-block-lab/",
-  "source_commit": "380f0d6293ec7f304fdbd613de23455bfeb9e397",
-  "release": "320b333ecb5bd5a9c10d53ff"
+  "source_commit": "4c19a05081b6de39a9b22843e3f441157f70152b",
+  "release": "345d313c5c15df7b9fa4d738"
 }
