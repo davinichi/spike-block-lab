@@ -1,5 +1,5 @@
 // User-provided sample workspaces. Clone before loading or editing.
-// Primary_School_02 replaced from the supplied project on 2026-12-05.
+// Both Primary School samples replaced from supplied files on 2026-12-10.
 export const PRIMARY_SCHOOL_WORKSPACES = {
   "Primary_School_01": {
     "blocks": {
@@ -25,6 +25,7 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
           "id": "V^`VikfF3|!JqFoqA*Bc",
           "x": 67,
           "y": 161,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -92,8 +93,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": ";][:iz/-BfX9Nuh(LZ4!",
-          "x": 72,
-          "y": 1329,
+          "x": 56,
+          "y": 682,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -117,8 +119,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "kte9XtZCArfy`WeAt`TB",
-          "x": 60,
-          "y": 470,
+          "x": 62,
+          "y": 241,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -171,8 +174,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "#!^plg30YRd+t%|=20k.",
-          "x": 60,
-          "y": 636,
+          "x": 55,
+          "y": 329,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -225,8 +229,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "qlbh:?Ordr5M:j.~Y~tl",
-          "x": 60,
-          "y": 802,
+          "x": 55,
+          "y": 411,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -279,8 +284,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "`r$Bn|9f{7WYu:ppFV7M",
-          "x": 60,
-          "y": 968,
+          "x": 58,
+          "y": 512,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -333,8 +339,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "}o;RHBKrL{3`y!I_MRpa",
-          "x": 60,
-          "y": 1134,
+          "x": 62,
+          "y": 599,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -382,7 +389,21 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         "name": "speed",
         "id": "RB8dNy0|q$r4ZEDi*L0t"
       }
-    ]
+    ],
+    "pythonNames": {
+      "variables": {
+        "RB8dNy0|q$r4ZEDi*L0t": "speed"
+      },
+      "procedures": {
+        "V^`VikfF3|!JqFoqA*Bc": "custom_action",
+        ";][:iz/-BfX9Nuh(LZ4!": "custom_action_2",
+        "kte9XtZCArfy`WeAt`TB": "custom_action_3",
+        "#!^plg30YRd+t%|=20k.": "custom_action_4",
+        "qlbh:?Ordr5M:j.~Y~tl": "custom_action_5",
+        "`r$Bn|9f{7WYu:ppFV7M": "custom_action_6",
+        "}o;RHBKrL{3`y!I_MRpa": "custom_action_7"
+      }
+    }
   },
   "Primary_School_02": {
     "blocks": {
@@ -391,8 +412,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "spike_start",
           "id": "xA$8NcDyTNwDQ?OEvs1K",
-          "x": -3089,
-          "y": -959,
+          "x": -3774,
+          "y": -1227,
           "next": {
             "block": {
               "type": "procedures_callnoreturn",
@@ -406,8 +427,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "3m/8=ve[:P0]oqVl3yo;",
-          "x": 546,
-          "y": -1026,
+          "x": 558,
+          "y": -1337,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -440,7 +462,7 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
                         "type": "lab_tread",
                         "id": "R%.}%FRV6S;,Sn$t^yet",
                         "fields": {
-                          "TREAD": 112
+                          "TREAD": 118
                         },
                         "next": {
                           "block": {
@@ -475,8 +497,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "NQMr9XH]!Epf-%/)v}N+",
-          "x": 547,
-          "y": -691,
+          "x": 548,
+          "y": -956,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -586,8 +609,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "YXLz!?^]wq;XjcV#8^gD",
-          "x": 564,
-          "y": -400,
+          "x": 544,
+          "y": -882,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -697,8 +721,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "6m^~b?@[-:S+.e7Z`h2O",
-          "x": 558,
-          "y": -120,
+          "x": 545,
+          "y": -806,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -802,8 +827,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "sG03Fwsd@aor5M%Qg;m:",
-          "x": 592,
-          "y": 1325,
+          "x": 547,
+          "y": -303,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -857,8 +883,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "SI!8a;.rbP|=_7Ti@U93",
-          "x": 582,
-          "y": 664,
+          "x": 560,
+          "y": -515,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -975,8 +1002,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "/RjpsUA8U9odz_t,5e1e",
-          "x": 589,
-          "y": 1893,
+          "x": 546,
+          "y": -30,
+          "collapsed": true,
           "icons": {
             "comment": {
               "text": "この関数の説明…",
@@ -1000,8 +1028,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "n/TCkV+QNlq1`[i@VJzV",
-          "x": 590,
-          "y": 1048,
+          "x": 544,
+          "y": -400,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -1143,8 +1172,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "Qe@p}nurFz^]$V`|M~@S",
-          "x": 571,
-          "y": 104,
+          "x": 553,
+          "y": -717,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -1254,8 +1284,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "~0g|u8Qd|Q;PBNe7{NP,",
-          "x": 577,
-          "y": 390,
+          "x": 558,
+          "y": -605,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -1365,8 +1396,9 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_defnoreturn",
           "id": "4sOwX79O~2DX~.|m)/yh",
-          "x": 585,
-          "y": 1521,
+          "x": 550,
+          "y": -166,
+          "collapsed": true,
           "extraState": {
             "params": [
               {
@@ -1508,8 +1540,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         {
           "type": "procedures_callnoreturn",
           "id": "LTW%j,qf/v6W{7?-}}?/",
-          "x": -3099,
-          "y": -513,
+          "x": -3745,
+          "y": -945,
           "extraState": {
             "name": "99_終了"
           }
@@ -1536,6 +1568,10 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
       {
         "name": "wait_time",
         "id": "446U/l3Vy2O*igCibIOy"
+      },
+      {
+        "name": "tread",
+        "id": "grB^XKqZk0[s07U.M|iE"
       }
     ],
     "pythonNames": {
@@ -1544,7 +1580,8 @@ export const PRIMARY_SCHOOL_WORKSPACES = {
         "F+~)1%TS$1yU5T18YmL+": "distance_cm",
         "$ws16Ld1hl:IyDm#X-a*": "duration_seconds",
         "x3DVjEv(I8;WeEFm)un(": "angle",
-        "446U/l3Vy2O*igCibIOy": "wait_time"
+        "446U/l3Vy2O*igCibIOy": "wait_time",
+        "grB^XKqZk0[s07U.M|iE": "tread"
       },
       "procedures": {
         "3m/8=ve[:P0]oqVl3yo;": "item_00_initialize",
