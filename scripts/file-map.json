@@ -250,5 +250,7 @@
   "connection-guide.js": "src/connection-guide.js",
   "connection-guide.test.mjs": "tests/connection-guide.test.mjs",
   "manual-v1.6.1.html": "docs/manuals/manual-v1.6.1.html",
-  "SPIKE-Block-Lab-manual-v1.6.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.6.1.pdf"
+  "SPIKE-Block-Lab-manual-v1.6.1.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.6.1.pdf",
+  "manual-v1.6.2.html": "docs/manuals/manual-v1.6.2.html",
+  "SPIKE-Block-Lab-manual-v1.6.2.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.6.2.pdf"
 }

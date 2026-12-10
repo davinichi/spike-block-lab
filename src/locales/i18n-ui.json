@@ -483,5 +483,20 @@
   "削除する保存場所（0〜19）": "Storage location to delete (0–19)",
   "本体の番号と保存場所": "Hub labels and program storage",
   "接続中の本体名を確認し、その本体の中の保存場所を選んでください。": "Check the connected hub name, then choose a storage location inside it.",
-  "記録の読み出しに使う保存場所（上書きします）": "Storage location for reading records (will be overwritten)"
+  "記録の読み出しに使う保存場所（上書きします）": "Storage location for reading records (will be overwritten)",
+  "この端末のサンプル欄に適用": "Apply to this device sample menu",
+  "この端末の適用を解除": "Use the server catalog on this device",
+  "現在のサンプル欄：この端末に適用した一覧": "Current sample menu: applied device catalog",
+  "現在のサンプル欄：サーバーの一覧": "Current sample menu: server catalog",
+  "この端末に適用したサンプル一覧です。": "This sample catalog is applied on this device.",
+  "編集案を保存しました。この端末で使うには「この端末のサンプル欄に適用」を押してください。学校全体への反映はZIPで行います。": "Draft saved. Apply it to this device sample menu to use it here. Use ZIP deployment to share it school-wide.",
+  "この端末への適用を保存できません。今のサンプル欄は変更していません。": "Could not save the device application. The sample menu is unchanged.",
+  "この端末のサンプル欄に適用しました。閉じてサンプルを選べます。学校全体の一覧は変更していません。": "Applied to this device sample menu. Close this window to choose a sample. The school catalog is unchanged.",
+  "適用を解除できません。今のサンプル欄は変更していません。": "Could not release the device catalog. The sample menu is unchanged.",
+  "この端末への適用を解除し、サーバーの一覧に戻しました。編集案は残ります。": "Restored the server catalog on this device. Your draft is retained.",
+  "この端末の適用済み一覧を読み込めないため、サーバーの一覧を使っています。保存データは上書きしていません。": "Could not read the applied device catalog. Using the server catalog without overwriting the saved data.",
+  "サーバーの一覧を読み込めません。この端末に適用したサンプル一覧を利用できます。": "Cannot load the server catalog. The applied device catalog is available.",
+  "登録・並べ替え・削除の後、「この端末のサンプル欄に適用」で、この端末だけに反映できます。学校全体への反映はZIPをサーバーへ配置して行います。": "After editing, apply the catalog to this device sample menu to use it here. To share it school-wide, deploy the ZIP contents on the server.",
+  "この端末への適用は再読み込み後も残ります。登録・並べ替え・削除を追加したら、もう一度適用してください。適用を解除するとサーバーの一覧に戻り、編集案は残ります。": "Device application survives reloads. Apply again after further edits. Releasing the application restores the server catalog and retains the draft.",
+  "この端末に適用した一覧を利用しています。学校全体の一覧は変更していません。": "Using the catalog applied on this device. The school catalog is unchanged."
 }

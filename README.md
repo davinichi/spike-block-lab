@@ -2,7 +2,7 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.6.1運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.6.2運用版です。**
 
 更新日：2026年12月4日。
 
@@ -12,9 +12,9 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.6.1を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.1.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.1.pdf)
+- [SBL v1.6.2を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.2.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.2.pdf)
 - [v0.7.0〜v1.4.4の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
@@ -380,3 +380,7 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 ## v1.6.1：接続する本体と保存場所の区別
 
 接続欄を「① つなぐSPIKEを選ぶ」「② プログラムを入れる場所」に分けました。本体に貼った番号に対応する名前を選び、接続後に表示する本体名を確認します。保存場所0〜19は本体に貼った番号とは別だと明記し、接続後だけ表示します。記録取り出し用の保存場所も同じ扱いです。切断・再接続で選択した保存場所や作品は変更しません。既存の転送処理・保存形式は維持します。画面の状態切り替えと自動テストで検証し、実機の接続試験は未実施です。
+
+## v1.6.2：サンプル一覧をこの端末ですぐ使う
+
+「この端末のサンプル欄に適用」で編集案の登録作品・名前・説明・並び順をすぐ使えます。適用済み一覧は編集案と分けて保存し、再読み込み後も維持します。さらに編集した場合は再適用します。「この端末の適用を解除」はサーバーの一覧へ戻し、編集案を残します。学校全体への反映はZIP方式を維持します。編集中の作品・自動保存・履歴は変更しません。保存失敗時はそれまでの一覧を維持します。

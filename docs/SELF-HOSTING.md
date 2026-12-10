@@ -1,13 +1,13 @@
 # SBLを別のサーバーで運用する
 
-2026年12月11日更新。対象：**SPIKE Block Lab v1.6.1／標準Hub OS**。
+2026年12月11日更新。対象：**SPIKE Block Lab v1.6.2／標準Hub OS**。
 
 SBLはHTML・JavaScript・画像・マニュアルを配信する静的Webアプリです。サーバー側のPython実行環境・データベース・ChatGPT／Sitesのアカウントや認証キーは不要です。SPIKEとの通信は、利用者のパソコンのブラウザーが直接行います。サーバーへSPIKEを接続する構成ではありません。
 
 ## 1. ダウンロードするもの
 
-- [サーバー配置用ZIP](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.6.1-self-host.zip)
-- [ZIPのSHA-256](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.6.1-self-host.zip.sha256)
+- [サーバー配置用ZIP](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.6.2-self-host.zip)
+- [ZIPのSHA-256](https://github.com/davinichi/spike-block-lab/raw/main/deploy/releases/spike-block-lab-v1.6.2-self-host.zip.sha256)
 - [導入・授業前の確認表](https://github.com/davinichi/spike-block-lab/blob/main/docs/SELF-HOSTING-CHECKLIST.md)
 
 GitHubの通常の「Code → Download ZIP」は開発用ソースです。すぐに配置する場合は、上の**サーバー配置用ZIP**を使ってください。
@@ -15,10 +15,10 @@ GitHubの通常の「Code → Download ZIP」は開発用ソースです。す�
 ZIPの照合例（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\spike-block-lab-v1.6.1-self-host.zip -Algorithm SHA256
+Get-FileHash .\spike-block-lab-v1.6.2-self-host.zip -Algorithm SHA256
 ```
 
-Linuxでは、ZIPと`.sha256`を同じフォルダーへ保存して`sha256sum -c spike-block-lab-v1.6.1-self-host.zip.sha256`を実行できます。
+Linuxでは、ZIPと`.sha256`を同じフォルダーへ保存して`sha256sum -c spike-block-lab-v1.6.2-self-host.zip.sha256`を実行できます。
 
 展開すると、次のものが入っています。
 
@@ -134,3 +134,5 @@ GitHub Actionsの「Self-host distribution」を手動実行すると、同じ�
 ## 学校ごとのサンプル一覧
 
 [サンプル管理とZIP配置の手順](SAMPLE-MANAGEMENT.md)を参照してください。登録は .spikelab、担当者へ渡す一式はZIPです。展開後、SBLの公開フォルダーのsamplesへ作品ファイルを先に、catalog.jsonを最後に配置します。SBL本体の再ビルドは不要です。アプリ更新時は学校独自のsamplesフォルダーを先にバックアップし、更新後に戻してください。
+
+端末で適用したサンプル一覧は、サーバーを更新しても優先されます。新しい配布一覧を使う場合は「この端末の適用を解除」を押します。学校全体への反映はZIP方式のままです。

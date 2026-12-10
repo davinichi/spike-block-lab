@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
-import {SAMPLE_DRAFT_KEY,validateSampleEntries,parseSampleCatalog,loadSampleCatalog,buildSampleZip,installSampleManager} from './sample-manager.js';
+import {SAMPLE_DRAFT_KEY,SAMPLE_APPLIED_KEY,validateSampleEntries,parseSampleCatalog,loadSampleCatalog,buildSampleZip,installSampleManager} from './sample-manager.js';
 const project={format:'spike-block-lab',version:1,name:'授業の作品',language:'standard',workspace:{blocks:{languageVersion:0,blocks:[{type:'spike_start',id:'start',x:50,y:40}]},pythonNames:{variables:{}}}};
 const item=(id='s-first')=>({id,title:'はじめのサンプル',description:'授業用',project:structuredClone(project)});
 const builtins={first:{title:'標準',project}};
@@ -25,7 +25,7 @@ test('built-in catalog is cloned and broken school files fail atomically',async(
  c.entries.push({id:'s-broken',title:'壊れた作品',description:'',file:'sample-broken.spikelab'});await assert.rejects(()=>loadSampleCatalog({baseURL:'https://school.example/samples/',builtins,fetcher:async url=>url.pathname.endsWith('catalog.json')?response(c):new Response('not json')}));
 });
 function fixture({fetcher=async()=>response({format:'sbl-sample-catalog',version:1,entries:[{id:'s-first',title:'標準',description:'',builtin:'first'}]}),storage}={}){
- const html=readFileSync(new URL('./index.html',import.meta.url),'utf8'),dom=new JSDOM(html,{url:'https://school.example/sbl/'}),d=dom.window.document;d.getElementById('sampleManagerDialog').showModal=function(){this.open=true;};d.getElementById('sampleManagerDialog').close=function(){this.open=false;};let exports=[],opened=[];const map=new Map([['spike-block-lab-v1','current-student-work'],['spike-block-lab-history-v1','student-history']]);const st=storage??{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8'),dom=new JSDOM(html,{url:'https://school.example/sbl/'}),d=dom.window.document;d.getElementById('sampleManagerDialog').showModal=function(){this.open=true;};d.getElementById('sampleManagerDialog').close=function(){this.open=false;};let exports=[],opened=[];const map=new Map([['spike-block-lab-v1','current-student-work'],['spike-block-lab-history-v1','student-history']]);const st=storage??{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
  const api=installSampleManager({document:d,storage:st,select:d.getElementById('sample'),trigger:d.getElementById('manageSamples'),builtins,download:(...args)=>exports.push(args),onOpen:p=>opened.push(p),fetcher,baseURL:'https://school.example/sbl/samples/'});return {dom,d,api,map,exports,opened,st};
 }
 test('manager registers, edits, reorders, confirms deletion, persists drafts and preserves student storage',async()=>{
@@ -48,4 +48,24 @@ test('failed loads retain built-in samples, while an empty server catalog remain
 });
 test('server samples open through the supplied history-aware callback and do not mutate originals',async()=>{
  const f=fixture();try{await f.api.ready;const s=f.d.getElementById('sample');s.value='s-first';s.onchange();assert.equal(f.opened.length,1);assert.equal(f.opened[0].name,'標準');f.opened[0].workspace.blocks.blocks=[];assert.equal(f.api.getServer()[0].project.workspace.blocks.blocks.length,1);}finally{f.dom.window.close();}
+});
+
+test('apply uses the ordered draft immediately and keeps an independent snapshot after further edits and reload',async()=>{
+ const f=fixture();try{await f.api.ready;f.map.set(SAMPLE_DRAFT_KEY,JSON.stringify({version:1,entries:[{...item('s-second'),title:'先頭'},item()]}));f.api.open();assert.equal(f.api.getActive().length,1);f.d.getElementById('sampleApplyLocal').click();assert.deepEqual(f.api.getActive().map(e=>e.id),['s-second','s-first']);assert.deepEqual([...f.d.getElementById('sample').options].map(o=>o.text),['選ぶ','先頭','はじめのサンプル']);
+ const input=f.d.querySelector('#sampleManagerList input');input.value='編集のみ';input.onchange();assert.equal(f.api.getDraft()[0].title,'編集のみ');assert.equal(f.api.getActive()[0].title,'先頭');
+ const again=fixture({storage:f.st});try{assert.equal(again.api.getActive()[0].title,'先頭');await again.api.ready;assert.equal(again.api.getActive()[0].title,'先頭');again.api.open();assert.equal(again.api.getDraft()[0].title,'編集のみ');const s=again.d.getElementById('sample');s.value='s-second';s.onchange();assert.equal(again.opened[0].name,'先頭');}finally{again.dom.window.close();}
+ assert.equal(f.map.get('spike-block-lab-v1'),'current-student-work');assert.equal(f.map.get('spike-block-lab-history-v1'),'student-history');assert.equal(f.api.getServer().length,1);
+ }finally{f.dom.window.close();}
+});
+test('releasing device application restores the server catalog, retaining the draft for ZIP export',async()=>{
+ const f=fixture();try{await f.api.ready;f.map.set(SAMPLE_DRAFT_KEY,JSON.stringify({version:1,entries:[item('s-device')]}));f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive()[0].id,'s-device');f.d.getElementById('sampleUseServer').click();assert.equal(f.api.getActive()[0].id,'s-first');assert.equal(f.map.has(SAMPLE_APPLIED_KEY),false);assert.equal(f.api.getDraft()[0].id,'s-device');f.d.getElementById('sampleExportZip').click();assert.equal(JSON.parse(filesInZip(f.exports[0][0])['catalog.json']).entries[0].id,'s-device');
+ }finally{f.dom.window.close();}
+});
+test('empty applied list remains empty even when the server catalog loads',async()=>{
+ const f=fixture();try{await f.api.ready;f.map.set(SAMPLE_DRAFT_KEY,JSON.stringify({version:1,entries:[]}));f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive().length,0);const again=fixture({storage:f.st});try{await again.api.ready;assert.equal(again.api.getActive().length,0);assert.equal(again.d.getElementById('sample').options.length,1);}finally{again.dom.window.close();}
+ }finally{f.dom.window.close();}
+});
+test('failed application storage and invalid saved application do not replace the catalog or overwrite recovery data',async()=>{
+ const f=fixture({storage:{getItem:()=>null,setItem:()=>{throw Error('quota');}}});try{await f.api.ready;f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive()[0].id,'s-first');assert.match(f.d.getElementById('sampleManagerStatus').textContent,/適用を保存できません/);}finally{f.dom.window.close();}
+ const map=new Map([[SAMPLE_APPLIED_KEY,'broken application']]);const broken=fixture({storage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}});try{await broken.api.ready;broken.api.open();assert.equal(broken.api.getActive()[0].id,'s-first');assert.equal(map.get(SAMPLE_APPLIED_KEY),'broken application');assert.match(broken.d.getElementById('sampleManagerStatus').textContent,/適用済み一覧を読み込めない/);}finally{broken.dom.window.close();}
 });
