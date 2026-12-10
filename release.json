@@ -1,5 +1,5 @@
 {
-  "release": "0b61601c62acbe8f87913dd9",
+  "release": "1fa2e7cc4730d5a4add2581b",
   "files": [
     "app.js",
     "blocks.js",
@@ -8,6 +8,7 @@
     "code-panel.js",
     "common-blocks.js",
     "common-runtime.js",
+    "connection-guide.js",
     "edition.js",
     "en/app.js",
     "en/blocks.js",
@@ -16,6 +17,7 @@
     "en/code-panel.js",
     "en/common-blocks.js",
     "en/common-runtime.js",
+    "en/connection-guide.js",
     "en/edition.js",
     "en/enhancements.js",
     "en/gyro-initialize.js",

@@ -1,3 +1,4 @@
+import {renderConnectionGuide} from './connection-guide.js';
 import {installSampleManager} from './sample-manager.js';
 import {createInitialView} from './initial-view.js';
 import {installProjectHistory} from './project-history.js';
@@ -58,7 +59,7 @@ const filename=()=>($('projectName').value.trim()||'Project').replace(/[<>:"/\\|
 const sensorMonitor=new SensorMonitor();
 const connectionCallbacks={onLog:log,onConsole:text=>recordReceiver?.push(text),onChange:()=>{if(!connection.connected){transferred=null;sensorMonitor.disconnect();renderSensors();}update();},onDevices:readings=>{sensorMonitor.accept(readings);renderSensors();},onDeviceError:message=>{sensorMonitor.fail(message);renderSensors();}};
 let connection=$('connectionMethod').value==='usb'?new SpikeUsbConnection(connectionCallbacks):new SpikeConnection(connectionCallbacks);
-for(let i=0;i<20;i++)$('slot').add(new Option(String(i),String(i)));
+for(let i=0;i<20;i++)$('slot').add(new Option('Location '+i,String(i)));
 for(const p of MONITOR_PORTS){
  const row=document.createElement('div'),title=document.createElement('dt'),port=document.createElement('span'),name=document.createElement('small'),value=document.createElement('dd'),text=document.createElement('span'),state=document.createElement('small');
  port.textContent='Port '+p;name.id='device'+p;text.id='value'+p;state.id='sensorState'+p;
@@ -112,13 +113,13 @@ function update(){
   $('run').disabled=busy||!connected||!latest||!transferred||transferred.source!==latest.source||transferred.slot!==Number($('slot').value);
   for(const id of ['stop','readSensors','retrieveRecording'])$(id).disabled=busy||!connected;
   $('stopSensors').disabled=busy||!connected||!sensorMonitor.active;
-  $('slot').disabled=busy;for(const id of ['python','pythonCombined'])$(id).disabled=busy||!latest;
-  $('transferNotice').textContent=`Slot ${$('slot').value} will be overwritten. Transfer and run starts immediately.`;
+  renderConnectionGuide(document,{connected,busy,displayName:connection.displayName});for(const id of ['python','pythonCombined'])$(id).disabled=busy||!latest;
+  $('transferNotice').textContent=`Storage location ${$('slot').value} のProgramを上書きします。「Transfer and run」は転送後すぐMovement始めます。`;
   $('connection').classList.toggle('connected',connected);$('connection').classList.toggle('connecting',connecting);
   $('connectionLabel').textContent=connecting?'Connecting to SPIKE':connected?'SPIKE connected':'SPIKE disconnected';
   const connectionDescription=connecting?'Connecting to SPIKE.':connected?`${connection.displayName}に接続中です。`:'SPIKE is not connected.';
   $('connection').title=connectionDescription+' Open connection and transfer';$('connection').setAttribute('aria-label',connectionDescription+' Open connection and transfer');
-  $('connectionState').textContent=connected?`${connection.displayName} / 本体 ${connection.info?.firmware??'Checking'}`:environment.message;
+  $('connectionState').textContent=connected?`Hub OS ${connection.info?.firmware??'Checking'}`:environment.message;
 }
 async function action(fn,where='transfer'){if(acting)return;acting=true;feedback('',false,where);update();try{await fn();}catch(error){feedback(error.message,true,where);log(error.message);}finally{acting=false;update();}}
 let connectionLayoutFrame=0;
@@ -152,7 +153,7 @@ $('disconnect').onclick=()=>action(async()=>{await connection.disconnect();feedb
 async function transfer(run){
   if(!latest)return;const slot=Number($('slot').value),source=latest.source;
   transferred=null;$('progress').hidden=false;$('progress').value=0;$('transferStatus').textContent='Transferring...';
-  try{const result=await connection.upload(source,slot,n=>$('progress').value=n);transferred={slot,source};$('transferStatus').textContent=`Transfer to slot ${slot} confirmed.`;log(`Transfer complete: slot ${slot}, ${result.bytes} bytes, CRC ${result.crc.toString(16)}`);if(run){await connection.run(slot);$('transferStatus').textContent+=' Run command sent.';}}
+  try{const result=await connection.upload(source,slot,n=>$('progress').value=n);transferred={slot,source};$('transferStatus').textContent=`Storage location ${slot} への転送応答を確認しました。`;log(`Transfer complete: slot ${slot}, ${result.bytes} bytes, CRC ${result.crc.toString(16)}`);if(run){await connection.run(slot);$('transferStatus').textContent+=' Run command sent.';}}
   catch(error){$('transferStatus').textContent=transferred?'Saved, but the run command failed.':'転送は完了していません。Check the nearby error and the communication log.';throw error;}finally{$('progress').hidden=true;}
 }
 $('upload').onclick=()=>action(()=>transfer(false));$('transferRun').onclick=()=>action(()=>transfer(true));
