@@ -1,3 +1,4 @@
+import {renderConnectionGuide} from './connection-guide.js';
 import {installSampleManager} from './sample-manager.js';
 import {createInitialView} from './initial-view.js';
 import {installProjectHistory} from './project-history.js';
@@ -58,7 +59,7 @@ const filename=()=>($('projectName').value.trim()||'作品').replace(/[<>:"/\\|?
 const sensorMonitor=new SensorMonitor();
 const connectionCallbacks={onLog:log,onConsole:text=>recordReceiver?.push(text),onChange:()=>{if(!connection.connected){transferred=null;sensorMonitor.disconnect();renderSensors();}update();},onDevices:readings=>{sensorMonitor.accept(readings);renderSensors();},onDeviceError:message=>{sensorMonitor.fail(message);renderSensors();}};
 let connection=$('connectionMethod').value==='usb'?new SpikeUsbConnection(connectionCallbacks):new SpikeConnection(connectionCallbacks);
-for(let i=0;i<20;i++)$('slot').add(new Option(String(i),String(i)));
+for(let i=0;i<20;i++)$('slot').add(new Option('場所 '+i,String(i)));
 for(const p of MONITOR_PORTS){
  const row=document.createElement('div'),title=document.createElement('dt'),port=document.createElement('span'),name=document.createElement('small'),value=document.createElement('dd'),text=document.createElement('span'),state=document.createElement('small');
  port.textContent='ポート '+p;name.id='device'+p;text.id='value'+p;state.id='sensorState'+p;
@@ -112,13 +113,13 @@ function update(){
   $('run').disabled=busy||!connected||!latest||!transferred||transferred.source!==latest.source||transferred.slot!==Number($('slot').value);
   for(const id of ['stop','readSensors','retrieveRecording'])$(id).disabled=busy||!connected;
   $('stopSensors').disabled=busy||!connected||!sensorMonitor.active;
-  $('slot').disabled=busy;for(const id of ['python','pythonCombined'])$(id).disabled=busy||!latest;
-  $('transferNotice').textContent=`番号 ${$('slot').value} のプログラムを上書きします。「転送して実行」は転送後すぐ動き始めます。`;
+  renderConnectionGuide(document,{connected,busy,displayName:connection.displayName});for(const id of ['python','pythonCombined'])$(id).disabled=busy||!latest;
+  $('transferNotice').textContent=`保存場所 ${$('slot').value} のプログラムを上書きします。「転送して実行」は転送後すぐ動き始めます。`;
   $('connection').classList.toggle('connected',connected);$('connection').classList.toggle('connecting',connecting);
   $('connectionLabel').textContent=connecting?'SPIKE 接続確認中':connected?'SPIKE 接続中':'SPIKE 未接続';
   const connectionDescription=connecting?'SPIKEへの接続を確認しています。':connected?`${connection.displayName}に接続中です。`:'SPIKEは未接続です。';
   $('connection').title=connectionDescription+' 接続・転送を開く';$('connection').setAttribute('aria-label',connectionDescription+' 接続・転送を開く');
-  $('connectionState').textContent=connected?`${connection.displayName} / 本体 ${connection.info?.firmware??'確認中'}`:environment.message;
+  $('connectionState').textContent=connected?`本体OS ${connection.info?.firmware??'確認中'}`:environment.message;
 }
 async function action(fn,where='transfer'){if(acting)return;acting=true;feedback('',false,where);update();try{await fn();}catch(error){feedback(error.message,true,where);log(error.message);}finally{acting=false;update();}}
 let connectionLayoutFrame=0;
@@ -152,7 +153,7 @@ $('disconnect').onclick=()=>action(async()=>{await connection.disconnect();feedb
 async function transfer(run){
   if(!latest)return;const slot=Number($('slot').value),source=latest.source;
   transferred=null;$('progress').hidden=false;$('progress').value=0;$('transferStatus').textContent='転送しています…';
-  try{const result=await connection.upload(source,slot,n=>$('progress').value=n);transferred={slot,source};$('transferStatus').textContent=`番号 ${slot} への転送応答を確認しました。`;log(`転送完了: slot ${slot}, ${result.bytes} bytes, CRC ${result.crc.toString(16)}`);if(run){await connection.run(slot);$('transferStatus').textContent+=' 実行の指示を送りました。';}}
+  try{const result=await connection.upload(source,slot,n=>$('progress').value=n);transferred={slot,source};$('transferStatus').textContent=`保存場所 ${slot} への転送応答を確認しました。`;log(`転送完了: slot ${slot}, ${result.bytes} bytes, CRC ${result.crc.toString(16)}`);if(run){await connection.run(slot);$('transferStatus').textContent+=' 実行の指示を送りました。';}}
   catch(error){$('transferStatus').textContent=transferred?'保存済みです。実行の指示に失敗しました。':'転送は完了していません。近くのエラーと通信ログを確認してください。';throw error;}finally{$('progress').hidden=true;}
 }
 $('upload').onclick=()=>action(()=>transfer(false));$('transferRun').onclick=()=>action(()=>transfer(true));

@@ -2,7 +2,7 @@
 
 Chromebook・WindowsのブラウザーからLEGO Education SPIKE PrimeをプログラミングするWebアプリです。ブロックで作ったプログラムをPythonへ変換し、本体に保存して動かします。
 
-**公開中のアプリと、このリポジトリの収録ソースはv1.6.0運用版です。**
+**公開中のアプリと、このリポジトリの収録ソースはv1.6.1運用版です。**
 
 更新日：2026年12月4日。
 
@@ -12,9 +12,9 @@ Chromebook・WindowsのブラウザーからLEGO Education SPIKE Primeをプロ�
 
 ## 利用先・マニュアル・変更履歴
 
-- [SBL v1.6.0を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.0.html)
-- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.0.pdf)
+- [SBL v1.6.1を開く](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
+- [現行マニュアル（HTML）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.1.html)
+- [現行マニュアル（PDF）](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.1.pdf)
 - [v0.7.0〜v1.4.4の変遷履歴](CHANGELOG.md)
 - [現行の実機確認項目](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/TESTING.md)
 
@@ -376,3 +376,7 @@ Blocklyと独自制御ブロックで異なっていたPythonの字下げを4ス
 ## v1.6.0：学校ごとのサンプル管理
 
 「教員・指導者用 → サンプル管理」で .spikelab を登録し、表示名・説明・順序・削除を編集できます。編集案はこの端末へ保存し、児童の作業中の作品・自動保存・履歴を変更しません。サーバー配置用ZIPを展開し、`samples/`に作品を先に、`catalog.json`を最後に配置すると全員へ反映します。アプリの再ビルドは不要です。ZIPの書き出しからWindows／Chromebookでの展開、配置と確認・復旧までの[初心者向け手順](docs/SAMPLE-MANAGEMENT.md)を用意しました。アプリ更新時は学校独自のsamplesフォルダーを保存して引き継いでください。
+
+## v1.6.1：接続する本体と保存場所の区別
+
+接続欄を「① つなぐSPIKEを選ぶ」「② プログラムを入れる場所」に分けました。本体に貼った番号に対応する名前を選び、接続後に表示する本体名を確認します。保存場所0〜19は本体に貼った番号とは別だと明記し、接続後だけ表示します。記録取り出し用の保存場所も同じ扱いです。切断・再接続で選択した保存場所や作品は変更しません。既存の転送処理・保存形式は維持します。画面の状態切り替えと自動テストで検証し、実機の接続試験は未実施です。
