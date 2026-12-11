@@ -262,5 +262,12 @@
   "SPIKE-Block-Lab-manual-v1.6.4.pdf": "docs/manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf",
   "blocklab-feature-comparison-2026-12-11.pdf": "docs/blocklab-feature-comparison-2026-12-11.pdf",
   "blocklab-feature-comparison-2026-12-11.html": "docs/blocklab-feature-comparison-2026-12-11.html",
-  "blocklab-feature-comparison-2026-12-11.md": "docs/blocklab-feature-comparison-2026-12-11.md"
+  "blocklab-feature-comparison-2026-12-11.md": "docs/blocklab-feature-comparison-2026-12-11.md",
+  "MOTION-STOP.md": "docs/MOTION-STOP.md",
+  "make-motion-guide.py": "scripts/source/make-motion-guide.py",
+  "motion-still-program.test.mjs": "tests/motion-still-program.test.mjs",
+  "motion-still.test.mjs": "tests/motion-still.test.mjs",
+  "motion-stop-guide-data.json": "docs/motion-stop-guide-data.json",
+  "motion-stop-guide-v1.6.5.html": "docs/motion-stop-guide-v1.6.5.html",
+  "motion-stop-guide-v1.6.5.pdf": "docs/motion-stop-guide-v1.6.5.pdf"
 }

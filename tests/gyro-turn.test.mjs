@@ -7,6 +7,7 @@ import {setupClassroom,classroomToolbox} from './classroom-blocks.js';
 import {classroomSample} from './classroom-samples.js';
 import {generateStandard} from './standard.js';
 import {validateProject} from './model.js';
+import {MOTION_STILL_RUNTIME} from './enhancements.js';
 import {GYRO_TURN_RUNTIME} from './gyro-turn.js';
 setupClassroom(Blockly);
 test('gyro turn is in movement, preserves fields/expressions on reload, requires ordered motor configuration',()=>{
@@ -28,6 +29,7 @@ test('gyro turn is in movement, preserves fields/expressions on reload, requires
 });
 function simulate(body){
  const result=spawnSync('python',['-'],{encoding:'utf8',input:`import asyncio,types,math
+${MOTION_STILL_RUNTIME}
 ${GYRO_TURN_RUNTIME}
 clock=[0];heading=[170.0];commands={0:0,1:0};actual={0:0.,1:0.};calls=[];reads=[0];fault=[False];frozen=[False]
 _lab_active_motors={};_lab_motion_config={'minimum':8};sleep_hook=[None]

@@ -115,7 +115,8 @@ assert set(stops)=={0,1} and not any(commands.values())
 hook[0]=None;reset()
 def emergency():_lab_movement_stop()
 hook[0]=emergency
-asyncio.run(_lab_gyro_drive(20,30))
+try:asyncio.run(_lab_gyro_drive(20,30));assert False
+except RuntimeError as e:assert 'interrupted' in str(e)
 assert set(stops)=={0,1} and not any(commands.values())
 hook[0]=None;reset()
 _lab_active_motors[0]={'bounded':True}

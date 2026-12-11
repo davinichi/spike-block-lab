@@ -12,6 +12,7 @@ export async function buildEnglish(root,out,files){
   const target=path.join(out,'en');await mkdir(target,{recursive:true});
   for(const name of files.filter(name=>name.endsWith('.js')||name==='index.html')){
     let source=await readFile(path.join(out,name),'utf8');
+    if(name==='index.html')source=source.replaceAll('v1.6.5追補を保存（PDF）','Save v1.6.5 supplement (PDF, Japanese)').replaceAll('基本マニュアルを保存（PDF・v1.6.4）','Save basic manual (PDF, v1.6.4, Japanese)').replaceAll('基本マニュアルを読む（HTML・v1.6.4）','Read basic manual (HTML, v1.6.4, Japanese)');
     // Keep sample project data intact: names and string literals are learning content.
     if(!['python-names.js','classroom-samples.js','primary-school-sample.js','language-switch.js'].includes(name)){
       // Legacy projects omit these return names. Their serialization defaults
@@ -24,6 +25,9 @@ export async function buildEnglish(root,out,files){
         .replaceAll('src="vendor/','src="../vendor/').replace('../vendor/ja.js','../vendor/en.js')
         .replace('href="style.css','href="../style.css')
         .replaceAll('href="SPIKE-Block-Lab-manual-','href="../SPIKE-Block-Lab-manual-')
+        .replaceAll('href="motion-stop-guide-v1.6.5.', 'href="../motion-stop-guide-v1.6.5.')
+        .replaceAll('v1.6.5追補：直進・旋回後の静止確認','v1.6.5: Check wheel stillness after movement (Japanese)')
+        .replaceAll('v1.6.5追補を保存（PDF）','Save v1.6.5 supplement (PDF, Japanese)')
         .replaceAll('href="manual-v','href="../manual-v')
         .replaceAll('href="blocklab-feature-comparison-2026-12-11.pdf"','href="../blocklab-feature-comparison-2026-12-11.pdf"')
         .replaceAll('href="blocklab-feature-comparison-2026-12-11.html"','href="../blocklab-feature-comparison-2026-12-11.html"')

@@ -37,7 +37,7 @@ test('forward/backward and spin/pivot geometry execute with strict motor-pair si
 sources=json.load(sys.stdin)
 for name,source in sources.items():
     calls=[]
-    motor=types.ModuleType('motor');motor.READY=0;motor.BRAKE=1;motor.stop=lambda *a,**k:calls.append(('stop',a))
+    motor=types.ModuleType('motor');motor.READY=0;motor.BRAKE=1;motor.relative_position=lambda p:0;motor.stop=lambda *a,**k:calls.append(('stop',a))
     pair=types.ModuleType('motor_pair');pair.PAIR_1=0
     assigned=[]
     def register_pair(slot,left,right):
@@ -52,12 +52,13 @@ for name,source in sources.items():
     pair.move_for_degrees=move;pair.move_tank_for_degrees=tank
     sys.modules['motor']=motor;sys.modules['motor_pair']=pair
     for mod in ['distance_sensor','color_sensor','force_sensor','color']:sys.modules[mod]=types.ModuleType(mod)
-    async def pause(ms):await asyncio.sleep(0)
+    clock=[0]
+    async def pause(ms):clock[0]+=ms;await asyncio.sleep(0)
     async def all_tasks(*tasks):await asyncio.gather(*tasks)
     runloop=types.ModuleType('runloop');runloop.sleep_ms=pause;runloop.run=lambda *tasks:asyncio.run(all_tasks(*tasks));sys.modules['runloop']=runloop
     hub=types.ModuleType('hub');hub.port=types.SimpleNamespace(**{c:i for i,c in enumerate('ABCDEF')});hub.sound=types.SimpleNamespace(stop=lambda:None)
     hub.light_matrix=hub.light=hub.button=hub.motion_sensor=types.SimpleNamespace();sys.modules['hub']=hub
-    time.ticks_ms=lambda:0;time.ticks_diff=lambda a,b:a-b
+    time.ticks_ms=lambda:clock[0];time.ticks_diff=lambda a,b:a-b
     exec(compile(source,name,'exec'),{})
     assert len([c for c in calls if c[0]=='pair'])==1,calls
     if name.startswith('lab_drive'):
@@ -198,17 +199,18 @@ test('signed movement speeds reverse straight and turn commands with and without
 for case in json.load(sys.stdin):
     calls=[]
     for mod in ['motor','motor_pair','distance_sensor','color_sensor','force_sensor','color','hub','runloop']:sys.modules[mod]=types.ModuleType(mod)
-    motor=sys.modules['motor'];motor.READY=0;motor.BRAKE=1;motor.stop=lambda *a,**k:None
+    motor=sys.modules['motor'];motor.READY=0;motor.BRAKE=1;motor.relative_position=lambda p:0;motor.stop=lambda *a,**k:None
     pair=sys.modules['motor_pair'];pair.PAIR_1=0;pair.pair=lambda *a:None
     async def move(slot,degrees,steering,*,velocity):calls.append(('drive',degrees,velocity));return 0
     async def tank(slot,degrees,left,right,*,stop):calls.append(('turn',left,right));return 0
     pair.move_for_degrees=move;pair.move_tank_for_degrees=tank
-    async def pause(ms):await asyncio.sleep(0)
+    clock=[0]
+    async def pause(ms):clock[0]+=ms;await asyncio.sleep(0)
     async def all_tasks(*tasks):await asyncio.gather(*tasks)
     loop=sys.modules['runloop'];loop.sleep_ms=pause;loop.run=lambda *tasks:asyncio.run(all_tasks(*tasks))
     hub=sys.modules['hub'];hub.port=types.SimpleNamespace(**{c:i for i,c in enumerate('ABCDEF')});hub.sound=types.SimpleNamespace(stop=lambda:None)
     hub.light_matrix=hub.light=hub.button=hub.motion_sensor=types.SimpleNamespace()
-    time.ticks_ms=lambda:0;time.ticks_diff=lambda a,b:a-b
+    time.ticks_ms=lambda:clock[0];time.ticks_diff=lambda a,b:a-b
     exec(compile(case['source'],'signed-motion','exec'),{'calls':calls})
     kind=case['type'];v=case['speed']*10.5
     if kind.startswith('lab_drive'):

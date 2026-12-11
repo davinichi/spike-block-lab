@@ -1,8 +1,15 @@
 # SBL（SPIKE Block Lab）の変遷履歴
 
-更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.4** です。
+更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.5** です。
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+
+## v1.6.5（2026-12-11）
+
+- 有限の直進・旋回終了後、両輪の回転角を20ms間隔で読み、100msの変動がともに1度以内になってから次へ進む。確認は最大2秒。異常時は停止し次へ進まない。
+- 「0秒待つ」は追加待機なしを維持。加減速・距離角度計算・停止方法・既存作品の保存形式を維持。逆転による位置補正は追加しない。
+- ジャイロ直進・旋回、有限のステアリング・左右別の動きも対象。ジャイロ旋回の従来の100ms待機を維持。
+- 基本マニュアルv1.6.4に併読する[追補](motion-stop-guide-v1.6.5.html)を追加。実機の距離・角度・一瞬の後退の解消は未確認。
 
 ## v1.6.4（2026-12-11）
 

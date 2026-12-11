@@ -36,7 +36,11 @@ def setup(source):
     scope.update(_lab_tick=tick,_lab_pair=lambda *a:None,_lab_set_motion_pair=lambda *a:None,_lab_require_pair=lambda:None,_lab_use_managed=lambda:True,_lab_start_velocities=start,_lab_managed_move=managed,_lab_motion_ports=lambda:(1,2))
     scope['motor']=types.SimpleNamespace(READY=0,BRAKE=1,SHORTEST_PATH=10,CLOCKWISE=11,COUNTERCLOCKWISE=12,run_to_absolute_position=absolute,set_duty_cycle=lambda p,v:calls.append((v/10000*1050,)))
     scope['math']=__import__('math')
-    wanted={'_lab_speed_percent','_lab_speed','_lab_range','_lab_positive','_lab_number','_lab_binary','_lab_profile_speed','_lab_steering_velocities','_lab_task_0','_lab_motor_group','_lab_motor_group_run','_lab_drive','_lab_turn','_lab_tank_run','_lab_tank_angle','_lab_tank_time','_lab_steering_run','_lab_steering_angle','_lab_steering_time','_lab_change_speed','_lab_power','_lab_motor_absolute'}
+    clock=[0]
+    async def sleep(ms):clock[0]+=ms
+    scope.update(time=types.SimpleNamespace(ticks_ms=lambda:clock[0],ticks_diff=lambda a,b:a-b),runloop=types.SimpleNamespace(sleep_ms=sleep))
+    scope['motor'].relative_position=lambda p:0
+    wanted={'_lab_wait_motion_still','_lab_speed_percent','_lab_speed','_lab_range','_lab_positive','_lab_number','_lab_binary','_lab_profile_speed','_lab_steering_velocities','_lab_task_0','_lab_motor_group','_lab_motor_group_run','_lab_drive','_lab_turn','_lab_tank_run','_lab_tank_angle','_lab_tank_time','_lab_steering_run','_lab_steering_angle','_lab_steering_time','_lab_change_speed','_lab_power','_lab_motor_absolute'}
     tree=ast.parse(source);exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name in wanted],type_ignores=[]),'generated','exec'),scope)
     return scope,calls,active
 `;

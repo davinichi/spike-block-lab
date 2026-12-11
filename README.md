@@ -7,15 +7,18 @@ SBL 1.6.4／EBL 0.27.0／NBL 0.4.0。共通改善、機種固有の違い、ア�
 
 Chromebook・WindowsのChrome／EdgeからSPIKE PrimeをプログラミングするWebアプリです。ブロックとPythonを見比べ、本体へ転送して動かせます。
 
-**現行版：v1.6.4 ／ 更新日：2026年12月11日**
+**現行版：v1.6.5 ／ 更新日：2026年12月11日**
 
 - [通常サイト](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
 - [GitHub予備サイト](https://davinichi.github.io/spike-block-lab/)（依頼時だけ更新・自動同期なし）
 - [ドキュメント一覧](docs/README.md)
-- [現行HTMLマニュアル](docs/manuals/manual-v1.6.4.html) ／ [現行PDFマニュアル](docs/manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf)
+- [基本HTMLマニュアル（v1.6.4）](docs/manuals/manual-v1.6.4.html) ／ [基本PDFマニュアル（v1.6.4）](docs/manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf)
 - [変更履歴](CHANGELOG.md) ／ [学校サーバー用ファイルと手順](deploy/README.md)
 
 ## 最近の改善
+
+v1.6.5では有限の直進・旋回終了後に両輪の回転角を確認してから次へ進みます。「0秒待つ」は追加待機なしです。基本マニュアルに加え[追補HTML](docs/motion-stop-guide-v1.6.5.html)／[追補PDF](docs/motion-stop-guide-v1.6.5.pdf)を併読してください。本体への再転送が必要です。実機の距離・角度の精度は未確認です。
+
 
 v1.6.4では右下の照準ボタンでスタートを標準倍率85％で中央に表示します。スタートなしは全体表示。配置と作品内容は変わりません。予備サイトも依頼によりv1.6.4へ更新しました。
 
