@@ -6,6 +6,14 @@
   "update_policy": "Update only on explicit user request. Do not synchronize automatically.",
   "primary_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "standby_url": "https://davinichi.github.io/spike-block-lab/",
-  "source_commit": "a1ddc8b3af5f53084d8e56f44d7e89969d44ba51",
-  "release": "0ecdb88778aca0802f298dad"
+  "source_commit": "d0bb64ddcab1497e2692f42eebd02fce24456849",
+  "release": "0ecdb88778aca0802f298dad",
+  "documentation_updated_on": "2026-12-11",
+  "hardware_validation": {
+    "reported_on": "2026-12-11",
+    "reported_by": "user",
+    "result": "normal operation reported",
+    "scope": "今回報告された使用条件",
+    "details": "MOTION-STOP-VALIDATION.md"
+  }
 }
