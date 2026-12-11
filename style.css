@@ -235,3 +235,5 @@ header{position:relative;z-index:1500;min-height:60px;padding:8px 14px;gap:8px 1
 .connection-step{font-size:1.05rem;font-weight:700;margin:1rem 0 .4rem;color:#174f5c}.connection-choice-help{font-size:.95rem;line-height:1.65}.connected-hub-name{font-size:1.05rem;font-weight:700;line-height:1.6;background:#e5f4f1;border:2px solid #126c67;border-radius:7px;padding:.65rem;overflow-wrap:anywhere}.storage-distinction{font-size:.95rem;line-height:1.65;background:#fff6da;border:1px solid #b58c36;border-radius:6px;padding:.65rem}#programStorageSection[hidden],#connectedHub[hidden],#connectBeforeStorage[hidden]{display:none}
 
 #sampleLocalState{font-weight:700;color:#126c67}
+
+#sampleServerTools[hidden]{display:none}
