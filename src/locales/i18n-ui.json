@@ -502,5 +502,6 @@
   "学校サーバー向けの配布": "School server distribution",
   "「接続する」を押したら、画面左上に開く一覧から、本体の名前を選んでください。本体に貼った番号と同じ名前です。": "After clicking Connect, select your hub name from the list at the top left. Match the number on the hub label.",
   "画面左上に開く一覧から、本体の名前を選んでください。": "Select your hub name from the list at the top left.",
-  "サンプルは0件です。この端末に0件の一覧を適用できます。": "There are no samples. You can apply an empty catalog on this device."
+  "サンプルは0件です。この端末に0件の一覧を適用できます。": "There are no samples. You can apply an empty catalog on this device.",
+  "スタートを中央に表示": "Center on Start"
 }

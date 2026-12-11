@@ -1,10 +1,10 @@
 # SBL ドキュメント案内
 
-対象：v1.6.3 ／ 更新日：2026年12月11日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
+対象：v1.6.4 ／ 更新日：2026年12月11日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
 
 | 目的 | 資料 |
 | --- | --- |
-| 操作と全ブロック | [HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.3.html) ／ [PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.3.pdf) |
+| 操作と全ブロック | [HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) |
 | 授業・作品の保護・復旧 | [授業用ガイド](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/CLASSROOM-GUIDE.md) |
 | 改善の変遷 | [変更履歴](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/CHANGELOG.md) |
 | 一覧の登録・並べ替え・配布 | [サンプル管理](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SAMPLE-MANAGEMENT.md) |

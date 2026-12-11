@@ -1,8 +1,13 @@
 # SBL（SPIKE Block Lab）の変遷履歴
 
-更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.3** です。
+更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.4** です。
 
-[公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.3.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.3.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+[公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+
+## v1.6.4（2026-12-11）
+
+- 右下の中央表示ボタンをスタート中心の表示へ変更。標準倍率85％、複数の場合は上側、スタートなしは全体表示。配置・作品内容・保存形式を維持。
+- ＋／－と「全体を見る」は従来どおり。マウス・タッチ・Enter・Spaceで同じ操作が可能です。
 
 ## v1.6.3（2026-12-11）
 
