@@ -269,5 +269,6 @@
   "motion-still.test.mjs": "tests/motion-still.test.mjs",
   "motion-stop-guide-data.json": "docs/motion-stop-guide-data.json",
   "motion-stop-guide-v1.6.5.html": "docs/motion-stop-guide-v1.6.5.html",
-  "motion-stop-guide-v1.6.5.pdf": "docs/motion-stop-guide-v1.6.5.pdf"
+  "motion-stop-guide-v1.6.5.pdf": "docs/motion-stop-guide-v1.6.5.pdf",
+  "MOTION-STOP-VALIDATION.md": "docs/MOTION-STOP-VALIDATION.md"
 }

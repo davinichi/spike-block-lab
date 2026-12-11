@@ -5,6 +5,7 @@
 | 目的 | 資料 |
 | --- | --- |
 | SBL・EBL・NBLの機能比較（v1.6.4時点） | [PDF比較表](blocklab-feature-comparison-2026-12-11.pdf) ／ [HTML版](blocklab-feature-comparison-2026-12-11.html) |
+| v1.6.5の実機確認結果 | [実機確認と検証記録](MOTION-STOP-VALIDATION.md)（2026年12月11日・今回の条件で正常動作） |
 | v1.6.5の変更・使用手順 | [静止確認の追補（HTML）](motion-stop-guide-v1.6.5.html) ／ [PDF](motion-stop-guide-v1.6.5.pdf) ／ [説明](MOTION-STOP.md) |
 | 基本操作と全ブロック（v1.6.4・追補と併読） | [HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) |
 | 授業・作品の保護・復旧 | [授業用ガイド](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/CLASSROOM-GUIDE.md) |

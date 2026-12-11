@@ -4,6 +4,7 @@
 
 | 目的 | 資料 |
 | --- | --- |
+| v1.6.5 実機確認結果 | [実機確認と検証記録](MOTION-STOP-VALIDATION.md)（2026年12月11日・今回の条件で正常動作） |
 | v1.6.5 静止確認の追補 | [HTML](motion-stop-guide-v1.6.5.html) ／ [PDF](motion-stop-guide-v1.6.5.pdf) ／ [説明](MOTION-STOP.md) |
 | 基本操作と全ブロック（v1.6.4・追補と併読） | [HTMLマニュアル](manuals/manual-v1.6.4.html) ／ [PDFマニュアル](manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf) |
 | 授業・作品の保護・復旧 | [授業用ガイド](CLASSROOM-GUIDE.md) |
