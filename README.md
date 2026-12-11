@@ -1,3 +1,8 @@
+
+## SBL・EBL・NBL 機能比較（2026年12月11日）
+
+SBL 1.6.4／EBL 0.27.0／NBL 0.4.0。共通改善、機種固有の違い、アプリの実装差を区別した比較表です。[PDF](docs/blocklab-feature-comparison-2026-12-11.pdf) ／ [HTML](docs/blocklab-feature-comparison-2026-12-11.html) ／ [編集用Markdown](docs/blocklab-feature-comparison-2026-12-11.md)。
+
 # SPIKE Block Lab（SBL）
 
 Chromebook・WindowsのChrome／EdgeからSPIKE PrimeをプログラミングするWebアプリです。ブロックとPythonを見比べ、本体へ転送して動かせます。

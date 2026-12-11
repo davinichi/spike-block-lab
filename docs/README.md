@@ -26,3 +26,7 @@
 - [変更候補](ROADMAP.md) ／ [過去の詳細記録](RELEASE-NOTES-ARCHIVE.md)
 
 予備サイトは依頼時だけ更新します。今回の依頼により、予備サイトもv1.6.4へ更新しました。
+
+## SBL・EBL・NBL 機能比較（2026年12月11日）
+
+SBL 1.6.4／EBL 0.27.0／NBL 0.4.0。共通改善、機種固有の違い、アプリの実装差を区別した比較表です。[PDF](blocklab-feature-comparison-2026-12-11.pdf) ／ [HTML](blocklab-feature-comparison-2026-12-11.html) ／ [編集用Markdown](blocklab-feature-comparison-2026-12-11.md)。

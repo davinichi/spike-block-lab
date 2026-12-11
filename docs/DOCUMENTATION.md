@@ -4,6 +4,7 @@
 
 | 目的 | 資料 |
 | --- | --- |
+| SBL・EBL・NBLの機能比較 | [PDF比較表](blocklab-feature-comparison-2026-12-11.pdf) ／ [HTML版](blocklab-feature-comparison-2026-12-11.html) |
 | 操作と全ブロック | [HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) |
 | 授業・作品の保護・復旧 | [授業用ガイド](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/CLASSROOM-GUIDE.md) |
 | 改善の変遷 | [変更履歴](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/CHANGELOG.md) |
