@@ -1,6 +1,6 @@
 import {renderConnectionGuide} from './connection-guide.js';
 import {installSampleManager} from './sample-manager.js';
-import {createInitialView} from './initial-view.js';
+import {createInitialView,installStartViewControl} from './initial-view.js';
 import {installProjectHistory} from './project-history.js';
 import {installHubNameManager} from './hub-name.js';
 import {installPythonNamesUI} from './python-names.js';
@@ -36,6 +36,7 @@ const theme=Blockly.Theme.defineTheme('spikelab',{base:Blockly.Themes.Classic,fo
 const workspace=Blockly.inject('blocklyDiv',{toolbox:classroomToolbox(),theme,renderer:'zelos',media:new URL('../vendor/media/',import.meta.url).href,trashcan:true,grid:{spacing:24,length:2,colour:'#e5ebee',snap:false},zoom:{controls:true,wheel:true,startScale:.85,minScale:.35,maxScale:1.5},move:{scrollbars:true,drag:true,wheel:true},sounds:false});
 installCommonWorkspace(workspace,Blockly);
 const showInitialView=createInitialView({workspace,resize:()=>Blockly.svgResize(workspace)});
+installStartViewControl({container:$('blocklyDiv'),showStart:()=>{workspace.markFocused();showInitialView(true);}});
 const numericDefaults=numericInputDefaults(classroomToolbox());
 installNumericTextNormalization(Blockly,{document,notice:$('numberInputNotice')});
 workspace.registerButtonCallback('LAB_CREATE_VARIABLE',()=>{$('variableName').value='';$('variableError').textContent='';$('variableDialog').showModal();$('variableName').focus();});
