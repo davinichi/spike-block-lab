@@ -34,7 +34,7 @@ test('manager registers, edits, reorders, confirms deletion, persists drafts and
  f.d.querySelectorAll('#sampleManagerList li')[1].querySelector('button').click();assert.equal(f.api.getDraft()[0].title,'<img src=x onerror=alert(1)>');
  f.d.querySelectorAll('#sampleManagerList li')[0].querySelectorAll('button')[2].click();assert.equal(f.api.getDraft().length,2);f.d.getElementById('sampleRemoveNo').click();assert.equal(f.api.getDraft().length,2);
  f.d.querySelectorAll('#sampleManagerList li')[0].querySelectorAll('button')[2].click();f.d.getElementById('sampleRemoveYes').click();assert.equal(f.api.getDraft().length,1);
- f.d.getElementById('sampleExportZip').click();assert.equal(f.exports.length,1);assert.equal(JSON.parse(filesInZip(f.exports[0][0])['catalog.json']).entries.length,1);
+ revealServerTools(f);f.d.getElementById('sampleExportZip').click();assert.equal(f.exports.length,1);assert.equal(JSON.parse(filesInZip(f.exports[0][0])['catalog.json']).entries.length,1);
  assert.equal(f.map.get('spike-block-lab-v1'),'current-student-work');assert.equal(f.map.get('spike-block-lab-history-v1'),'student-history');assert.equal(f.opened.length,0);assert.equal(f.api.getServer().length,1);
  const again=fixture({storage:f.st});try{await again.api.ready;again.api.open();assert.deepEqual(again.api.getDraft(),f.api.getDraft());}finally{again.dom.window.close();}
  }finally{f.dom.window.close();}
@@ -58,7 +58,7 @@ test('apply uses the ordered draft immediately and keeps an independent snapshot
  }finally{f.dom.window.close();}
 });
 test('releasing device application restores the server catalog, retaining the draft for ZIP export',async()=>{
- const f=fixture();try{await f.api.ready;f.map.set(SAMPLE_DRAFT_KEY,JSON.stringify({version:1,entries:[item('s-device')]}));f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive()[0].id,'s-device');f.d.getElementById('sampleUseServer').click();assert.equal(f.api.getActive()[0].id,'s-first');assert.equal(f.map.has(SAMPLE_APPLIED_KEY),false);assert.equal(f.api.getDraft()[0].id,'s-device');f.d.getElementById('sampleExportZip').click();assert.equal(JSON.parse(filesInZip(f.exports[0][0])['catalog.json']).entries[0].id,'s-device');
+ const f=fixture();try{await f.api.ready;f.map.set(SAMPLE_DRAFT_KEY,JSON.stringify({version:1,entries:[item('s-device')]}));f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive()[0].id,'s-device');f.d.getElementById('sampleUseServer').click();assert.equal(f.api.getActive()[0].id,'s-first');assert.equal(f.map.has(SAMPLE_APPLIED_KEY),false);assert.equal(f.api.getDraft()[0].id,'s-device');revealServerTools(f);f.d.getElementById('sampleExportZip').click();assert.equal(JSON.parse(filesInZip(f.exports[0][0])['catalog.json']).entries[0].id,'s-device');
  }finally{f.dom.window.close();}
 });
 test('empty applied list remains empty even when the server catalog loads',async()=>{
@@ -68,4 +68,16 @@ test('empty applied list remains empty even when the server catalog loads',async
 test('failed application storage and invalid saved application do not replace the catalog or overwrite recovery data',async()=>{
  const f=fixture({storage:{getItem:()=>null,setItem:()=>{throw Error('quota');}}});try{await f.api.ready;f.api.open();f.d.getElementById('sampleApplyLocal').click();assert.equal(f.api.getActive()[0].id,'s-first');assert.match(f.d.getElementById('sampleManagerStatus').textContent,/適用を保存できません/);}finally{f.dom.window.close();}
  const map=new Map([[SAMPLE_APPLIED_KEY,'broken application']]);const broken=fixture({storage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}});try{await broken.api.ready;broken.api.open();assert.equal(broken.api.getActive()[0].id,'s-first');assert.equal(map.get(SAMPLE_APPLIED_KEY),'broken application');assert.match(broken.d.getElementById('sampleManagerStatus').textContent,/適用済み一覧を読み込めない/);}finally{broken.dom.window.close();}
+});
+
+function revealServerTools(f){f.d.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,altKey:true,shiftKey:true,bubbles:true,cancelable:true}));}
+test('school deployment controls stay hidden by default and only a temporary hidden command reveals them',async()=>{
+ const f=fixture();try{await f.api.ready;revealServerTools(f);assert.equal(f.d.getElementById('sampleServerTools').hidden,true);f.api.open();assert.equal(f.d.getElementById('sampleServerTools').hidden,true);f.d.getElementById('sampleExportZip').click();assert.equal(f.exports.length,0);
+ f.d.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,shiftKey:true,bubbles:true}));assert.equal(f.d.getElementById('sampleServerTools').hidden,true);
+ revealServerTools(f);assert.equal(f.d.getElementById('sampleServerTools').hidden,false);f.d.getElementById('sampleExportZip').click();assert.equal(f.exports.length,1);f.d.getElementById('sampleManagerClose').click();assert.equal(f.d.getElementById('sampleServerTools').hidden,true);f.api.open();assert.equal(f.d.getElementById('sampleServerTools').hidden,true);assert.equal(f.d.getElementById('sampleApplyLocal').disabled,false);
+ }finally{f.dom.window.close();}
+});
+test('hidden deployment command can conceal the controls again without changing the draft or student work',async()=>{
+ const f=fixture();try{await f.api.ready;f.api.open();const before=f.api.getDraft();revealServerTools(f);revealServerTools(f);assert.equal(f.d.getElementById('sampleServerTools').hidden,true);assert.deepEqual(f.api.getDraft(),before);assert.equal(f.map.get('spike-block-lab-v1'),'current-student-work');assert.equal(f.map.get('spike-block-lab-history-v1'),'student-history');assert.equal(f.d.getElementById('sampleServerTools').contains(f.d.getElementById('sampleServerGuide')),true);
+ }finally{f.dom.window.close();}
 });

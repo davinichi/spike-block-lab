@@ -22,3 +22,7 @@ test('disconnect and reconnect preserve the selected storage location and curren
   d.getElementById('projectName').value='児童の作品';for(const connected of [true,false,true])renderConnectionGuide(d,{connected,displayName:'SPIKE-03'});assert.equal(d.getElementById('slot').value,'7');assert.equal(d.getElementById('projectName').value,'児童の作品');assert.equal(d.getElementById('slot').options.length,20);
  }finally{dom.window.close();}
 });
+
+test('connection instructions direct pupils to the browser device chooser at the top left',()=>{
+ const {dom,d}=fixture();try{assert.match(d.querySelector('.connection-choice-help').textContent,/画面左上に開く一覧から、本体の名前を選んでください/);assert.match(d.querySelector('.connection-choice-help').textContent,/本体に貼った番号/);}finally{dom.window.close();}
+});

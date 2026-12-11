@@ -498,5 +498,9 @@
   "サーバーの一覧を読み込めません。この端末に適用したサンプル一覧を利用できます。": "Cannot load the server catalog. The applied device catalog is available.",
   "登録・並べ替え・削除の後、「この端末のサンプル欄に適用」で、この端末だけに反映できます。学校全体への反映はZIPをサーバーへ配置して行います。": "After editing, apply the catalog to this device sample menu to use it here. To share it school-wide, deploy the ZIP contents on the server.",
   "この端末への適用は再読み込み後も残ります。登録・並べ替え・削除を追加したら、もう一度適用してください。適用を解除するとサーバーの一覧に戻り、編集案は残ります。": "Device application survives reloads. Apply again after further edits. Releasing the application restores the server catalog and retains the draft.",
-  "この端末に適用した一覧を利用しています。学校全体の一覧は変更していません。": "Using the catalog applied on this device. The school catalog is unchanged."
+  "この端末に適用した一覧を利用しています。学校全体の一覧は変更していません。": "Using the catalog applied on this device. The school catalog is unchanged.",
+  "学校サーバー向けの配布": "School server distribution",
+  "「接続する」を押したら、画面左上に開く一覧から、本体の名前を選んでください。本体に貼った番号と同じ名前です。": "After clicking Connect, select your hub name from the list at the top left. Match the number on the hub label.",
+  "画面左上に開く一覧から、本体の名前を選んでください。": "Select your hub name from the list at the top left.",
+  "サンプルは0件です。この端末に0件の一覧を適用できます。": "There are no samples. You can apply an empty catalog on this device."
 }
