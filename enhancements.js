@@ -91,7 +91,54 @@ export function registerEnhancements({g,emit,v,stat}){
  emit('lab_light',b=>stat(`_lab_lamp.clear()\nlight.color(light.POWER, color.${b.getFieldValue('COLOR')})\n`));
  emit('lab_light_off',()=>stat('_lab_lamp.clear()\nlight.color(light.POWER, color.BLACK)\n'));
 }
-export const EXTRA_RUNTIME=String.raw`
+export const MOTION_STILL_RUNTIME=String.raw`
+async def _lab_wait_motion_still(ports):
+    # Completion means both encoders stayed within one degree for 100 ms.
+    # This never commands a reverse move or changes the selected stop mode.
+    ports = tuple(ports)
+    if any(p in _lab_active_motors for p in ports):
+        raise RuntimeError('Movement settling interrupted by another motor command')
+    states = [{'bounded': True, 'settling': True} for p in ports]
+    for p, state in zip(ports, states):
+        _lab_active_motors[p] = state
+    complete = False
+    try:
+        started = quiet_since = time.ticks_ms()
+        low = [motor.relative_position(p) for p in ports]
+        high = list(low)
+        while True:
+            await runloop.sleep_ms(20)
+            if any(_lab_active_motors.get(p) is not state for p, state in zip(ports, states)):
+                raise RuntimeError('Movement settling interrupted by another motor command')
+            now = time.ticks_ms()
+            positions = [motor.relative_position(p) for p in ports]
+            if any(not isinstance(v, (int, float)) or v - v != 0 for v in positions + low):
+                raise RuntimeError('Cannot read motor position while checking movement stop')
+            low = [min(a, b) for a, b in zip(low, positions)]
+            high = [max(a, b) for a, b in zip(high, positions)]
+            if any(b - a > 1 for a, b in zip(low, high)):
+                quiet_since = now
+                low, high = list(positions), list(positions)
+            if time.ticks_diff(now, quiet_since) >= 100:
+                complete = True
+                return
+            if time.ticks_diff(now, started) >= 2000:
+                raise RuntimeError('Movement did not settle within 2 seconds; check the wheels and load')
+    finally:
+        cleanup_error = None
+        for p, state in zip(ports, states):
+            if _lab_active_motors.get(p) is state:
+                _lab_active_motors.pop(p, None)
+                if not complete:
+                    try:
+                        motor.stop(p, stop=motor.BRAKE)
+                    except Exception as error:
+                        cleanup_error = error
+        if cleanup_error is not None:
+            raise cleanup_error
+`;
+
+export const EXTRA_RUNTIME=MOTION_STILL_RUNTIME+String.raw`
 _lab_stop_modes = {}
 _lab_active_motors = {}
 _lab_motion_config = {'profile': 'none', 'up': 0, 'down': 0, 'sync': True, 'minimum': 8, 'basis': 'time'}
@@ -553,31 +600,39 @@ def _lab_steering_velocities(speed, turn, finite=False):
 
 async def _lab_drive(speed, amount, unit, steering):
     _lab_require_pair()
+    ports = _lab_motion_ports()
     if not _lab_use_managed():
         _lab_release_motion_commands()
-        return await _lab_native_drive(speed, amount, unit, steering)
-    degrees = amount * 10 * 360 / (math.pi * _lab_wheel) if unit == 'cm' else amount
-    await _lab_managed_move(_lab_pair_ports, _lab_steering_velocities(speed, steering, True), degrees, 'time' if unit == 'seconds' else 'angle')
+        await _lab_native_drive(speed, amount, unit, steering)
+    else:
+        degrees = amount * 10 * 360 / (math.pi * _lab_wheel) if unit == 'cm' else amount
+        await _lab_managed_move(ports, _lab_steering_velocities(speed, steering, True), degrees, 'time' if unit == 'seconds' else 'angle')
+    await _lab_wait_motion_still(ports)
 
 async def _lab_turn(left, right, speed, angle, pivot, direction):
     _lab_pair(left, right)
     if not _lab_use_managed():
         _lab_release_motion_commands()
-        return await _lab_native_turn(left, right, speed, angle, pivot, direction)
-    velocity = _lab_profile_speed(speed)
-    if velocity == 0:
-        raise ValueError('Speed cannot be zero')
-    degrees = _lab_positive(angle, 3600) * _lab_tread / _lab_wheel * (2 if pivot else 1)
-    lv, rv = (velocity, 0 if pivot else -velocity) if direction > 0 else (0 if pivot else -velocity, velocity)
-    await _lab_managed_move((left, right), (-lv, rv), degrees, 'angle')
+        await _lab_native_turn(left, right, speed, angle, pivot, direction)
+    else:
+        velocity = _lab_profile_speed(speed)
+        if velocity == 0:
+            raise ValueError('Speed cannot be zero')
+        degrees = _lab_positive(angle, 3600) * _lab_tread / _lab_wheel * (2 if pivot else 1)
+        lv, rv = (velocity, 0 if pivot else -velocity) if direction > 0 else (0 if pivot else -velocity, velocity)
+        await _lab_managed_move((left, right), (-lv, rv), degrees, 'angle')
+    await _lab_wait_motion_still((left, right))
 
 async def _lab_tank_angle(left, right, left_speed, right_speed, amount):
     _lab_pair(left, right)
     await _lab_managed_move((left, right), (-_lab_profile_speed(left_speed), _lab_profile_speed(right_speed)), amount, 'angle')
+    await _lab_wait_motion_still((left, right))
 
 async def _lab_tank_time(left, right, left_speed, right_speed, amount):
     _lab_pair(left, right)
     await _lab_managed_move((left, right), (-_lab_profile_speed(left_speed), _lab_profile_speed(right_speed)), amount, 'time')
+    await _lab_wait_motion_still((left, right))
+
 
 def _lab_lamp_start(kind, colour, seconds):
     _lab_lamp.update({'kind': kind, 'colour': colour, 'period': int(_lab_range(seconds, 0.1, 60) * 1000), 'start': time.ticks_ms()})

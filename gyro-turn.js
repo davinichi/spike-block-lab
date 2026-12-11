@@ -42,6 +42,7 @@ async def _lab_gyro_drive(speed, cm):
     heading = {'previous': yaw, 'angle': 0, 'rate': 0, 'correction': 0, 'at': time.ticks_ms()}
     degrees = cm * 10 * 360 / (math.pi * diameter)
     await _lab_managed_move(ports, _lab_steering_velocities(speed, 0, True), degrees, 'angle', False, heading)
+    await _lab_wait_motion_still(ports)
 
 async def _lab_gyro_turn(kind, direction, angle, speed):
     ports = _lab_motion_ports()
@@ -114,4 +115,5 @@ async def _lab_gyro_turn(kind, direction, angle, speed):
         finally:
             _lab_stop_port(ports[1], motor.BRAKE)
     await runloop.sleep_ms(100)
+    await _lab_wait_motion_still(ports)
 `;
