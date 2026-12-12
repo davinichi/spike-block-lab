@@ -13,9 +13,16 @@
     "export:sample": "node scripts/run.mjs export",
     "manual": "node scripts/run.mjs manual",
     "package:self-host": "node scripts/package-self-host.mjs",
-    "test:self-host": "node --test tests/self-host.test.mjs"
+    "test:self-host": "node --test tests/self-host.test.mjs",
+    "typecheck": "node scripts/run.mjs typecheck",
+    "typecheck:verify": "node scripts/run.mjs typecheck --verify-detection"
   },
   "dependencies": {
     "blockly": "13.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/web-bluetooth": "0.0.22",
+    "@types/w3c-web-serial": "1.0.9"
   }
 }

@@ -270,5 +270,16 @@
   "motion-stop-guide-data.json": "docs/motion-stop-guide-data.json",
   "motion-stop-guide-v1.6.5.html": "docs/motion-stop-guide-v1.6.5.html",
   "motion-stop-guide-v1.6.5.pdf": "docs/motion-stop-guide-v1.6.5.pdf",
-  "MOTION-STOP-VALIDATION.md": "docs/MOTION-STOP-VALIDATION.md"
+  "MOTION-STOP-VALIDATION.md": "docs/MOTION-STOP-VALIDATION.md",
+  "JAVASCRIPT-TYPECHECK.md": "docs/JAVASCRIPT-TYPECHECK.md",
+  "JS-TYPECHECK-VALIDATION.md": "docs/JS-TYPECHECK-VALIDATION.md",
+  "runtime-imports.test.mjs": "tests/runtime-imports.test.mjs",
+  "tools/runtime-imports.mjs": "scripts/source/runtime-imports.mjs",
+  "tools/typecheck.mjs": "scripts/source/typecheck.mjs",
+  "typecheck-guide.html": "docs/typecheck-guide.html",
+  "typecheck.config.json": "typecheck.config.json",
+  "typecheck/contracts.check.js": "typecheck/contracts.check.js",
+  "types/app-context.d.ts": "types/app-context.d.ts",
+  "types/connection-contracts.d.ts": "types/connection-contracts.d.ts",
+  "types/project-contracts.d.ts": "types/project-contracts.d.ts"
 }

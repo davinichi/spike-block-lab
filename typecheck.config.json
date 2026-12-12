@@ -1,0 +1,72 @@
+{
+  "label": "SBL",
+  "browserTypes": [
+    "web-bluetooth",
+    "w3c-web-serial"
+  ],
+  "files": [
+    "project-history.js",
+    "connection-guide.js",
+    "spike-ble.js",
+    "spike-usb.js",
+    "types/connection-contracts.d.ts"
+  ],
+  "views": [
+    {
+      "name": "project-validation",
+      "file": "model.js",
+      "names": [
+        "BLOCK_TYPES",
+        "validateProject"
+      ]
+    },
+    {
+      "name": "project-save",
+      "file": "app.js",
+      "names": [
+        "project",
+        "saveLocal"
+      ],
+      "imports": [
+        {
+          "from": "./types/app-context.js",
+          "names": [
+            "workspace",
+            "Blockly",
+            "$",
+            "VERSION",
+            "loading",
+            "startupComplete",
+            "STORAGE",
+            "projectHistory",
+            "feedback",
+            "autosaveFailed"
+          ]
+        }
+      ],
+      "mutable": [
+        "autosaveFailed"
+      ]
+    }
+  ],
+  "detectionCases": [
+    {
+      "label": "saved-project version",
+      "file": ".typecheck/views/project-save.check.js",
+      "find": "version:1",
+      "replace": "version:'1'"
+    },
+    {
+      "label": "history state",
+      "file": "project-history.js",
+      "find": "write(s);",
+      "replace": "write('invalid-history');"
+    },
+    {
+      "label": "connection request",
+      "file": "spike-ble.js",
+      "find": "this.request(payload,type)",
+      "replace": "this.request('invalid-frame',type)"
+    }
+  ]
+}

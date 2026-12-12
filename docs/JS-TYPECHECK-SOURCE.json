@@ -1,0 +1,8 @@
+{
+  "updated_on": "2026-12-12",
+  "site_source_commit": "62ac2871dc340dc32489903d231331c49dd517c3",
+  "release": "8df92e2d7263b8232e2d7802",
+  "application": "SBL",
+  "scope": "JavaScript type checks for saved projects, history and connection management; runtime logic preserved",
+  "validation": "docs/JS-TYPECHECK-VALIDATION.md"
+}

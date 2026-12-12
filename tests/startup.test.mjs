@@ -1,3 +1,4 @@
+import {runtimeImports} from './tools/runtime-imports.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -45,7 +46,7 @@ test('Japanese and English deployment use one content release with valid integri
  const release=JSON.parse(readFileSync('dist/release.json','utf8')).release;
  for(const locale of ['','en/']){const html=readFileSync('dist/'+locale+'index.html','utf8');const match=html.match(/const config=(\{.*\}), en=/);assert.ok(match);const config=JSON.parse(match[1]);assert.equal(config.release,release);assert.doesNotMatch(html,/<script[^>]+src=/);for(const e of config.entries){const file=path.resolve('dist',locale,e.url);assert.ok(existsSync(file),file);assert.equal(e.integrity,'sha384-'+createHash('sha384').update(readFileSync(file)).digest('base64'));assert.ok(file.includes(release));}}
  const files=JSON.parse(readFileSync('dist/release.json','utf8')).files;
- for(const file of files.filter(n=>n.endsWith('.js')&&!n.startsWith('vendor/'))){const text=readFileSync('dist/assets/'+release+'/'+file,'utf8');for(const m of text.matchAll(/(?:from\s*|import\s*)['"](\.\.?\/[^'"]+)['"]/g)){assert.ok(!m[1].includes('?'),file+' '+m[1]);assert.ok(existsSync(path.resolve('dist/assets',release,path.dirname(file),m[1])),file+' '+m[1]);}}
+ for(const file of files.filter(n=>n.endsWith('.js')&&!n.startsWith('vendor/'))){const text=readFileSync('dist/assets/'+release+'/'+file,'utf8');for(const specifier of runtimeImports(text)){assert.ok(!specifier.includes('?'),file+' '+specifier);assert.ok(existsSync(path.resolve('dist/assets',release,path.dirname(file),specifier)),file+' '+specifier);}}
 });
 
 test('an update notice keeps the editor usable without automatic reload',async()=>{
