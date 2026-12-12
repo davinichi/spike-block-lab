@@ -1,3 +1,4 @@
+// @ts-check
 // Standard SPIKE App 3 hub protocol over USB CDC (Web Serial).
 // Transport reference: https://developer.chrome.com/blog/lego-education-spike-web-bluetooth-web-serial/
 import {SpikeConnection,FrameReader} from './spike-ble.js?v=hub-name1';
@@ -19,6 +20,7 @@ export function usbConnectionError(error,stage){
 }
 
 export class SpikeUsbConnection extends SpikeConnection{
+  /** @param {import('./types/connection-contracts.js').SpikeUsbOptions} options */
   constructor({serial=globalThis.navigator?.serial,handshakeTimeout=2000,...options}={}){
     super(options);this.serial=serial;this.handshakeTimeout=handshakeTimeout;this.transport='usb';this.session=null;this.closePromise=null;this.opening=false;
   }
@@ -37,6 +39,7 @@ export class SpikeUsbConnection extends SpikeConnection{
       diagnostics={rxBytes:0,txBytes:0,frames:0,rxHead:[],handshaking:true};
       const identity=port.getInfo?.()??{};
       this.onLog(`USB diagnostics usb2: VID ${identity.usbVendorId??'unknown'} / PID ${identity.usbProductId??'unknown'} / baud 115200`);
+      /** @type {import('./types/connection-contracts.js').SerialSession} */
       const session={port,active:true,reader:null,writer:null,loop:null,diagnostics};this.session=session;
       step('Open USB port');session.openPromise=port.open({baudRate:115200});await session.openPromise;
       if(!session.active)throw Error('Disconnected.');
@@ -45,7 +48,7 @@ export class SpikeUsbConnection extends SpikeConnection{
       this.device={name:'SPIKE PRIME (USB)'};
       this.reader=new FrameReader(frame=>{if(diagnostics.handshaking){diagnostics.frames++;this.onLog(`USB handshake response: type ${frame[0]} / ${frame.length} bytes`);}this.receive(frame);});
       session.onDisconnect=()=>{if(this.session===session)void this.disconnect(Error('The USB cable was unplugged or the hub disconnected.'));};
-      port.addEventListener?.('disconnect',session.onDisconnect);
+      port.addEventListener?.('disconnect',/** @type {EventListener} */ (session.onDisconnect));
       session.loop=this.readLoop(session);
       step('Read hub information');
       // Like the official app, retry this read-only request once. Never retry
@@ -67,26 +70,28 @@ export class SpikeUsbConnection extends SpikeConnection{
       await this.disconnect(error);throw Error(usbConnectionError(error,stage));
     }finally{this.opening=false;}
   }
+  /** @param {import('./types/connection-contracts.js').SerialSession} session */
   async readLoop(session){
     let failure=Error('The USB cable was unplugged or the hub disconnected.');
     try{
       while(session.active){
-        const {value,done}=await session.reader.read();
+        const {value,done}=await /** @type {ReadableStreamDefaultReader<Uint8Array>} */ (session.reader).read();
         if(done)break;
         if(session.active&&value?.length){
           if(session.diagnostics.handshaking){
             session.diagnostics.rxBytes+=value.length;
             session.diagnostics.rxHead.push(...value.subarray(0,64-session.diagnostics.rxHead.length));
           }
-          this.reader.push(value);
+          /** @type {FrameReader} */ (this.reader).push(value);
         }
       }
     }catch(error){failure=error;}
     finally{
-      session.reader.releaseLock();
+      /** @type {ReadableStreamDefaultReader<Uint8Array>} */ (session.reader).releaseLock();
       if(session.active)void this.disconnect(failure);
     }
   }
+  /** @param {Uint8Array<ArrayBuffer>} bytes */
   async writePacket(bytes){
     const session=this.session,writer=session?.writer;
     if(!writer)throw Error('Connect the hub first.');
@@ -99,7 +104,7 @@ export class SpikeUsbConnection extends SpikeConnection{
     const session=this.session;
     if(!session)return this.closePromise??Promise.resolve();
     session.active=false;this.session=null;this.device=null;this.info=null;this.hubName=null;
-    session.port.removeEventListener?.('disconnect',session.onDisconnect);
+    session.port.removeEventListener?.('disconnect',/** @type {EventListener} */ (session.onDisconnect));
     if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=null;}
     this.onLog(error.message);
     const cleanup=async()=>{

@@ -2,18 +2,19 @@
   "application": "SPIKE Block Lab",
   "version": "1.6.5",
   "site_role": "standby",
-  "updated_on": "2026-12-11",
+  "updated_on": "2026-12-12",
   "update_policy": "Update only on explicit user request. Do not synchronize automatically.",
   "primary_url": "https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/",
   "standby_url": "https://davinichi.github.io/spike-block-lab/",
-  "source_commit": "d0bb64ddcab1497e2692f42eebd02fce24456849",
-  "release": "0ecdb88778aca0802f298dad",
-  "documentation_updated_on": "2026-12-11",
+  "source_commit": "62ac2871dc340dc32489903d231331c49dd517c3",
+  "release": "8df92e2d7263b8232e2d7802",
+  "documentation_updated_on": "2026-12-12",
   "hardware_validation": {
     "reported_on": "2026-12-11",
     "reported_by": "user",
     "result": "normal operation reported",
     "scope": "今回報告された使用条件",
     "details": "MOTION-STOP-VALIDATION.md"
-  }
+  },
+  "typecheck_added_on": "2026-12-12"
 }

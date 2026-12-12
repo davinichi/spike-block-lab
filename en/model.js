@@ -48,13 +48,14 @@ export function validateProgram(program) {
   return { devices, count };
 }
 export const BLOCK_TYPES = new Set(['blocklab_unconverted','spike_start','spike_wait','spike_image','spike_motor','spike_repeat','spike_forever','spike_if_distance']);
+/** @param {import('./types/project-contracts.js').Project} project */
 export function validateProject(project) {
   if (project?.format !== 'spike-block-lab' || project.version !== 1 || !project.workspace?.blocks ||
       typeof project.name !== 'string' || project.name.length > 80 || !['basic','standard'].includes(project.language)) throw Error('Select a SPIKE Block Lab project file.');
   let count = 0;
   const pending = [{value: project.workspace, depth: 0}];
   while (pending.length) {
-    const {value: x, depth} = pending.pop();
+    const {value: x, depth} = /** @type {{value: Record<string, any>, depth: number}} */ (pending.pop());
     if (depth > 100) throw Error('The project is nested too deeply.');
     if (!x || typeof x !== 'object') continue;
     if (x.type && (!BLOCK_TYPES.has(x.type) || ++count > 500)) throw Error('The project has unsupported blocks or more than 500 blocks.');

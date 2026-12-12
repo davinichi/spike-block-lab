@@ -79,6 +79,7 @@ const projectInterop=installInteropUI({document,target:'sbl',download,getProject
 const projectMerge=installProjectMerge({document,getProject:()=>project(),applyProject:data=>{restore(data);dirty=true;},download,notify:feedback});
 installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null;check();saveLocal();feedback('Python namesをSaveしました。');}});
 const projectHistory=installProjectHistory({document,storage:localStorage,getProject:()=>project(),applyProject:data=>restore(data,{reason:'Restored from history'}),download,notify:feedback});
+/** @returns {import('./types/project-contracts.js').Project} */
 function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
 function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));projectHistory.checkpoint(project());$('saveState').textContent='✓ Autosaved on this device';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='Autosave failed. Use Save to download a project file.';feedback('Autosave failed. Use Save to download a project file.',true,'save');}}
 function restore(data,{reason='Before opening a project',template=false,permission}={}){

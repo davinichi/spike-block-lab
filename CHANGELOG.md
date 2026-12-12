@@ -1,5 +1,9 @@
 # SBL（SPIKE Block Lab）の変遷履歴
 
+## JavaScript型チェックの段階導入（2026年12月12日）
+
+保存・履歴・接続管理に開発時の型検査を追加しました。SBL 1.6.5の作品形式・動作と画面操作は維持します。今回の更新による本体への再転送は不要です。[利用者向け説明](typecheck-guide.html) ／ [型検査の手順](JAVASCRIPT-TYPECHECK.md) ／ [検証記録](JS-TYPECHECK-VALIDATION.md)。
+
 更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.5** です。
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)

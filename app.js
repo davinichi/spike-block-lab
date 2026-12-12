@@ -79,6 +79,7 @@ const projectInterop=installInteropUI({document,target:'sbl',download,getProject
 const projectMerge=installProjectMerge({document,getProject:()=>project(),applyProject:data=>{restore(data);dirty=true;},download,notify:feedback});
 installPythonNamesUI({document,workspace,onSave:()=>{dirty=true;transferred=null;check();saveLocal();feedback('Pythonの英語名を保存しました。');}});
 const projectHistory=installProjectHistory({document,storage:localStorage,getProject:()=>project(),applyProject:data=>restore(data,{reason:'履歴から復元'}),download,notify:feedback});
+/** @returns {import('./types/project-contracts.js').Project} */
 function project(){return {...(workspace.mergedFrom?{mergedFrom:workspace.mergedFrom}:{}),...(workspace.importedFrom?{importedFrom:workspace.importedFrom}:{}),format:'spike-block-lab',version:1,appVersion:VERSION,name:$('projectName').value,language:$('language').value,workspace:Blockly.serialization.workspaces.save(workspace)};}
 function saveLocal(){if(loading||!startupComplete||window.SBLStartup?.failed)return;try{localStorage.setItem(STORAGE,JSON.stringify(project()));projectHistory.checkpoint(project());$('saveState').textContent='✓ この端末に自動保存済み';if(autosaveFailed){autosaveFailed=false;feedback('',false,'save');}}catch{autosaveFailed=true;$('saveState').textContent='自動保存できません。「保存」でファイルに残してください。';feedback('自動保存できません。「保存」でファイルに残してください。',true,'save');}}
 function restore(data,{reason='作品を開く前',template=false,permission}={}){

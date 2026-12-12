@@ -20,3 +20,7 @@
 | 学校サーバー・予備サイト・配布ファイル | [GitHub資料一覧](https://github.com/davinichi/spike-block-lab/blob/main/docs/README.md) |
 
 学校全体への配布用機能は、依頼があるまで通常画面から隠しています。この端末への適用は利用できます。非表示は認証機能ではありません。詳細はサンプル管理の資料を参照してください。
+
+## JavaScript型チェックの段階導入（2026年12月12日）
+
+保存・履歴・接続管理に開発時の型検査を追加しました。SBL 1.6.5の作品形式・動作と画面操作は維持します。今回の更新による本体への再転送は不要です。[利用者向け説明](typecheck-guide.html) ／ [型検査の手順](JAVASCRIPT-TYPECHECK.md) ／ [検証記録](JS-TYPECHECK-VALIDATION.md)。

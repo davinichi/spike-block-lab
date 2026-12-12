@@ -1,9 +1,11 @@
+// @ts-check
 // SPIKE App 3 BLE protocol. Reference: https://lego.github.io/spike-prime-docs/
 import {crc32} from './zip.js';
 import {hubNameBytes,readHubNameResponse,hubSession} from './hub-name.js';
 export const SERVICE='0000fd02-0000-1000-8000-00805f9b34fb';
 export const RX='0000fd02-0001-1000-8000-00805f9b34fb';
 export const TX='0000fd02-0002-1000-8000-00805f9b34fb';
+/** @param {Iterable<number>} data */
 export function encodeFrame(data) {
   const out=[0];let at=0,block=1;
   for (const b of data) {
@@ -16,6 +18,7 @@ export function encodeFrame(data) {
   out[at]=block+2;
   return Uint8Array.from([...out.map(b=>b^3),2]);
 }
+/** @param {Iterable<number>} bytes */
 export function decodePayload(bytes) {
   const data=Array.from(bytes,b=>b^3), out=[];
   let i=0;
@@ -33,6 +36,7 @@ export function decodePayload(bytes) {
   return Uint8Array.from(out);
 }
 export class FrameReader {
+  /** @param {(frame:Uint8Array<ArrayBuffer>)=>void} onFrame */
   constructor(onFrame) {this.onFrame=onFrame;this.low=[];this.high=null;}
   push(bytes) {
     for(const b of bytes) {
@@ -48,6 +52,7 @@ export class FrameReader {
     }
   }
 }
+/** @param {Uint8Array<ArrayBuffer>} bytes @param {number} seed */
 export function alignedCRC(bytes, seed=0) {
   const padded=new Uint8Array(Math.ceil(bytes.length/4)*4);padded.set(bytes);return crc32(padded,seed);
 }
@@ -66,8 +71,9 @@ export function bluetoothEnvironment(context=globalThis) {
   return {available:true,message:'公式SPIKEアプリの接続を切り、本体のBluetoothボタンを押してから接続先を選びます。'};
 }
 export class SpikeConnection {
+  /** @param {import('./types/connection-contracts.js').SpikeOptions} options */
   constructor({bluetooth=globalThis.navigator?.bluetooth,timeout=10000,handshakeTimeout=2000,onLog=()=>{},onConsole=()=>{},onChange=()=>{},onDevices=()=>{},onDeviceError=()=>{}}={}) {
-    Object.assign(this,{bluetooth,timeout,handshakeTimeout,onLog,onConsole,onChange,onDevices,onDeviceError});this.pending=null;this.device=null;this.busy=false;this.sensorParseWarned=false;
+    Object.assign(this,{bluetooth,timeout,handshakeTimeout,onLog,onConsole,onChange,onDevices,onDeviceError});/** @type {import('./types/connection-contracts.js').PendingFrame|null} */this.pending=null;this.device=/** @type {Partial<BluetoothDevice>|null} */ (null);this.busy=false;this.sensorParseWarned=false;
   }
   get connected(){return !!this.rx && !!this.device?.gatt?.connected;}
   get displayName(){return this.hubName||this.device?.name||'SPIKE PRIME';}
@@ -82,16 +88,16 @@ export class SpikeConnection {
       this.sessionToken={};this.hubName=null;
       this.onLog('選択した本体：'+(this.device.name||'SPIKE PRIME'));
       this.onDisconnected=()=>{this.onLog('本体との接続が切れました。');this.reset(Error('本体との接続が切れました。'));};
-      this.device.addEventListener('gattserverdisconnected',this.onDisconnected);
+      /** @type {BluetoothDevice} */ (this.device).addEventListener('gattserverdisconnected',this.onDisconnected);
       step('Bluetoothで接続');
-      const server=await this.device.gatt.connect();
+      const server=await /** @type {BluetoothRemoteGATTServer} */ (this.device.gatt).connect();
       step('SPIKEの通信機能を確認');
       const service=await server.getPrimaryService(SERVICE);
       step('送受信の準備');
       this.rx=await service.getCharacteristic(RX);this.tx=await service.getCharacteristic(TX);
       this.reader=new FrameReader(frame=>this.receive(frame));
-      this.onNotify=e=>{try{this.reader.push(new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength));}catch(error){this.onLog(error.message);this.disconnect();}};
-      this.tx.addEventListener('characteristicvaluechanged',this.onNotify);await this.tx.startNotifications();
+      this.onNotify=e=>{try{/** @type {FrameReader} */ (this.reader).push(new Uint8Array(e.target.value.buffer,e.target.value.byteOffset,e.target.value.byteLength));}catch(error){this.onLog(error.message);this.disconnect();}};
+      this.tx.addEventListener('characteristicvaluechanged',/** @type {EventListener} */ (this.onNotify));await this.tx.startNotifications();
       step('本体情報を取得');
       for(let attempt=1;attempt<=2;attempt++){
         this.onLog(`Bluetooth本体情報の要求：${attempt}/2`);
@@ -105,6 +111,7 @@ export class SpikeConnection {
       this.disconnect();throw Error(connectionError(error,stage));
     }
   }
+  /** @param {{timeout?:number,disconnectOnTimeout?:boolean}} [options] */
   async negotiate(options) {
     const info=await this.request(Uint8Array.of(0),1,options);
     if(info.length<17)throw Error('本体情報を読み取れませんでした。');
@@ -116,16 +123,18 @@ export class SpikeConnection {
     if(this.info.packet<1 || this.info.chunk<4 || this.info.message<12)throw Error('本体から届いた転送サイズが不正です。ログを保存してください。');
     return this.info;
   }
-  async writePacket(bytes){await this.rx.writeValueWithoutResponse(bytes);}
+  /** @param {Uint8Array<ArrayBuffer>} bytes */
+  async writePacket(bytes){await /** @type {BluetoothRemoteGATTCharacteristic} */ (this.rx).writeValueWithoutResponse(bytes);}
   reset(error) {
     const device=this.device;
     this.device=null;this.rx=null;this.info=null;this.hubName=null;this.sessionToken=null;
-    this.tx?.removeEventListener('characteristicvaluechanged',this.onNotify);
-    this.tx=null;device?.removeEventListener('gattserverdisconnected',this.onDisconnected);
+    this.tx?.removeEventListener('characteristicvaluechanged',/** @type {EventListener} */ (this.onNotify));
+    this.tx=null;/** @type {BluetoothDevice|null} */ (device)?.removeEventListener('gattserverdisconnected',/** @type {EventListener} */ (this.onDisconnected));
     if(this.pending){clearTimeout(this.pending.timer);this.pending.reject(error);this.pending=null;}
     this.onChange();
   }
   disconnect(){const device=this.device;this.reset(Error('接続を切りました。'));device?.gatt?.disconnect();}
+  /** @param {Uint8Array<ArrayBuffer>} frame */
   receive(frame) {
     if(frame[0]===0x21){const text=new TextDecoder().decode(frame.slice(1)).replace(/\0+$/,'');this.onConsole(text);this.onLog(text);}
     if(frame[0]===0x3c){
@@ -141,8 +150,9 @@ export class SpikeConnection {
       }
       this.onDevices(readings);
     }
-    if(this.pending?.type===frame[0]) {const p=this.pending;this.pending=null;clearTimeout(p.timer);p.resolve(frame);}
+    if(this.pending?.type===frame[0]) {const p=/** @type {import('./types/connection-contracts.js').PendingFrame} */ (this.pending);this.pending=null;clearTimeout(p.timer);p.resolve(frame);}
   }
+  /** @param {Uint8Array<ArrayBuffer>} payload @param {number} type @param {{timeout?:number,disconnectOnTimeout?:boolean}} options @returns {Promise<Uint8Array<ArrayBuffer>>} */
   async request(payload,type,{timeout=this.timeout,disconnectOnTimeout=true}={}) {
     if(!this.connected)throw Error('本体をつないでください。');
     if(this.pending)throw Error('前の通信が終わるまで待ってください。');
@@ -159,15 +169,18 @@ export class SpikeConnection {
       const [,reply]=await Promise.all([writes,response]);if(!this.connected)throw Error('本体との接続が切れました。');return reply;
     } catch(error){cancelled=true;if(disconnectOnTimeout||error.name!=='TimeoutError')this.disconnect();throw error;}
   }
+  /** @param {Uint8Array<ArrayBuffer>} payload @param {number} type @param {string} label */
   async status(payload,type,label='処理') {
     const response=await this.request(payload,type);
     if(response.length!==2||response[1]!==0)throw Error(`「${label}」を本体が受け付けませんでした（${response[1]??'応答不正'}）。`);
   }
+  /** @param {Uint8Array<ArrayBuffer>} payload @param {number} type @param {string} label */
   async prepareStatus(payload,type,label) {
     const response=await this.request(payload,type);
     if(response.length!==2||![0,1].includes(response[1]))throw Error(`「${label}」の応答が不正です。`);
     this.onLog(`${label}：${response[1]===0?'確認できました':'対象がない場合もあるため、次の要求で準備状態を確認します'}（応答 ${response[1]}）`);
   }
+  /** @param {string} source @param {number} slot @param {(percent:number)=>void} progress */
   async upload(source, slot, progress=()=>{}) {
     if(this.busy)throw Error('転送が終わるまで待ってください。');
     if(!this.info)throw Error('本体をつないでください。');
@@ -205,6 +218,7 @@ export class SpikeConnection {
     try{const name=readHubNameResponse(await this.request(Uint8Array.of(0x18),0x19));if(hubSession(this)!==session)throw Error('接続先が変わりました。');this.hubName=name;return name;}
     finally{this.busy=false;this.onChange();}
   }
+  /** @param {string} value */
   async setHubName(value){
     const {name,bytes}=hubNameBytes(value);
     if(!this.connected||!this.info)throw Error('本体をつないでください。');
@@ -221,6 +235,7 @@ export class SpikeConnection {
     }catch(error){if(accepted)throw Error('本体は変更を受け付けましたが、再確認できませんでした。再接続して本体名を読み直してください。'+error.message);throw error;}
     finally{this.busy=false;this.onChange();}
   }
+  /** @param {number} slot */
   async clearSlot(slot){
     if(!Number.isInteger(slot)||slot<0||slot>19)throw Error('本体の保存番号は0〜19です。');
     if(!this.connected||!this.info)throw Error('本体をつないでください。');
@@ -236,8 +251,11 @@ export class SpikeConnection {
       return {slot};
     }finally{this.busy=false;this.onChange();}
   }
+  /** @param {number} slot */
   async run(slot){if(this.busy)throw Error('転送が終わるまで待ってください。');this.onLog(`実行要求：番号 ${slot}`);await this.status(Uint8Array.of(0x1e,0,slot),0x1f,'プログラムの実行');}
+  /** @param {number} slot */
   async stop(slot=0){if(this.busy)throw Error('転送が終わるまで待ってください。');await this.status(Uint8Array.of(0x1e,1,slot),0x1f,'プログラムの停止');}
+  /** @param {number} interval */
   async observe(interval=500){if(this.busy)throw Error('転送が終わるまで待ってください。');this.sensorParseWarned=false;const data=new Uint8Array(3);data[0]=0x28;new DataView(data.buffer).setUint16(1,interval,true);await this.status(data,0x29);}
 }
 // The published protocol describes 9-byte color records. Hub OS 1.8.149
