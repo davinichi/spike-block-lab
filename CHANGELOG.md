@@ -4,9 +4,16 @@
 
 保存・履歴・接続管理に開発時の型検査を追加しました。SBL 1.6.5の作品形式・動作と画面操作は維持します。今回の更新による本体への再転送は不要です。[利用者向け説明](typecheck-guide.html) ／ [型検査の手順](JAVASCRIPT-TYPECHECK.md) ／ [検証記録](JS-TYPECHECK-VALIDATION.md)。
 
-更新日：2026年12月11日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.5** です。
+更新日：2026年12月14日。対象は **標準SPIKE Hub OS用のSBL** です。現行運用版は **v1.6.6** です。
 
 [公開アプリ](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/) ／ [現行HTMLマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/manual-v1.6.4.html) ／ [現行PDFマニュアル](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/SPIKE-Block-Lab-manual-v1.6.4.pdf) ／ [共通の利用案内](https://github.com/davinichi/ev3-block-lab/blob/main/docs/CURRENT-USE-20261127.md)
+
+## v1.6.6（2026-12-14）
+
+- 「転送して実行」を緑から黄色へ変更。濃い文字と再生アイコン、黄色のホバー表示で、転送後に動き始める操作への注意を示します。日本語・英語共通。青の転送、赤い停止は維持します。
+- ボタンの動作、作品形式、自動保存・履歴、生成Pythonは変更しません。マニュアル追補と検証記録を追加しました。
+- Cloudflare Pages v1.6.5でSPIKEへの接続とPrimary_School_02の前後進・左右旋回が正常動作したとの利用者報告を、条件を区別して記録しました。
+- 更新先はChatGPT SiteとCloudflare Pages。旧GitHub Pagesは公開停止・更新対象外、非公開TypeScript移行版は別件です。
 
 ## v1.6.5（2026-12-11）
 

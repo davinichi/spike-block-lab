@@ -1,4 +1,8 @@
-# 実機テスト / SPIKE Block Lab v1.6.5
+# 実機テスト / SPIKE Block Lab v1.6.6
+
+## 2026年12月14日の追加確認
+
+公開JavaScript版v1.6.5のCloudflare Pagesで、利用者がSPIKEに接続しPrimary_School_02の前後進・左右旋回が正しく動作したと報告しました。条件と限界は[実機記録](MOTION-STOP-VALIDATION.md)を参照。v1.6.6では「転送して実行」の色を黄色へ変更します。新しい版の自動・画面確認は[検証記録](TRANSFER-RUN-VALIDATION.md)に分けて記録します。
 
 v1.0.0は機能追加を休止して運用する区切りです。以下の未確認項目は引き続き未確認であり、不具合の再現・修正時に確認します。
 

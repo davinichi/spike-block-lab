@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBL v1.6.6：転送・実行ボタンの色と注意</title>
+<style>body{font-family:system-ui,"Yu Gothic",sans-serif;line-height:1.8;max-width:850px;margin:36px auto;padding:0 24px;color:#203644}h1{font-size:1.6rem}table{border-collapse:collapse;width:100%}th,td{padding:12px;border:1px solid #bccbd4;text-align:left}.button{display:inline-block;padding:8px 18px;border:1px solid;border-radius:6px;font-weight:bold;white-space:nowrap}.upload{background:#1565c0;color:#fff}.transferRun{background:#facc15;color:#422006;border-color:#a16207}.stop{background:#fff;color:#a62f29;border-color:#c86660}.notice{border-left:6px solid #eab308;padding:12px 18px;background:#fffbeb}a{color:#145cb4}@media print{body{margin:0;max-width:none}}</style>
+<h1>SBL v1.6.6：転送・実行ボタンの色と注意</h1>
+<p>2026年12月14日更新。基本マニュアルv1.6.4、静止確認の追補v1.6.5と併読してください。</p>
+<p>「転送して実行」を緑から黄色に変更しました。黄色は、転送後すぐにプログラムが動き始める操作への注意を表します。日本語・英語の画面で共通です。</p>
+<table><thead><tr><th>ボタン</th><th>動作</th></tr></thead><tbody>
+<tr><td><span class="button upload">↑ SPIKEに転送</span></td><td>選んだ保存場所にプログラムを転送します。この操作だけでは実行を開始しません。</td></tr>
+<tr><td><span class="button transferRun">▶ 転送して実行</span></td><td>転送が完了すると、続けて実行を開始します。モーターを使う作品ではロボットが動き出します。</td></tr>
+<tr><td><span class="button stop">■ 実行を停止</span></td><td>実行中のプログラムを停止します。</td></tr>
+</tbody></table>
+<p class="notice">転送だけ行うときは青の「SPIKEに転送」を選びます。黄色の「転送して実行」は、動かせる場所を確保してから押してください。最初のモーター動作は、従来どおり車輪を浮かせて確認します。</p>
+<p>ボタンの文言・動作と作品の保存形式は同じです。色は注意を伝える表示で、誤操作を自動で防ぐ仕組みではありません。この画面変更のためにSPIKE本体へ再転送する必要はありません。</p>
+<h2>Cloudflare Pagesでの実機確認報告</h2>
+<p>2026年12月14日、利用者から、v1.6.5のCloudflare PagesでSPIKEに接続でき、「Primary_School_02」が正しく動作したと報告を受けました。Bluetooth接続、SPIKE PRIME／Hub OS 1.8.149、左B・右A、タイヤ直径56mm、トレッド120mm、S字加減速8%・8%、wait_time=0.05秒、速度50%の前進・−50%の後退各30cm、左右90度旋回を含む作品です。</p>
+<p>これは利用者が確認した作品と条件での結果です。距離・角度の実測精度、wait_time=0との比較、Chromebook、非公開TypeScript移行版の実機確認は含みません。今回のv1.6.6の色変更後に実機試験を再実施したという記録ではありません。</p>
+<p><a href="TRANSFER-RUN-SAFETY.md">変更の説明</a> ／ <a href="TRANSFER-RUN-VALIDATION.md">今回の検証記録</a> ／ <a href="MOTION-STOP-VALIDATION.md">静止確認と実機報告</a> ／ <a href="manual-v1.6.4.html">基本マニュアル</a></p>
+</html>

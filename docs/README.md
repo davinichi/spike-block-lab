@@ -1,9 +1,10 @@
 # SBL ドキュメント案内
 
-対象：v1.6.5 ／ 更新日：2026年12月11日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
+対象：v1.6.6 ／ 更新日：2026年12月14日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
 
 | 目的 | 資料 |
 | --- | --- |
+| v1.6.6 転送・実行ボタンの色と注意 | [HTMLマニュアル追補](run-button-guide-v1.6.6.html) ／ [説明](TRANSFER-RUN-SAFETY.md) ／ [検証記録](TRANSFER-RUN-VALIDATION.md) |
 | v1.6.5 実機確認結果 | [実機確認と検証記録](MOTION-STOP-VALIDATION.md)（2026年12月11日・今回の条件で正常動作） |
 | v1.6.5 静止確認の追補 | [HTML](motion-stop-guide-v1.6.5.html) ／ [PDF](motion-stop-guide-v1.6.5.pdf) ／ [説明](MOTION-STOP.md) |
 | 基本操作と全ブロック（v1.6.4・追補と併読） | [HTMLマニュアル](manuals/manual-v1.6.4.html) ／ [PDFマニュアル](manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf) |
@@ -27,7 +28,7 @@
 - [予備サイトの利用・更新方針](BACKUP-SITE.md) ／ [予備サイト確認記録](BACKUP-SITE-VALIDATION.md)
 - [変更候補](ROADMAP.md) ／ [過去の詳細記録](RELEASE-NOTES-ARCHIVE.md)
 
-予備サイトは依頼時だけ更新します。今回の依頼により、予備サイトもv1.6.5へ更新しました。
+更新対象はChatGPT SiteとCloudflare Pagesの2か所です。旧GitHub Pagesは2026年12月14日に公開停止し、更新しません。ソース管理用GitHubリポジトリはCloudflareの自動ビルド用に継続使用します。正式運用後はCloudflareを通常サイト、ChatGPT Siteを予備サイトにする方針です。
 
 ## SBL・EBL・NBL 機能比較（2026年12月11日）
 

@@ -1,9 +1,10 @@
 # SBL ドキュメント案内
 
-対象：v1.6.5 ／ 更新日：2026年12月11日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
+対象：v1.6.6 ／ 更新日：2026年12月14日。旧版の資料は履歴として保持し、現行の説明は以下を参照してください。
 
 | 目的 | 資料 |
 | --- | --- |
+| v1.6.6 転送・実行ボタンの色と注意 | [HTMLマニュアル追補](run-button-guide-v1.6.6.html) ／ [説明](TRANSFER-RUN-SAFETY.md) ／ [検証記録](TRANSFER-RUN-VALIDATION.md) |
 | SBL・EBL・NBLの機能比較（v1.6.4時点） | [PDF比較表](blocklab-feature-comparison-2026-12-11.pdf) ／ [HTML版](blocklab-feature-comparison-2026-12-11.html) |
 | v1.6.5の実機確認結果 | [実機確認と検証記録](MOTION-STOP-VALIDATION.md)（2026年12月11日・今回の条件で正常動作） |
 | v1.6.5の変更・使用手順 | [静止確認の追補（HTML）](motion-stop-guide-v1.6.5.html) ／ [PDF](motion-stop-guide-v1.6.5.pdf) ／ [説明](MOTION-STOP.md) |

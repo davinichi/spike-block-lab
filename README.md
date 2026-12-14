@@ -11,15 +11,18 @@ SBL 1.6.4／EBL 0.27.0／NBL 0.4.0。共通改善、機種固有の違い、ア�
 
 Chromebook・WindowsのChrome／EdgeからSPIKE PrimeをプログラミングするWebアプリです。ブロックとPythonを見比べ、本体へ転送して動かせます。
 
-**現行版：v1.6.5 ／ 更新日：2026年12月11日**
+**現行版：v1.6.6 ／ 更新日：2026年12月14日**
 
 - [通常サイト](https://spike-block-lab-davinichi-preview.davinichi-9576.chatgpt.site/)
-- [GitHub予備サイト](https://davinichi.github.io/spike-block-lab/)（依頼時だけ更新・自動同期なし）
+- [Cloudflare Pages](https://spike-block-lab.pages.dev/)（正式運用後は通常サイト、ChatGPT Siteを予備サイトにする方針）
+- 旧GitHub Pagesは2026年12月14日に公開停止しました。ソースリポジトリは継続使用します。
 - [ドキュメント一覧](docs/README.md)
 - [基本HTMLマニュアル（v1.6.4）](docs/manuals/manual-v1.6.4.html) ／ [基本PDFマニュアル（v1.6.4）](docs/manuals/SPIKE-Block-Lab-manual-v1.6.4.pdf)
 - [変更履歴](CHANGELOG.md) ／ [学校サーバー用ファイルと手順](deploy/README.md)
 
 ## 最近の改善
+
+v1.6.6で「転送して実行」を黄色・濃い文字へ変更しました。「SPIKEに転送」は青、「実行を停止」は赤い文字と枠です。ボタンの動作と作品形式は維持しています。[色と操作のマニュアル追補](docs/run-button-guide-v1.6.6.html) ／ [検証記録](docs/TRANSFER-RUN-VALIDATION.md)。Cloudflare Pages v1.6.5の接続・Primary_School_02の前後進と左右旋回が正常だったとの利用者報告も、条件を分けて記録しました。
 
 v1.6.5では有限の直進・旋回終了後に両輪の回転角を確認してから次へ進みます。「0秒待つ」は追加待機なしです。基本マニュアルに加え[追補HTML](docs/motion-stop-guide-v1.6.5.html)／[追補PDF](docs/motion-stop-guide-v1.6.5.pdf)を併読してください。本体への再転送が必要です。2026年12月11日、利用者からSBL v1.6.5が「正常に動作しました」との実機報告を受領しました。今回の使用条件での正常動作を確認済みです。詳細な機材条件や距離・角度の実測値は未記録です。 [実機確認と検証記録](docs/MOTION-STOP-VALIDATION.md)に反映しています。
 
