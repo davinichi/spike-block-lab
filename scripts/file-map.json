@@ -284,5 +284,9 @@
   "types/project-contracts.d.ts": "types/project-contracts.d.ts",
   "run-button-guide-v1.6.6.html": "docs/run-button-guide-v1.6.6.html",
   "TRANSFER-RUN-SAFETY.md": "docs/TRANSFER-RUN-SAFETY.md",
-  "TRANSFER-RUN-VALIDATION.md": "docs/TRANSFER-RUN-VALIDATION.md"
+  "TRANSFER-RUN-VALIDATION.md": "docs/TRANSFER-RUN-VALIDATION.md",
+  "motor-conflicts.js": "src/motor-conflicts.js",
+  "motor-conflicts.test.mjs": "tests/motor-conflicts.test.mjs",
+  "motor-conflict-guide-v1.6.7.html": "docs/motor-conflict-guide-v1.6.7.html",
+  "MOTOR-CONFLICT-VALIDATION.md": "docs/MOTOR-CONFLICT-VALIDATION.md"
 }

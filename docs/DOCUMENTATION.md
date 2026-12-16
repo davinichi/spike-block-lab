@@ -27,3 +27,8 @@
 保存・履歴・接続管理に開発時の型検査を追加しました。SBL 1.6.5の作品形式・動作と画面操作は維持します。今回の更新による本体への再転送は不要です。[利用者向け説明](typecheck-guide.html) ／ [型検査の手順](JAVASCRIPT-TYPECHECK.md) ／ [検証記録](JS-TYPECHECK-VALIDATION.md)。
 
 2026年12月12日追記：型チェックで見つけられる[保存・履歴・接続の具体例](typecheck-guide.html#examples)と、[型チェックの限界](typecheck-guide.html#limits)を掲載しました。
+
+
+## v1.6.7：複数スタートのモーター競合警告
+
+[motor-conflict-guide-v1.6.7.html](motor-conflict-guide-v1.6.7.html) を参照。マイブロック内を含む同じポートの操作を転送前に確認し、別ポートの並行運転は維持します。キャンセル時は転送・実行しません。時刻や条件の厳密な解析ではないため、警告は競合の可能性を示します。

@@ -503,5 +503,15 @@
   "「接続する」を押したら、画面左上に開く一覧から、本体の名前を選んでください。本体に貼った番号と同じ名前です。": "After clicking Connect, select your hub name from the list at the top left. Match the number on the hub label.",
   "画面左上に開く一覧から、本体の名前を選んでください。": "Select your hub name from the list at the top left.",
   "サンプルは0件です。この端末に0件の一覧を適用できます。": "There are no samples. You can apply an empty catalog on this device.",
-  "スタートを中央に表示": "Center on Start"
+  "スタートを中央に表示": "Center on Start",
+  "モーターの動作が競合する可能性があります。": "Motor commands may conflict.",
+  "スタート ${n}": "Start ${n}",
+  "イベント ${n}": "Event ${n}",
+  " と ${label(c.secondType,c.second)}：ポート ": " and ${label(c.secondType,c.second)}: ports ",
+  "同じモーターを複数の処理で同時に動かす・止めると、動作が止まったり、距離や角度がずれたりします。マイブロックの中も確認してください。": "Moving or stopping the same motor from concurrent tasks can interrupt movement or change distance and angle. Check inside My Blocks too.",
+  "同じモーターの動作は1つのスタートで順につなぐか、別々のモーターを使ってください。条件や待ち時間によって実際には重ならない場合もあります。": "Put commands for the same motor in one start in sequence, or use separate motors. Conditions and waits may prevent actual overlap.",
+  "「転送して実行」は、転送後すぐに動き始めます。": "Transfer and run starts movement immediately after transfer.",
+  "このまま転送しますか？ キャンセルすると転送しません。": "Transfer anyway? Cancel leaves the hub unchanged.",
+  "モーターの競合確認をキャンセルしました。転送していません。": "Motor conflict confirmation cancelled. Nothing was transferred.",
+  "v1.6.7：複数スタートとモーターの競合警告": "v1.6.7: Motor conflict warnings for parallel starts (Japanese)"
 }

@@ -237,3 +237,5 @@ header{position:relative;z-index:1500;min-height:60px;padding:8px 14px;gap:8px 1
 #sampleLocalState{font-weight:700;color:#126c67}
 
 #sampleServerTools[hidden]{display:none}
+
+.motor-conflict-notice{flex:1 1 100%;min-width:0;max-width:calc(100% - 1.2rem);overflow-wrap:anywhere;white-space:pre-line;background:#fff4bd;color:#422006;border:2px solid #b77900;border-radius:6px;margin:.4rem .6rem;padding:.6rem .8rem;font-size:14px;line-height:1.6;max-height:10rem;overflow:auto}.motor-conflict-notice[hidden]{display:none}

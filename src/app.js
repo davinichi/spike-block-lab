@@ -1,3 +1,4 @@
+import {findMotorConflicts,motorConflictMessage,confirmMotorTransfer} from './motor-conflicts.js';
 import {renderConnectionGuide} from './connection-guide.js';
 import {installSampleManager} from './sample-manager.js';
 import {createInitialView,installStartViewControl} from './initial-view.js';
@@ -102,8 +103,10 @@ function check(){
     ensureComparisonInputs(workspace);
     syncArgumentColours(workspace);
     for(const block of workspace.getAllBlocks(false))if(['procedures_callnoreturn','procedures_callreturn','lab_call_outputs'].includes(block.type)&&!block.getInputsInline())block.setInputsInline(true);
-    latest=generateStandard(workspace,Blockly.Python);codePreview.showSource(latest.programSource,'',latest.runtimeSource);notices.program();
-  }catch(error){latest=null;notices.program(error.message,error.blockId);codePreview.showSource('',error.message);if(error.blockId)workspace.getBlockById(error.blockId)?.setWarningText(error.message);}
+    latest=generateStandard(workspace,Blockly.Python);
+    const conflicts=findMotorConflicts(workspace),warning=motorConflictMessage(conflicts);$('motorConflictNotice').textContent=warning;$('motorConflictNotice').hidden=!warning;
+    for(const conflict of conflicts)for(const id of conflict.blockIds)workspace.getBlockById(id)?.setWarningText(warning);codePreview.showSource(latest.programSource,'',latest.runtimeSource);notices.program();
+  }catch(error){$('motorConflictNotice').hidden=true;latest=null;notices.program(error.message,error.blockId);codePreview.showSource('',error.message);if(error.blockId)workspace.getBlockById(error.blockId)?.setWarningText(error.message);}
   finally{checking=false;}update();
 }
 function update(){
@@ -153,7 +156,9 @@ $('connect').onclick=()=>action(async()=>{connecting=true;update();if($('connect
 $('connectionMethod').onchange=()=>{if(connection.connected||acting||connection.closing)return;connection=$('connectionMethod').value==='usb'?new SpikeUsbConnection(connectionCallbacks):new SpikeConnection(connectionCallbacks);transferred=null;update();};
 $('disconnect').onclick=()=>action(async()=>{await connection.disconnect();feedback('接続を切りました。本体で保存番号を選んで実行できます。',false,'connect');},'connect');
 async function transfer(run){
-  if(!latest)return;const slot=Number($('slot').value),source=latest.source;
+  if(!latest)return;
+  if(!confirmMotorTransfer(workspace,run,message=>confirm(message))){feedback('モーターの競合確認をキャンセルしました。転送していません。',false,'transfer');return;}
+  const slot=Number($('slot').value),source=latest.source;
   transferred=null;$('progress').hidden=false;$('progress').value=0;$('transferStatus').textContent='転送しています…';
   try{const result=await connection.upload(source,slot,n=>$('progress').value=n);transferred={slot,source};$('transferStatus').textContent=`保存場所 ${slot} への転送応答を確認しました。`;log(`転送完了: slot ${slot}, ${result.bytes} bytes, CRC ${result.crc.toString(16)}`);if(run){await connection.run(slot);$('transferStatus').textContent+=' 実行の指示を送りました。';}}
   catch(error){$('transferStatus').textContent=transferred?'保存済みです。実行の指示に失敗しました。':'転送は完了していません。近くのエラーと通信ログを確認してください。';throw error;}finally{$('progress').hidden=true;}

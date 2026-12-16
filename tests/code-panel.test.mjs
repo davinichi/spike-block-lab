@@ -60,13 +60,14 @@ test('live code replaces changed output, clears stale code on errors and restore
   assert.ok(!f.$('codeStatus').classList.contains('error'));
  }finally{f.dom.window.close();}
 });
-test('actual application check refreshes Python after a Blockly value change, project replacement and error repair',()=>{
+test('actual application check refreshes Python after a Blockly value change, project replacement and error repair',async()=>{
+ const {findMotorConflicts,motorConflictMessage}=await import('./motor-conflicts.js');
  setupClassroom(Blockly);const f=fixture(),workspace=new Blockly.Workspace();
  try{
   const app=readFileSync(new URL('./app.js',import.meta.url),'utf8');
   const check=app.slice(app.indexOf('function check(){'),app.indexOf('function update(){'));
   const notices=installNotices({workspace,programPanel:f.$('programNotice'),programText:f.$('buildStatus'),programAction:f.$('programActionStatus'),saveNotice:f.$('saveNotice'),targets:{}});
-  const context={notices,checking:false,latest:null,workspace,Blockly:{...Blockly,Python:pythonGenerator},$:f.$,codePreview:f.api,generateStandard,ensureNumericInputShadows,ensureComparisonInputs,syncArgumentColours,numericDefaults:numericInputDefaults(classroomToolbox()),update:()=>{}};
+  const context={findMotorConflicts,motorConflictMessage,notices,checking:false,latest:null,workspace,Blockly:{...Blockly,Python:pythonGenerator},$:f.$,codePreview:f.api,generateStandard,ensureNumericInputShadows,ensureComparisonInputs,syncArgumentColours,numericDefaults:numericInputDefaults(classroomToolbox()),update:()=>{}};
   vm.createContext(context);vm.runInContext(check,context);
   Blockly.serialization.workspaces.load(classroomSample('sound'),workspace);context.check();
   const before=f.$('code').textContent;assert.equal(before,context.latest.programSource);

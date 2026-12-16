@@ -25,6 +25,7 @@ export async function buildEnglish(root,out,files){
         .replaceAll('src="vendor/','src="../vendor/').replace('../vendor/ja.js','../vendor/en.js')
         .replace('href="style.css','href="../style.css')
         .replaceAll('href="SPIKE-Block-Lab-manual-','href="../SPIKE-Block-Lab-manual-')
+        .replaceAll('href="motor-conflict-guide-v1.6.7.html"','href="../motor-conflict-guide-v1.6.7.html"')
         .replaceAll('href="run-button-guide-v1.6.6.html"','href="../run-button-guide-v1.6.6.html"')
         .replaceAll('v1.6.6：転送・実行ボタンの色と注意','v1.6.6: Transfer and run button colors (Japanese)')
         .replaceAll('href="motion-stop-guide-v1.6.5.', 'href="../motion-stop-guide-v1.6.5.')
